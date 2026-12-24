@@ -71,12 +71,13 @@ M ESSA MULHER. Aplausos.
 C Ele riu e chorou junto. Encostou a testa na dela. O beijo foi ali, do lado do carro fúnebre, coisa que ela pede pra vocês não julgarem.
 C Daí em diante foi namoro com data marcada. Toda sexta. Envelope, pão de queijo, e depois o sofá dela.
 C Oitava, nona. E uma coisa começa a incomodar a Neide: e quando acabar a décima?
-C Numa sexta o próprio Gilson solta, mexendo o café: "Caiu um acerto atrasado da firma, sete e meio, agora dá pra respirar." Engasgou, e mudou de assunto pro pão de queijo.
-C Na semana da nona parcela, a Isadora entra na cozinha branca, com o celular na mão. "Mãe, senta."
-C A Neide tinha comentado em casa, sem maldade, e nem somou dois com dois. A menina somou. "Sete mil e quinhentos, mãe. E ele continua te pagando picado?"
-C Na primeira semana de dezembro. Antes da oitava parcela.
-M Peraí. Ele tinha o dinheiro inteiro?
-C Tinha. Limpou o nome, sobrou, e continuou levando trezentinho em nota miúda toda sexta, com a mesma cara de apertado.
+C Na sexta da oitava parcela, o próprio Gilson solta, mexendo o café: "Caiu um acerto atrasado da firma, sete e meio, agora dá pra respirar." Engasgou, e mudou de assunto pro pão de queijo.
+C A Neide não somou nada. Só achou bonito o homem respirando, guardou os trezentos na bolsa e foi feliz pra casa.
+C No jantar ela contou, toda contente, que o Gilson ia sair do aperto. A Isadora parou com o garfo na boca.
+C "Sete mil e quinhentos, mãe? Na mão dele? E hoje ele te pagou quanto?" "Trezentos." A menina puxou a cadeira: "Senta."
+M A filha fez a conta que o coração não deixou a mãe fazer.
+M Peraí. Então ele tinha o dinheiro inteiro?
+C Tinha. O acerto caiu na primeira semana de dezembro, e ele continuou levando trezentinho em nota miúda, com a mesma cara de apertado.
 C A Isadora fechou: "Ele tá te enrolando, mãe. Quem mente em dinheiro mente em tudo."
 C E a Neide gelou, porque mentira no cartão era a ferida dela. O Claudemir começou assim, com uma coisinha.
 P Ele podia pagar tudo e escondeu. Isso é o quê?|Mentira grave, igual às outras|A coisa mais fofa que já ouvi
@@ -84,8 +85,8 @@ M Pera que eu estou dividido. É fofo, mas é o dinheiro dela, a filha precisand
 C Foi o que ela pensou. A Isadora tinha pedido prazo na faculdade duas vezes em novembro.
 C Chega a décima sexta, que caiu dia vinte e quatro de dezembro. Ela não vai de escova. Vai de cara fechada e com o caderninho de raiva aberto.
 C Ele chega, põe o envelope na mesa. Ela não pega.
-C "Você disse que caiu sete e meio. Por que continuou me pagando picado?"
-C Ele não enrolou. "Recebi."
+C "Você recebeu sete e meio. Dava pra ter me pagado tudo de uma vez?"
+C Ele não enrolou. "Dava."
 C "E por que continuou me pagando em pedaço?"
 C O homem, daquele tamanho, ficou mexendo no clipe das notas.
 C "Porque se eu pagasse tudo, a senhora dizia obrigada e sumia. Eu não sabia pedir pra ver a senhora sem dever."
@@ -96,7 +97,7 @@ C Ele ficou mal de verdade. Sem pose. Disse: "Então eu fiz uma coisa muito erra
 C Levantou, deixou o envelope e falou: "Abre depois. Se não quiser me ver mais, está certa."
 C E foi embora, porque tinha plantão.
 C Ela abriu em casa, com a Creuza do lado. Dentro, os trezentos reais. E um comprovante.
-C Era o pagamento das três mensalidades atrasadas da Isadora, feito no dia seis de dezembro, direto na faculdade. Ele tinha visto o boleto na geladeira dela.
+C Era o boleto das três mensalidades atrasadas da Isadora, aquele que ficava preso com ímã na geladeira. Pago no dia seis de dezembro.
 M E ninguém viu que estava pago?
 C A faculdade mandou a baixa pro e-mail antigo da menina, um que ela fez com quinze anos e nunca mais abriu.
 C E o portal ela nem olhava. O segundo prazo ia até janeiro, e ela não queria ver aquele número antes da hora.
@@ -228,7 +229,7 @@ C Não fumava, não bebia na estrada, e rodava com uma foto da filha, a Kauane, 
 C O que a Sueli não sabia é que ele tinha pegado dinheiro com agiota pra trocar o motor do caminhão. Devia noventa mil a um tal de Tonhão.
 C Em março desse ano, três e meia da manhã, na Régis Bittencourt, altura de Miracatu, o caminhão dele sai da pista, bate no barranco e pega fogo.
 C O corpo ficou irreconhecível. Identificaram pela aliança, com o nome dela gravado, pela carteira no porta-luvas protegido, e pela placa.
-C O IML estava com os exames atrasados em meses. A família pediu pra liberarem o corpo com os objetos que tinha, e o delegado, tratando como acidente, assinou sem esperar DNA.
+C O IML colheu amostra pro exame de DNA, mas a fila do laboratório passava de um ano. Com a placa, o manifesto da carga dizendo que ele viajava sozinho, a aliança e a carteira, o juiz liberou o enterro antes do resultado.
 M Isso já está me cheirando mal.
 C A Sueli disse que enterrou um caixão lacrado e que o pior foi não ver. A gente fica esperando a pessoa entrar pela porta.
 C Três meses depois, sai o seguro de vida que a transportadora exigia pra liberar frete, feito no ano anterior: trezentos e oitenta mil reais.
@@ -243,9 +244,10 @@ C O Adailton tinha asma. Reclamava até de incenso.
 P Uma desconhecida manda isso por Pix. O que vocês fazem?|Responde e marca encontro|Bloqueia e não mexe no que está quieto
 C Ela mandou um centavo de volta, escrevendo só: "Me liga." A Rosimeire ligou em dois minutos.
 C Era uma mulher de Registro, no Vale do Ribeira, trinta e oito anos, auxiliar de limpeza, três filhos.
-C "Meu marido, o Valdecir, sumiu na noite do seu acidente. Todo mundo diz que ele me largou."
+C "Meu marido, o Valdecir, sumiu na madrugada de dezessete de março. Procurei seu nome na internet e achei o acidente. Mesma madrugada. Todo mundo diz que o meu me largou."
 C O Valdecir fazia bico de chapa, ajudando a descarregar caminhão, e pedia carona num posto perto de Registro.
-C A Rosimeire passou nove meses indo no posto, até um frentista novo aceitar mostrar uma foto que tinha no celular, tirada de brincadeira naquela noite.
+C O frentista daquela noite tinha sido transferido na mesma semana, e só voltou em novembro, cobrindo férias. A Rosimeire, que batia ponto no posto, mostrou o retrato do marido.
+C O rapaz rolou o celular até março. O Valdecir tinha pedido uma foto pra mandar pra mulher, mas saiu sem deixar o número.
 C Na foto, o Valdecir sorrindo, fumando, com o pé no estribo de um caminhão. Na porta, pintado: "Patroa Sueli Fretes", e um número de telefone.
 C O número era o da própria Sueli, que anotava os fretes do marido. A Rosimeire digitou no banco como chave Pix, apareceu o nome inteiro, e ela mandou o centavo.
 M Meu Deus. Meu Deus.
@@ -258,7 +260,7 @@ M E o outro tem mulher e três filhos esperando.
 C Ela escreveu que naquela noite não dormiu. E que começou a lembrar das coisas.
 C A Kauane, que era desempregada, apareceu com celular novo em agosto. Disse que era um bico de vender perfume.
 C A Kauane que "achou" o seguro. A Kauane que, desde abril, só falava ao telefone na laje.
-C A Kauane que, no enterro, chorou muito no primeiro dia e, na semana seguinte, estava cantando no banho.
+C A Kauane que, no enterro, chorou de não parar em pé e, um mês depois, estava cantando no banho.
 M A filha sabe. A filha sabe de tudo.
 C A Sueli disse que preferia estar louca. Esperou a menina dormir e desbloqueou o celular com o dedo dela.
 M Isso é cena de filme.
@@ -281,27 +283,30 @@ C No dia seguinte, ela vai até Registro. Precisava olhar a Rosimeire na cara.
 C Casa de dois cômodos, o filho menor de chinelo furado, e na parede uma camisa do Corinthians que era do Valdecir.
 C A Rosimeire contou que a sogra cuspiu no chão quando ela disse que o marido não era de sumir. Que o filho mais velho parou de falar o nome do pai.
 C "Eu só queria que meus meninos soubessem que ele não foi embora deles."
-C A Sueli tinha trezentos mil numa aplicação e um marido vivo. Se falasse, perdia o dinheiro, o marido ia preso, e a filha podia responder junto.
+C A Sueli tinha quase trezentos mil numa aplicação e um marido vivo. Se falasse, perdia o dinheiro, o marido ia preso, e a filha podia responder junto.
 C Se calasse, três crianças cresciam achando que o pai abandonou.
 C Ela procurou uma defensora pública, contou como se fosse de uma amiga. A moça ouviu e falou: "Sua amiga precisa vir aqui antes de gastar mais um real."
 M A amiga. Sempre a amiga.
 C Aí veio o pedaço que mudou tudo. O celular velho da Rosimeire caiu num balde na própria manhã do acidente, antes de ela olhar qualquer coisa, e morreu.
-C Ela guardou na gaveta, achando que ali só tinha foto velha. Depois de falar com a Sueli, levou num técnico, que pediu duzentos e cinquenta reais que ela não tinha.
-C Ela vendeu o botijão reserva, completou com o troco do mercado, e lá estava um áudio do Valdecir.
+C Ela guardou na gaveta e nunca mandou consertar. Achava que, se tivesse alguma coisa dele ali dentro, era despedida, e despedida ela não ia pagar pra ouvir.
+C Depois de falar com a Sueli, vendeu o botijão reserva, levou o aparelho num técnico, e lá estava um áudio do Valdecir.
 C Três e trinta e seis da manhã. Barulho de estalo, tosse. "Rosi... minha perna prendeu... o motorista tá aqui fora... moço... moço, puxa..."
 C E a gravação acaba com a voz dele chamando: "Moço, não vai."
 M Para tudo. Ele viu.
 C Ele não saiu correndo depois que não dava mais. O homem estava vivo, preso, pedindo. E o Adailton foi.
 C A Sueli ouviu três vezes. Disse que na terceira parou de ter marido.
 P Faltam dias pro Natal e ele quer voltar escondido. O que ela faz?|Atrai ele pra casa e chama a polícia|Manda ele sumir e devolve o dinheiro
-C Ela pegou o celular da filha e, com a permissão da menina, que ouviu o áudio e não conseguiu nem levantar, escreveu pro Perfume Sul.
-C "Contei pra mãe. Ela chorou de alegria. Vem no Natal, de madrugada. Ela quer te ver."
+C Ela voltou na defensora com o áudio, e de lá foram as duas pra delegacia. Só depois pegou o celular da filha, com a permissão da menina, que ouviu a gravação e não conseguiu nem levantar.
+C E escreveu pro Perfume Sul: "Contei pra mãe. Ela chorou de alegria. Vem no Natal, de madrugada. Ela quer te ver."
 C Ele respondeu com um coração e perguntou se ela ainda fazia aquele pernil.
 M O pernil. O cara tem a cara de pau de pedir o pernil.
 C Ela fez o pernil. Disse que não sabe por quê. Temperou chorando, assou, pôs a mesa com a toalha boa.
-C Na delegacia, a orientação foi não fazer nada sozinha. Dois policiais ficaram num carro na esquina e a Kauane foi dormir na casa da madrinha.
-C Uma e dez da manhã do dia vinte e cinco, bate palma baixinho no portão. Magro, barba, boné. O jeito de ficar numa perna só.
+C O investigador foi claro: "Ele chegou, a senhora manda um ponto nesta conversa e se tranca no quarto." A viatura, sem pintura, ia ficar a duas quadras, que na esquina ele reconhecia de longe.
+C A Kauane foi dormir na casa da madrinha.
+C Uma e dez da manhã do dia vinte e cinco, gira uma chave na porta dos fundos. Ele ainda tinha a cópia do portãozinho da viela. Magro, barba, boné, o mesmo jeito de ficar numa perna só.
 C Ele abraçou ela. E ela deixou, porque queria sentir uma última vez. O cheiro era o mesmo.
+C Com o celular no bolso do avental, ela digitou o ponto. E não apertou enviar. Antes, queria ouvir da boca dele.
+M Mulher, manda esse ponto, pelo amor de Deus.
 C Sentaram. Ele comeu. Falou do terreno, de começar de novo, "a gente merece, patroa".
 C Ela perguntou: "O Valdecir merecia o quê?"
 C O garfo ficou no ar. "Ele já tava morto, Sueli."
@@ -310,11 +315,11 @@ C "Moço, não vai."
 C Ele ficou branco, depois cinza, depois chorou com a boca cheia. "Eu tive medo. O fogo... eu tive medo."
 C "Medo eu entendo", ela disse. "Você ter ido embora, um dia eu entendia. O seguro você foi buscar com calma."
 M Sem gritar. Essa mulher é gigante.
-C Ele levantou, olhou pra janela, pro portão. Aí viu o carro parado na esquina.
-C Não correu. Sentou de novo e pediu pra terminar o prato. Ela deixou.
+C Ele levantou e olhou pra porta dos fundos. Ela tirou o celular do avental, na frente dele, e apertou enviar.
+C Ele podia ganhar a viela. Olhou pra filha no porta-retrato, sentou de novo e ficou parado na frente do prato até a polícia entrar.
 C Saiu dali algemado, antes de clarear. Está preso, respondendo pela morte do Valdecir e pelo golpe do seguro.
 C A Sueli devolveu o que restava do seguro e ainda deve os noventa mil, parcelados. A Kauane responde em liberdade e faz terapia no posto.
-C O Valdecir foi exumado e enterrado em Registro com o nome dele. O filho mais velho carregou a foto na frente.
+C A amostra guardada no IML foi comparada com o sangue dos filhos do Valdecir. Era ele. Foi enterrado em Registro com o próprio nome, e o filho mais velho carregou a foto na frente.
 C A Sueli foi. Ficou no fundo. Na saída, a Rosimeire segurou a mão dela e não falou nada.
 M E a aliança?
 C Devolveram num saquinho, preta de fuligem. Ela escreveu o nome do presídio num envelope, pôs a aliança dentro, ia mandar.
@@ -325,17 +330,17 @@ C Essa é da Tatiane, a Tati, trinta e sete anos, de Santo André. Dona da Delí
 M Respeito. Quem faz coxinha pra fora não tem medo de nada.
 C A sócia é a Michele, trinta e cinco, amiga desde o balcão de uma lanchonete onde as duas ganhavam um salário e apanhavam de cliente.
 C Meio a meio em tudo. A Tati na cozinha, a Michele nas contas e no WhatsApp.
-C Na fachada, só o nome da Tati. A Michele nunca reclamou. Só uma vez, depois de umas cervejas, disse que devia se chamar Duas Bocas, porque eram duas passando aperto no começo.
 C E o Fabrício, marido da Tati, quarenta anos, ex-vendedor de plano de saúde, bonito, cheiroso, que entrou na firma pra fazer entrega e logo se deu o cargo de "diretor comercial".
 M De uma firma com três pessoas.
 C Com cartão de visita.
+C E tinha a Dona Cida, a ajudante, que enrolava risole e trouxe o maior cliente, o doutor Rômulo, porque a comadre dela passava roupa na casa dele.
+C Na fachada, só o nome da Tati. A Michele nunca reclamou. Só uma vez, depois de umas cervejas, disse que devia se chamar Duas Bocas, porque eram duas passando aperto no começo.
 C No começo de outubro, a Tati vai comprar uma masseira nova. Doze mil reais. A conta da empresa tem que ter uns sessenta.
 C Tem treze.
 C Ela pergunta pra Michele. A Michele fica vermelha e fala que é imposto atrasado, coisa do contador, que depois explica.
 C Depois não explica.
-C Na mesma semana, a ajudante, a Dona Cida, comenta sem maldade: "Seu marido e a Michele ficaram de porta fechada no escritório ontem. Devia ser surpresa pra você, né?"
+C Na mesma semana, a Dona Cida comenta sem maldade: "Seu marido e a Michele ficaram de porta fechada no escritório ontem. Devia ser surpresa pra você, né?"
 M Dona Cida, a senhora jogou a granada e voltou a enrolar risole.
-C E não para aí: o maior cliente, o doutor Rômulo, tinha chegado pela própria Dona Cida, porque a comadre dela passava roupa na casa dele.
 C A Tati começa a reparar. O Fabrício saía pra entregar e voltava sem cheiro de fritura. Quem entrega duzentas empadas volta fedendo a empada.
 C Ele voltava cheirando a amadeirado importado.
 C Os canhotos de entrega de um cliente vinham assinados com um coraçãozinho no lugar do pingo.
@@ -352,8 +357,8 @@ M Chuta. Chuta que está fácil.
 P O que a Tati faz com essa mensagem?|Esfrega na cara dos dois agora|Finge que não viu e junta prova
 C Ela juntou prova. Disse que raiva quente queima a massa.
 C Juntou os canhotos, o extrato da maquininha e a nota da gasolina. Toda terça de tarde, uma entrega só, pro mesmo endereço: doutor Rômulo, casa doze. O maior cliente, mil e pouco por semana.
-C Ela comentou o endereço, e a Dona Cida largou o risole. "Casa doze? Minha comadre acha esquisito esses pedidos."
-C "Ali não tem festa desde o carnaval. O doutor é cirurgião, vive de plantão. E terça a dona Priscila dispensa a minha comadre ao meio-dia."
+C Ela comentou o endereço, e a Dona Cida largou o risole. "Casa doze? Minha comadre diz que ali não tem festa desde o carnaval. O doutor vive de plantão, e terça a dona Priscila dispensa ela ao meio-dia."
+C "E a senhora nunca falou nada?" "Pedido é pedido, minha filha. Quem confere pagamento é a Michele."
 M A comadre da Dona Cida é o Ministério Público.
 C Priscila. A que assinava com coraçãozinho.
 C E se não tinha festa, cadê os salgados que a Tati fritava de madrugada? E quem pagava? E que mensagem era aquela da Michele?
@@ -398,7 +403,7 @@ C "Fabrício! Entra! Eu queria que todo mundo conhecesse o homem que me fornece 
 M Eu estou passando mal. Continua.
 C Na televisão da área gourmet, em vez do especial de Natal, o vídeo da portaria das últimas três terças. Do lado, a foto do caderno: a mesma placa, entrada e saída, meses a fio.
 C A avó perguntou: "É o Fantástico?"
-C O Fabrício olhou pra trás e viu a Tati na porta segurando uma bandeja. Teve a coragem de dizer: "Amor, não é o que parece. A Michele armou. Pergunta pra ela do estoque."
+C O Fabrício olhou pra trás e viu a Tati na porta da área gourmet, segurando uma bandeja. Teve a coragem de dizer: "Amor, não é o que parece. A Michele armou. Pergunta pra ela do estoque."
 C A sala inteira olhou pra Michele. Era a última carta dele.
 C E a Tati, sem piscar: "Do beijo de um minuto, seis anos atrás, que você começou? Já sei. Tem mais alguma coisa ou é só isso que você tinha?"
 M NOCAUTE. A mulher engoliu a dor e tirou a arma dele na frente de todo mundo.
@@ -415,10 +420,11 @@ C Continuou. Com contrato em cartório, senha com as duas e uma cláusula que a 
 C A amizade, essa ela diz que ainda está no forno. Teve um mês em que só falavam de pedido e gás.
 C Em março, a Michele ficou doente. A Tati apareceu com canja e resmungando que sócia doente dá prejuízo. Dormiu no chão.
 C O divórcio saiu em abril. O Fabrício responde na justiça pelo desvio e hoje vende capinha de celular.
-C E o doutor Rômulo virou cliente de verdade. De salgado assado, por causa do colesterol.
 C No mesmo mês, a Michele devolveu o vestido de noiva, lavado. A Tati olhou e falou: "Fica. Vai que você arruma coisa melhor que a minha."
-M E a Duas Bocas, ficou só na cerveja?
-C Que nada. Sem avisar ninguém, a Tati mandou pintar "Duas Bocas" na fachada. A Michele chorou na calçada. A Dona Cida achou o nome indecente. As encomendas dobraram.
+C E o doutor Rômulo virou cliente de verdade. De salgado assado, por causa do colesterol.
+C Em junho, a Michele chega pra abrir a fábrica e tem um pintor na escada. Já dava pra ler o "Duas".
+C Era a Tati, sem avisar ninguém. A Michele, chorando na calçada, lembrou da cláusula: escondeu, vende a parte por um real. E estendeu uma moeda.
+C A Tati pegou a moeda, guardou no bolso do avental e disse que depois via isso. A Dona Cida achou o nome indecente. As encomendas dobraram.
 `],
 ["Degustação", "Proibidão", `
 C Esta chegou com um aviso: "Eu sei que ele era noivo. Eu sei que ela me pagava. Podem xingar." Quem assina é a Camila.
@@ -516,7 +522,12 @@ C "Meu advogado diz que uma multa não vale pra quem armou a situação. Se ele 
 M Homem que assume em público, gente. Isso existe?
 C A Camila tirou o fone, entregou a prancheta pra assistente e saiu. Trezentas pessoas filmando, ela não ia virar final de novela.
 C Sentou no para-choque de uma van, no estacionamento, fazendo conta: vinte e um mil, o apartamento, o nome. Aí ouviu botina no cascalho.
-C Ele parou na frente dela, de terno e botina suja. "Eu ainda fico com medo. Você continua escolhendo o dinheiro?"
+C Ele parou na frente dela, de terno e botina suja. "Fiquei dois meses mudo porque o advogado mandou. Qualquer mensagem minha pra você, ela usava como prova de caso, e não podia desconfiar que eu sabia."
+C "E não cancelei antes porque ela ia soltar a foto e contar do jeito dela. Eu quis que contasse do começo."
+C A Camila não levantou a cabeça. "E quando foi que você acreditou em mim?"
+C "Na despensa. Fui de propósito, pra ver se você ia aparecer. A Dona Zezé entrou com o bolo, eu perguntei de você, e ela disse que você falou que lá não entrava. Quem está no golpe vai."
+M Então foi o que ela deixou de fazer.
+C Ele respirou. "Eu ainda fico com medo. Você continua escolhendo o dinheiro?"
 C Ela pensou antes de responder. "Hoje não. Mas você acabou de largar uma noiva no microfone, e eu não vou ser o que vem no susto."
 C Ele sentou do lado, inclinou a cabeça daquele jeito e não tentou beijar. "E quando não for susto?" Ela disse que ele saberia contar até um ano.
 C A conta veio antes. O vídeo rodou, duas noivas cancelaram, ela entregou o apartamento e voltou pra casa da mãe em Sumaré. Os vinte e um mil, nunca viu.
