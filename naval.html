@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Batalha naval</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
+body{background:linear-gradient(170deg,#1b2b6b,#0d6f8f 60%,#0b4f6c);color:#fff;font:16px ui-rounded,"Nunito",system-ui,sans-serif;height:100dvh;overflow:hidden;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 8px 8px}
+header{display:flex;justify-content:space-between;align-items:center;width:100%;font-weight:800}
+header a{color:#fff;text-decoration:none;background:#0004;border-radius:12px;padding:6px 14px}
+header button{background:#0004;color:#fff;border:0;border-radius:12px;padding:6px 12px;font:700 13px inherit;font-family:inherit}
+#regra{font-size:13px;text-align:center;opacity:.9}
+#vez{font-size:32px;font-weight:900;text-align:center;border-radius:16px;width:100%;padding:4px;background:#0005;line-height:1.15}
+#vez.minha{background:linear-gradient(90deg,#ffb02e,#ff5d73);box-shadow:0 0 18px #ffb02e88}
+#aviso{font-size:17px;font-weight:800;min-height:22px;text-align:center;color:#ffe680}
+#mar{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:3px;width:min(100%,56dvh,420px);aspect-ratio:1;background:#062a45;border-radius:16px;padding:6px;border:3px solid #7fe3ff}
+#mar button{border:0;border-radius:9px;background:linear-gradient(160deg,#35b5e5,#1673b8);position:relative;min-width:0;min-height:0;overflow:hidden}
+#mar.meu button{background:linear-gradient(160deg,#2fc9b0,#127d8c)}
+#mar button svg{position:absolute;inset:0;width:100%;height:100%}
+#legenda{font-size:13px;font-weight:800;text-align:center}
+#navios{display:flex;gap:12px;justify-content:center;align-items:center}
+#navios i{display:flex;gap:2px}
+#navios b{width:13px;height:13px;border-radius:4px;background:#e8eef5}
+#navios .fora b{background:#ff4d5e;opacity:.55}
+#acoes{display:flex;gap:10px;width:100%;margin-top:auto}
+#acoes button{flex:1;height:62px;border:0;border-radius:18px;font-family:inherit;font-weight:900;font-size:19px;color:#2a0f20;background:#ffd97a;box-shadow:0 4px 0 #0005}
+#acoes button.verde{background:#7dffa8}
+[hidden]{display:none!important}
+</style>
+<script>
+if (parent === window || !parent.Rede) location.replace('index.html');
+else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '/') { e.preventDefault(); parent.fecharJogo(); } }, true); }
+</script>
+</head>
+<body>
+<header><a href="/">Voltar</a><span>Batalha naval</span><button id="zerar">Recomeçar</button></header>
+<p id="regra">Um tiro de cada vez: quem afundar os 4 navios do outro vence.</p>
+<div id="vez"></div>
+<div id="aviso"></div>
+<div id="mar"></div>
+<div id="legenda"></div>
+<div id="navios"></div>
+<div id="acoes">
+  <button id="sortear">Sortear navios</button>
+  <button id="pronto" class="verde">Pronto!</button>
+  <button id="ver" hidden></button>
+  <button id="denovo" class="verde" hidden>Jogar de novo</button>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const N = 7, TAM = [4, 3, 3, 2];
+const eu = parent.Rede.eu, outro = 3 - eu, sala = parent.Rede.sala;
+const CHAVE = `naval:${sala}:${eu}`;
+let meu, ele = null, espiar = null, assinatura = '', ultimoEnvio = 0;
+
+// navios sorteados, sem encostar um no outro
+function sortear() {
+  for (;;) {
+    const frota = [], ocupado = new Set();
+    for (const t of TAM) {
+      for (let k = 0; k < 200; k++) {
+        const dx = Math.random() < .5 ? 1 : 0, dy = 1 - dx;
+        const x = Math.random() * (N - dx * (t - 1)) | 0, y = Math.random() * (N - dy * (t - 1)) | 0;
+        const casas = Array.from({ length: t }, (_, i) => (y + dy * i) * N + x + dx * i);
+        if (casas.some(c => ocupado.has(c))) continue;
+        for (const c of casas) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+          const cx = c % N + a, cy = (c / N | 0) + b;
+          if (cx >= 0 && cx < N && cy >= 0 && cy < N) ocupado.add(cy * N + cx);
+        }
+        frota.push(casas); break;
+      }
+    }
+    if (frota.length === TAM.length) return frota;
+  }
+}
+const novaPartida = n => ({ n, pronto: false, frota: sortear(), tiros: [] });
+function guardar() { sessionStorage.setItem(CHAVE, JSON.stringify(meu)); }
+meu = JSON.parse(sessionStorage.getItem(CHAVE) || 'null') || novaPartida(1);
+
+// respostas aos tiros do outro, calculadas sempre a partir do meu segredo
+function respostas() {
+  const tiros = ele?.tiros || [];
+  return tiros.map((c, i) => {
+    const navio = meu.frota.find(f => f.includes(c));
+    if (!navio) return { h: 0 };
+    return navio.every(x => tiros.slice(0, i + 1).includes(x)) ? { h: 1, a: navio } : { h: 1 };
+  });
+}
+function estado() {
+  const res = respostas(), perdi = meu.pronto && res.filter(r => r.a).length === TAM.length;
+  const meusRes = ele?.res?.slice(0, meu.tiros.length) || [];
+  const ganhei = meusRes.filter(r => r.a).length === TAM.length;
+  const primeiro = meu.n % 2 ? 1 : 2;
+  const jogando = meu.pronto && ele?.pronto && !perdi && !ganhei;
+  const vez = jogando && (eu === primeiro ? meu.tiros.length === ele.tiros.length : meu.tiros.length < ele.tiros.length) && meusRes.length === meu.tiros.length;
+  return { res, meusRes, perdi, ganhei, jogando, vez, fim: perdi || ganhei };
+}
+function enviar() {
+  ultimoEnvio = Date.now();
+  const e = estado();
+  const dados = { s: sala, n: meu.n, pronto: meu.pronto, tiros: meu.tiros, res: e.res, frota: e.fim ? meu.frota : null };
+  fetch('/duelo', { method: 'POST', body: JSON.stringify({ j: eu, jogo: 'naval', dados }) }).catch(() => {});
+}
+async function buscar() {
+  try {
+    const d = (await (await fetch('/duelo')).json()).naval?.[outro];
+    if (d && d.s === sala) {
+      if (d.n > meu.n) { meu = novaPartida(d.n); espiar = null; guardar(); }
+      ele = d.n === meu.n ? d : null;
+    }
+  } catch {}
+  desenhar();
+  if (Date.now() - ultimoEnvio > 1000) enviar();
+}
+
+const NAVIO = (casas, c) => {
+  const i = casas.indexOf(c), deitado = casas[1] - casas[0] === 1, fim = casas.length - 1;
+  const ini = i === 0 ? 'M50 14Q14 26 14 50V100H86V50Q86 26 50 14Z' : i === fim ? 'M14 0H86V66Q86 88 50 88T14 66Z' : 'M14 0H86V100H14Z';
+  return `<svg viewBox="0 0 100 100"><g transform="${deitado ? 'rotate(-90 50 50)' : ''}"><path d="${ini}" fill="#e8eef5"/><circle cx="50" cy="50" r="17" fill="#e8603c"/><circle cx="50" cy="50" r="7" fill="#2a3b55"/></g></svg>`;
+};
+const AGUA = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="13" fill="#fff"/><circle cx="50" cy="50" r="30" fill="none" stroke="#ffffff88" stroke-width="6"/></svg>';
+const FOGO = '<svg viewBox="0 0 100 100"><path d="M50 4L61 30L90 16L76 45L98 60L68 66L74 95L50 76L26 95L32 66L2 60L24 45L10 16L39 30Z" fill="#ff5d2e"/><circle cx="50" cy="52" r="18" fill="#ffd23f"/></svg>';
+const X_AFUNDOU = '<svg viewBox="0 0 100 100"><rect x="3" y="3" width="94" height="94" rx="14" fill="#8c1430"/><path d="M22 22L78 78M78 22L22 78" stroke="#ffd23f" stroke-width="14" stroke-linecap="round"/></svg>';
+
+const casas = Array.from({ length: N * N }, (_, c) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'casa ' + 'ABCDEFG'[c % N] + (1 + (c / N | 0)));
+  b.onclick = () => atirar(c);
+  $('mar').append(b); return b;
+});
+function atirar(c) {
+  const e = estado();
+  if (!e.vez || verMeu(e) || meu.tiros.includes(c)) return;
+  meu.tiros.push(c); espiar = null; guardar(); enviar(); desenhar();
+  navigator.vibrate?.(30);
+}
+// mostra o meu mar quando é a vez do outro (depois de um instante para ver o resultado do tiro)
+let mudou = 0, vezAntes = null;
+function verMeu(e) {
+  if (!meu.pronto || !ele?.pronto) return true;
+  if (espiar !== null) return espiar;
+  if (e.fim) return false;
+  return !e.vez && Date.now() - mudou > 1800;
+}
+function desenhar() {
+  const e = estado();
+  if (e.vez !== vezAntes) { vezAntes = e.vez; mudou = Date.now(); espiar = null; if (e.vez) navigator.vibrate?.(80); }
+  const meuMar = verMeu(e);
+  const sig = JSON.stringify([meu, ele, meuMar, e.vez]);
+  if (sig === assinatura) return;
+  assinatura = sig;
+
+  const afundadas = new Set(e.meusRes.flatMap(r => r.a || []));
+  const tirosDele = ele?.tiros || [];
+  $('mar').className = meuMar ? 'meu' : '';
+  casas.forEach((b, c) => {
+    let h = '';
+    if (meuMar) {
+      const navio = meu.frota.find(f => f.includes(c));
+      if (navio) h = NAVIO(navio, c);
+      const i = tirosDele.indexOf(c);
+      if (i >= 0) h += e.res[i].h ? FOGO : AGUA;
+    } else {
+      const i = meu.tiros.indexOf(c);
+      if (afundadas.has(c)) h = X_AFUNDOU;
+      else if (i >= 0) h = e.meusRes[i] ? (e.meusRes[i].h ? FOGO : AGUA) : '';
+      else if (e.fim && ele?.frota) { const navio = ele.frota.find(f => f.includes(c)); if (navio) h = NAVIO(navio, c); }
+    }
+    if (b.innerHTML !== h) b.innerHTML = h;
+  });
+
+  const ult = e.meusRes[meu.tiros.length - 1], dele = e.res[tirosDele.length - 1];
+  const frase = (r, quem) => !r ? '' : r.a ? `${quem} AFUNDOU um navio!` : r.h ? `${quem} ACERTOU!` : `${quem} deu na água.`;
+  let vez, aviso = '';
+  if (e.fim) { vez = e.ganhei ? 'VOCÊ VENCEU!' : 'O outro venceu'; aviso = e.ganhei ? 'Frota inimiga no fundo do mar.' : 'Sua frota afundou.'; }
+  else if (!meu.pronto) { vez = 'Seus navios'; aviso = ele?.pronto ? 'O outro já está pronto!' : 'Sorteie até gostar e toque em Pronto.'; }
+  else if (!ele?.pronto) { vez = 'Esperando...'; aviso = 'O outro está arrumando os navios.'; }
+  else if (e.vez) { vez = 'SUA VEZ'; aviso = frase(dele, 'O outro') || 'Toque no mar inimigo para atirar.'; }
+  else { vez = 'Vez do outro'; aviso = frase(ult, 'Você') || 'Aguarde o tiro.'; }
+  $('vez').textContent = vez; $('vez').className = e.vez || e.ganhei ? 'minha' : '';
+  $('aviso').textContent = aviso;
+  $('legenda').textContent = meuMar ? 'SEU MAR (seus navios)' : 'MAR DO OUTRO';
+
+  const caidos = meuMar ? e.res.filter(r => r.a).map(r => r.a.length) : e.meusRes.filter(r => r.a).map(r => r.a.length);
+  $('navios').innerHTML = TAM.map(t => { const i = caidos.indexOf(t); if (i >= 0) caidos.splice(i, 1); return `<i class="${i >= 0 ? 'fora' : ''}">${'<b></b>'.repeat(t)}</i>`; }).join('');
+
+  $('sortear').hidden = $('pronto').hidden = meu.pronto;
+  $('ver').hidden = !(meu.pronto && ele?.pronto);
+  $('ver').textContent = meuMar ? 'Ver mar do outro' : 'Ver meus navios';
+  $('denovo').hidden = !e.fim;
+}
+
+$('sortear').onclick = () => { meu.frota = sortear(); guardar(); desenhar(); };
+$('pronto').onclick = () => { meu.pronto = true; guardar(); enviar(); desenhar(); };
+$('ver').onclick = () => { espiar = !verMeu(estado()); desenhar(); };
+const recomecar = () => { meu = novaPartida(meu.n + 1); ele = null; espiar = null; guardar(); enviar(); desenhar(); };
+$('denovo').onclick = recomecar;
+let certeza = 0;
+$('zerar').onclick = () => {
+  if (Date.now() - certeza < 3000) { certeza = 0; $('zerar').textContent = 'Recomeçar'; return recomecar(); }
+  certeza = Date.now(); $('zerar').textContent = 'Toque de novo';
+  setTimeout(() => $('zerar').textContent = 'Recomeçar', 3000);
+};
+enviar(); desenhar();
+setInterval(buscar, 400);
+navigator.wakeLock?.request('screen').catch(() => {});
+</script>
+</body>
+</html>

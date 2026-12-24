@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Natal do Thiago e da Bianca</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(170deg,#12503c 0,#0d2f29 38%,#3d0f2b 100%);background-attachment:fixed;color:#fff7ea;font:17px/1.45 ui-rounded,"Nunito",system-ui,sans-serif;padding:14px 16px 48px;max-width:480px;margin:auto;min-height:100vh}
+#capa{text-align:center;background:#fff7ea;color:#3d0f2b;border-radius:30px;padding:6px 16px 18px;box-shadow:0 10px 30px #0006}
+#capa svg{width:100%;height:150px}
+h1{font-size:46px;line-height:1;letter-spacing:-1px;color:#b3173a}h1 b{color:#12795a}
+#capa p{margin:6px 0 12px;font-weight:600}
+h2{font-size:21px;margin:28px 0 10px;color:#ffd97a}
+.grade{display:flex;flex-direction:column;gap:10px}
+.peca{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border:0;border-radius:22px;background:#fff7ea;color:#2a0f20;font-family:inherit;font-weight:800;font-size:19px;line-height:1.2;text-align:left;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #0005}
+.peca:active{transform:translateY(3px);box-shadow:none}
+.peca svg{flex:none;width:58px;height:58px;padding:11px;border-radius:18px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.peca small{display:block;font-size:14px;font-weight:600;color:#7a5a6b;margin-top:2px}
+.a svg{background:#e8603c}.b svg{background:#12795a}.c svg{background:#c2306b}.d svg{background:#6c4ad1}.e svg{background:#d69a10}
+#sala{margin-top:14px;background:#0006;border-radius:22px;padding:14px;text-align:center}
+#sala button,#sala input{font-family:inherit;font-weight:800;font-size:17px;border:0;border-radius:14px;padding:13px}
+#sala .par button{background:#ffd97a;color:#2a0f20}
+#sala input{width:100%;text-align:center;background:#fff7ea;color:#2a0f20;margin-top:8px}
+#situacao{font-weight:800;margin-bottom:8px}
+.linha{display:flex;justify-content:space-between;gap:10px;padding:13px 4px;border-bottom:1px solid #ffffff22;color:inherit;text-decoration:none;font-weight:800}
+.linha span{color:#d9c7d0;font-weight:500;text-align:right;font-size:14px}
+.tela{display:none}
+button.voltar,.par button,#salvar{border:0;border-radius:16px;background:#fff7ea;color:#2a0f20;font-family:inherit;font-weight:800;font-size:17px;padding:13px 18px;cursor:pointer}
+.par{display:flex;gap:10px;margin-top:10px}.par button{flex:1}
+#regra{margin:14px 0;color:#e8d9e0}
+#carta,#prenda{min-height:260px;border-radius:28px;background:#fff7ea;color:#2a0f20;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:14px;font-size:24px;font-weight:800;line-height:1.25;text-align:center}
+#carta em{font-style:normal;font-size:14px;color:#8a6f7d}
+#sortear{width:100%;margin-top:12px;background:#ffd97a!important}
+#lista-prendas{margin:14px 0 0 20px;color:#e8d9e0}#lista-prendas li{margin-bottom:6px}
+input,textarea{width:100%;margin:6px 0;padding:13px;border-radius:14px;border:0;background:#fff7ea;color:#2a0f20;font-family:inherit;font-size:16px}
+textarea{min-height:64px}
+#salvar{width:100%;background:#ffd97a;margin:10px 0}
+#dosdois div{background:#0006;border-radius:18px;padding:14px 16px;margin-top:10px;overflow-wrap:anywhere}
+#dosdois li{margin-left:18px}
+.fala{padding:12px 14px;border-radius:16px;margin-top:8px;background:#ffffff14}
+.fala.minha{background:#fff7ea;color:#2a0f20;font-weight:700}
+.fala b{display:block;font-size:13px;opacity:.7}
+.fichas{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.fichas button{border:1px solid #ffffff66;background:transparent;color:#fff7ea;border-radius:99px;padding:7px 12px;font-family:inherit;font-size:14px}
+.passo{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff22}.passo b{font-size:24px;color:#ffd97a;min-width:28px}
+#pontos{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin:10px 0}
+#pontos div{background:#0006;border-radius:20px;padding:12px}#pontos strong{display:block;font-size:44px}
+#pontos button{border:0;border-radius:12px;font-size:22px;width:56px;height:46px;margin:2px;background:#fff7ea;color:#2a0f20}
+#luzes{display:flex;justify-content:space-between;margin:0 6px 8px;border-top:2px solid #7fbf9a}
+#luzes i{width:11px;height:15px;border-radius:50%;margin-top:2px;animation:pisca 1.2s infinite alternate}
+@keyframes pisca{to{opacity:.3}}
+#neve{position:fixed;inset:0;pointer-events:none;z-index:5}
+#neve i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff9;animation:cai linear infinite}
+@keyframes cai{to{transform:translate(30px,105vh)}}
+#musica{border:0;border-radius:99px;padding:11px 20px;font-family:inherit;font-weight:800;font-size:16px;background:#b3173a;color:#fff}
+#quadro{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;z-index:20;background:#1b1030}
+@media (prefers-reduced-motion:reduce){#neve{display:none}#luzes i{animation:none}}
+.quem button{display:block;width:100%;margin-top:12px;border:0;border-radius:26px;padding:26px;font-family:inherit;font-weight:800;font-size:30px;color:#fff;cursor:pointer}
+#eu1{background:#1673a8}#eu2{background:#c2306b}
+#topo{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0006;border-radius:18px;padding:12px 14px;margin-top:12px;font-weight:800}
+#topo button{border:0;border-radius:12px;padding:9px 12px;background:#fff7ea;color:#2a0f20;font-family:inherit;font-weight:800}
+#ritmos{display:flex;flex-wrap:wrap;gap:8px}
+#ritmos button{flex:1 1 90px;border:0;border-radius:99px;padding:13px 8px;font-family:inherit;font-weight:800;font-size:16px;background:#fff7ea;color:#2a0f20;cursor:pointer}
+#ritmos button.sel{background:#ffd97a;outline:3px solid #fff}
+.t{--cor:#1673a8}.b2{--cor:#c2306b}
+.par button.sel{background:var(--cor,#e8603c);color:#fff}
+.area{background:#fff7ea;color:#2a0f20;border-radius:22px;padding:14px;margin-top:12px}
+.area h3{font-size:19px;margin-bottom:4px}
+.area .fichas button{border:2px solid #d8c7b4;color:#2a0f20;background:transparent;font-weight:700}
+.area .fichas button.sel{background:#12795a;border-color:#12795a;color:#fff}
+.area input{background:#f0e6d8;margin:4px 0 0}
+#barraMetas{position:sticky;bottom:0;padding:10px 0;background:#2b1630}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.duas>div{background:#0006;border-radius:18px;padding:12px;border-top:6px solid var(--cor);overflow-wrap:anywhere;font-size:15px}
+.duas h3{margin-bottom:6px}.duas p{margin-bottom:8px}.duas small{display:block;color:#ffd97a;font-weight:800}
+.caixa{background:#fff7ea;color:#2a0f20;border-radius:24px;padding:16px;text-align:center;border-top:10px solid var(--cor)}
+.caixa strong{display:block;font-size:56px;line-height:1.1}
+.caixa button{width:100%;border:0;border-radius:14px;padding:12px 4px;margin-top:6px;font-family:inherit;font-weight:800;font-size:16px;background:var(--cor);color:#fff}
+.caixa button.menos{background:#e9ddcb;color:#2a0f20;font-size:13px;padding:8px}
+ol{margin:8px 0 0 22px}ol li{margin-bottom:8px}
+#vezMissao{font-size:26px;font-weight:800;text-align:center;margin:10px 0}
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="vidro" viewBox="0 0 48 48"><circle cx="9" cy="34" r="6"/><circle cx="39" cy="14" r="6"/><path d="M13 29L35 19M17 33L37 24M22 25l4 4-2 4"/></symbol>
+  <symbol id="sumo" viewBox="0 0 48 48"><circle cx="14" cy="24" r="9"/><circle cx="35" cy="24" r="9"/><path d="M24 8v6M24 34v6M11 22h.1M38 22h.1M11 29l6-2M38 29l-6-2"/></symbol>
+  <symbol id="olho" viewBox="0 0 48 48"><path d="M4 24c10-16 30-16 40 0-10 16-30 16-40 0z"/><circle cx="24" cy="24" r="6"/><path d="M12 10l3 4M36 10l-3 4M24 6v5"/></symbol>
+  <symbol id="balanca" viewBox="0 0 48 48"><path d="M24 8v32M14 40h20M10 14h28M10 14L4 27h12zM38 14l-6 13h12z"/></symbol>
+  <symbol id="fogo" viewBox="0 0 48 48"><path d="M25 5c2 10 13 13 13 24a14 14 0 01-28 0c0-6 3-9 6-12 0 5 3 6 4 6 4-4 1-11 5-18z"/></symbol>
+  <symbol id="estrela" viewBox="0 0 48 48"><path d="M24 5l6 12 13 2-9 9 2 14-12-7-12 7 2-14-9-9 13-2z"/></symbol>
+  <symbol id="presente" viewBox="0 0 48 48"><path d="M8 20h32v22H8zM5 13h38v7H5zM24 13v29M24 13c-12 2-14-10-7-9 4 0 6 5 7 9 1-4 3-9 7-9 7-1 5 11-7 9"/></symbol>
+  <symbol id="mascara" viewBox="0 0 48 48"><path d="M7 9c11 5 23 5 34 0v13c0 11-9 19-17 19S7 33 7 22zM14 21h6M28 21h6M17 30c5 4 9 4 14 0"/></symbol>
+  <symbol id="alvo" viewBox="0 0 48 48"><circle cx="21" cy="27" r="16"/><circle cx="21" cy="27" r="7"/><path d="M21 27L41 7M34 7h7v7"/></symbol>
+</svg>
+
+<div id="entrada" class="tela quem">
+  <h2>Quem está com este celular?</h2>
+  <p>Cada um toca no seu nome. Os dois celulares se acham sozinhos.</p>
+  <button id="eu1">Sou o Thiago</button>
+  <button id="eu2">Sou a Bianca</button>
+</div>
+
+<div id="menu" class="tela">
+  <div id="luzes" aria-hidden="true"></div>
+  <header id="capa">
+    <svg viewBox="0 0 320 150" aria-hidden="true">
+      <ellipse cx="160" cy="140" rx="150" ry="9" fill="#e6ddcd"/>
+      <path d="M160 12L118 62h20L104 100h24L88 134h144l-40-34h24L182 62h20z" fill="#12795a"/>
+      <rect x="150" y="134" width="20" height="10" fill="#7a4a2b"/>
+      <path d="M160 2l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#f4b41a"/>
+      <circle cx="146" cy="56" r="6" fill="#b3173a"/><circle cx="178" cy="82" r="6" fill="#f4b41a"/><circle cx="132" cy="92" r="6" fill="#4cc9f0"/><circle cx="196" cy="116" r="6" fill="#c2306b"/><circle cx="120" cy="120" r="6" fill="#ff8a3d"/><circle cx="158" cy="110" r="6" fill="#b388ff"/>
+      <g><rect x="42" y="106" width="34" height="32" rx="4" fill="#b3173a"/><rect x="56" y="106" width="7" height="32" fill="#f4b41a"/><path d="M59 106c-14-3-13-16 0-6 13-10 14 3 0 6z" fill="#f4b41a"/></g>
+      <g><rect x="238" y="112" width="40" height="26" rx="4" fill="#6c4ad1"/><rect x="254" y="112" width="8" height="26" fill="#fff"/><rect x="236" y="108" width="44" height="8" rx="2" fill="#8a6ae0"/></g>
+      <g fill="#cfe3f5"><circle cx="30" cy="30" r="3"/><circle cx="70" cy="62" r="2"/><circle cx="262" cy="34" r="3"/><circle cx="292" cy="72" r="2"/><circle cx="96" cy="24" r="2"/><circle cx="232" cy="70" r="2"/></g>
+    </svg>
+    <h1>Natal <b>a dois</b></h1><p>Thiago e Bianca. Vinho na mão, dignidade opcional.</p>
+  </header>
+  <div id="topo"><span id="situacao" role="status"></span><button id="trocar">Trocar nome</button></div>
+  <h2>Jukebox de Natal</h2>
+  <div id="ritmos"></div>
+  <h2>Jogos em dupla</h2>
+  <div class="grade">
+    <a class="peca b" href="https://mohammad-ayeshh.github.io/hot-boy-cool-girl/" target="_blank" rel="noopener"><svg><use href="#fogo"/></svg><div>Fogo e água<small>Os dois juntos. Deitem o celular. Está em inglês e tem sala própria: um cria e manda o link</small></div></a>
+    <button class="peca d" data-abre="naval.html"><svg><use href="#estrela"/></svg><div>Batalha naval<small>Afunde os navios do outro</small></div></button>
+    <button class="peca c" data-abre="quem.html"><svg><use href="#olho"/></svg><div>Quem é quem<small>Descubra o personagem secreto</small></div></button>
+    <button class="peca e" data-abre="stop.html"><svg><use href="#balanca"/></svg><div>Stop<small>Letra sorteada e correria</small></div></button>
+  </div>
+  <h2>Fofoca e risada</h2>
+  <div class="grade">
+    <button class="peca c" data-abre="historias.html"><svg><use href="#olho"/></svg><div>Babado da noite<small>Episódios longos para narrar e comentar</small></div></button>
+    <button class="peca d" data-abre="barraco.html"><svg><use href="#mascara"/></svg><div>Barraco dublado<small>Cenas longas, em atos, cada um num papel</small></div></button>
+    <button class="peca a" data-jogo="prefere"><svg><use href="#balanca"/></svg><div>E aí, vai?<small>Situações para decidir</small></div></button>
+    <button class="peca e" id="abrirMissoes"><svg><use href="#fogo"/></svg><div>Missões da noite<small>Uma vez de cada um, valendo ponto</small></div></button>
+  </div>
+  <h2>Nossa viagem de 2027</h2>
+  <div class="grade">
+    <button class="peca b" data-abre="viagem.html"><svg><use href="#alvo"/></svg><div>Organizador de viagem<small>Destinos, passagem, custos e plano dos dois</small></div></button>
+  </div>
+  <h2>A noite</h2>
+  <div class="grade">
+    <button class="peca b" id="abrirPlacar"><svg><use href="#estrela"/></svg><div>Placar<small>Quem está ganhando a noite</small></div></button>
+    <button class="peca c" id="abrirPrendas"><svg><use href="#presente"/></svg><div>Pagar prenda<small>O castigo de quem perde</small></div></button>
+    <button class="peca d" id="abrirMetas"><svg><use href="#alvo"/></svg><div>Metas 2027<small>As do Thiago e as da Bianca</small></div></button>
+  </div>
+</div>
+
+<div id="cartas" class="tela">
+  <button class="voltar">Voltar</button>
+  <p id="regra"></p>
+  <div id="carta" aria-live="polite"></div>
+  <div class="par"><button id="ant">Anterior</button><button id="prox">Próxima</button></div>
+</div>
+
+<div id="missoes" class="tela">
+  <button class="voltar">Voltar</button>
+  <p id="vezMissao"></p>
+  <div id="carta2" class="caixa" style="--cor:#d69a10;font-size:24px;font-weight:800;min-height:230px;display:flex;align-items:center;justify-content:center"></div>
+  <div class="par"><button id="cumpri">Cumpriu (+1 ponto)</button><button id="arregou">Arregou (paga prenda)</button></div>
+</div>
+
+<div id="placar" class="tela">
+  <button class="voltar">Voltar</button>
+  <h2>Placar da noite</h2>
+  <div id="pontos" class="duas"></div>
+  <h2>Como funciona</h2>
+  <ol>
+    <li>Ganhou um jogo: toque em <b>+1</b> no seu nome.</li>
+    <li>Cumpriu uma missão: o ponto entra sozinho.</li>
+    <li>Arregou ou perdeu: paga prenda.</li>
+    <li>Quem fizer <b>10 pontos</b> primeiro vence a noite e escolhe a última prenda do outro.</li>
+  </ol>
+  <h2>Ordem boa para a noite</h2>
+  <ol>
+    <li>E aí, vai? (para esquentar)</li>
+    <li>Batalha naval ou Quem é quem</li>
+    <li>Babado da noite</li>
+    <li>Pausa do cigarrinho, com água e beliscos</li>
+    <li>Stop e Fogo e água</li>
+    <li>Barraco dublado e Missões</li>
+    <li>Metas 2027, na virada</li>
+  </ol>
+  <div class="par"><button id="zerar">Zerar placar</button></div>
+</div>
+
+<div id="prendas" class="tela">
+  <button class="voltar">Voltar</button>
+  <h2>Pagar prenda</h2>
+  <p>Quem perdeu aperta o botão e cumpre na hora.</p>
+  <div id="prenda" aria-live="polite">Vamos ver o castigo</div>
+  <div class="par"><button id="sortear">Sortear prenda</button></div>
+</div>
+
+<div id="metas" class="tela">
+  <button class="voltar">Voltar</button>
+  <h2>Metas 2027</h2>
+  <div class="par"><button data-quem="1" class="t">Thiago</button><button data-quem="2" class="b2">Bianca</button><button data-quem="0">Ver as duas</button></div>
+  <div id="editar">
+    <p id="deQuem"></p>
+    <div id="campos"></div>
+    <div id="barraMetas"><button id="salvar">Guardar</button><p id="status" role="status"></p></div>
+  </div>
+  <div id="dosdois" class="duas"></div>
+</div>
+
+<div id="falta" class="tela">
+  <button class="voltar">Voltar</button>
+  <h2>O outro celular ainda não apareceu</h2>
+  <p>Os dois precisam estar com este site aberto, cada um no seu nome. Assim que o topo disser "Ligados", é só escolher o jogo.</p>
+</div>
+
+<iframe id="quadro" title="Jogo" allow="autoplay; vibrate; screen-wake-lock" src="about:blank"></iframe>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="motor.js"></script>
+<script src="musica.js"></script>
+<script src="conteudo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

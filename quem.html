@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Quem é quem</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
+body{background:linear-gradient(170deg,#4a1d6b,#8c2461 55%,#c2455a);color:#fff;font:16px ui-rounded,"Nunito",system-ui,sans-serif;height:100dvh;overflow:hidden;touch-action:manipulation;display:flex;flex-direction:column;gap:5px;padding:5px 6px 7px}
+header{display:flex;justify-content:space-between;align-items:center;gap:6px;height:46px;flex:none}
+header a{color:#fff;text-decoration:none;background:#0004;border-radius:12px;padding:7px 12px;font-weight:800}
+#segredo{display:flex;align-items:center;gap:6px;background:#ffd97a;color:#2a0f20;border-radius:14px;padding:2px 10px 2px 4px;font-size:11px;font-weight:700;height:46px;min-width:0}
+#segredo svg{width:42px;height:42px;flex:none}
+#segredo b{display:block;font-size:14px;white-space:nowrap}
+#regra{font-size:12px;text-align:center;opacity:.92;flex:none}
+#vez{font-size:28px;font-weight:900;text-align:center;border-radius:14px;background:#0005;line-height:1.3;flex:none}
+#vez.minha{background:linear-gradient(90deg,#ffb02e,#ff5d73);box-shadow:0 0 16px #ffb02e88}
+#aviso{font-size:14px;font-weight:800;min-height:36px;display:flex;align-items:center;justify-content:center;text-align:center;color:#ffe680;line-height:1.25;flex:none}
+#mesa{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);gap:4px}
+#mesa button{border:0;border-radius:10px;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;font-family:inherit;color:#2a0f20;padding:1px;overflow:hidden}
+#mesa svg{flex:1;min-height:0;width:100%}
+#mesa span{font-size:10px;font-weight:800;white-space:nowrap;line-height:12px}
+#mesa .fora{opacity:.22;filter:grayscale(1)}
+#mesa.chutando button:not(.fora){outline:3px solid #7dffa8;outline-offset:-3px}
+#acoes{display:flex;gap:8px;height:58px;flex:none}
+#acoes button{flex:1;border:0;border-radius:16px;font-family:inherit;font-weight:900;font-size:19px;color:#2a0f20;background:#ffd97a;box-shadow:0 4px 0 #0005}
+#acoes button.verde{background:#7dffa8}
+#acoes button:disabled{opacity:.35}
+#perguntas{position:fixed;inset:0;background:#2a0f3af2;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:7px;padding:10px}
+#perguntas button{border:0;border-radius:14px;background:#fff7ea;color:#2a0f20;font-family:inherit;font-weight:800;font-size:15px;line-height:1.15;padding:2px 6px;min-height:0}
+#perguntas button:disabled{opacity:.3}
+#perguntas #fechar{background:#ff5d73;color:#fff}
+[hidden]{display:none!important}
+</style>
+<script>
+if (parent === window || !parent.Rede) location.replace('index.html');
+else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '/') { e.preventDefault(); parent.fecharJogo(); } }, true); }
+</script>
+</head>
+<body>
+<header><a href="/">Voltar</a><div id="segredo"></div></header>
+<p id="regra">Pergunte, toque para eliminar e chute: quem descobrir o segredo do outro vence.</p>
+<div id="vez"></div>
+<div id="aviso"></div>
+<div id="mesa"></div>
+<div id="acoes">
+  <button id="perguntar">Perguntar</button>
+  <button id="chutar" class="verde">Chutar</button>
+  <button id="denovo" class="verde" hidden>Jogar de novo</button>
+</div>
+<div id="perguntas" hidden></div>
+<script>
+const $ = id => document.getElementById(id);
+const eu = parent.Rede.eu, outro = 3 - eu, sala = parent.Rede.sala;
+const CHAVE = `quem:${sala}:${eu}`;
+
+// nome, sexo, pele, corte, cor do cabelo, extras
+const P = (nome, sexo, pele, corte, cor, extras = '') => ({ nome, sexo, pele, corte, cor, x: new Set(extras.split(' ').filter(Boolean)) });
+const GENTE = [
+  P('Tio Pavê', 'h', 1, 'careca', 'preto', 'bigode gravata'),
+  P('Dona Farofa', 'm', 2, 'coque', 'grisalho', 'oculos brinco batom'),
+  P('Kelly Glitter', 'm', 0, 'longo', 'rosa', 'brinco batom lingua'),
+  P('Seu Rabanada', 'h', 0, 'curto', 'grisalho', 'barba oculos chapeu'),
+  P('Jurema Turbo', 'm', 3, 'black', 'preto', 'brinco'),
+  P('Valdo Sofrência', 'h', 2, 'longo', 'castanho', 'bigode chapeu'),
+  P('Priscila Boleto', 'm', 1, 'curto', 'loiro', 'oculos batom gravata'),
+  P('Beto Moicano', 'h', 1, 'moicano', 'verde', 'brinco lingua'),
+  P('Vó Turbinada', 'm', 0, 'black', 'grisalho', 'oculos chapeu batom'),
+  P('Jorjão Soneca', 'h', 3, 'careca', 'preto', 'barba dorme'),
+  P('Suelen Sirene', 'm', 2, 'longo', 'ruivo', 'batom dorme'),
+  P('Cleiton Wi-Fi', 'h', 0, 'black', 'ruivo', 'oculos'),
+  P('Lady Tender', 'm', 1, 'coque', 'loiro', 'chapeu brinco batom'),
+  P('Nando Cunhado', 'h', 2, 'curto', 'preto', 'oculos lingua'),
+  P('Tainá Fofoca', 'm', 3, 'coque', 'preto', 'lingua'),
+  P('Gil Pochete', 'h', 1, 'curto', 'loiro', 'brinco gravata'),
+  P('Rose Karaokê', 'm', 0, 'curto', 'azul', 'brinco batom'),
+  P('Profeta Zeca', 'h', 3, 'longo', 'grisalho', 'barba'),
+  P('Lurdinha Brava', 'm', 2, 'moicano', 'ruivo', 'oculos brinco'),
+  P('DJ Peru', 'h', 2, 'moicano', 'azul', 'oculos barba chapeu'),
+  P('Cida Cochilo', 'm', 1, 'black', 'castanho', 'dorme chapeu'),
+  P('Quinho Gogó', 'h', 0, 'longo', 'loiro', 'lingua gravata'),
+  P('Irmã Cereja', 'm', 3, 'careca', 'preto', 'brinco batom oculos'),
+  P('Zé Picanha', 'h', 3, 'curto', 'castanho', 'bigode barba lingua'),
+];
+const tem = x => p => p.x.has(x), cab = c => p => p.corte !== 'careca' && p.cor === c;
+const PERGUNTAS = [
+  ['É mulher?', p => p.sexo === 'm'], ['É homem?', p => p.sexo === 'h'],
+  ['Usa óculos?', tem('oculos')], ['Usa chapéu?', tem('chapeu')],
+  ['Tem barba?', tem('barba')], ['Tem bigode?', tem('bigode')],
+  ['Usa brinco?', tem('brinco')], ['Usa batom?', tem('batom')],
+  ['É careca?', p => p.corte === 'careca'], ['Cabelo comprido?', p => p.corte === 'longo'],
+  ['Cabelo preto?', cab('preto')], ['Cabelo loiro?', cab('loiro')],
+  ['Cabelo ruivo?', cab('ruivo')], ['Cabelo castanho?', cab('castanho')],
+  ['Cabelo grisalho?', cab('grisalho')], ['Cabelo rosa, azul ou verde?', p => ['rosa', 'azul', 'verde'].some(c => cab(c)(p))],
+  ['Mostrando a língua?', tem('lingua')], ['Está de olhos fechados?', tem('dorme')],
+  ['Usa gravata?', tem('gravata')],
+];
+
+const PELE = ['#ffdcbd', '#edb98a', '#c98a5a', '#8d5a3b'];
+const TINTA = { preto: '#1d1a22', castanho: '#7a4a24', loiro: '#ffd23f', ruivo: '#f0641e', grisalho: '#c9ced8', rosa: '#ff4fa3', azul: '#2f8bff', verde: '#2fc45a' };
+const FUNDO = ['#ffe3a3', '#b8ecff', '#c9f5c0', '#ffd0e4', '#e2d4ff', '#ffd3b8'];
+const ROUPA = ['#e8454f', '#2f8f83', '#6a4fd6', '#ef8a1d', '#1f6fc4', '#c23a8c'];
+function rosto(i) {
+  const p = GENTE[i], h = TINTA[p.cor], pele = PELE[p.pele], x = k => p.x.has(k);
+  const S = 'stroke="#2a0f20" stroke-width="2.5" stroke-linecap="round" fill="none"';
+  let tras = '', frente = '';
+  if (p.corte === 'longo') tras = `<path d="M20 52Q18 12 50 12T80 52L86 92Q70 96 68 70H32Q30 96 14 92Z" fill="${h}"/>`;
+  if (p.corte === 'black') tras = [[24, 40, 15], [76, 40, 15], [33, 24, 16], [67, 24, 16], [50, 19, 17], [22, 56, 11], [78, 56, 11]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="${h}"/>`).join('');
+  if (p.corte === 'coque') tras = `<circle cx="50" cy="14" r="13" fill="${h}"/>`;
+  if (p.corte === 'curto' || p.corte === 'longo' || p.corte === 'coque') frente = `<path d="M25 50Q21 19 50 19T75 50Q68 34 56 31Q42 42 25 50Z" fill="${h}"/>`;
+  if (p.corte === 'black') frente = `<path d="M26 46Q30 24 50 25T74 46Q62 31 50 34T26 46Z" fill="${h}"/>`;
+  if (p.corte === 'moicano') frente = `<path d="M42 34L36 10L46 18L50 0L55 18L65 9L58 34Q50 29 42 34Z" fill="${h}"/>`;
+  if (p.corte === 'careca') frente = '<path d="M36 33Q42 27 52 27" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/>';
+
+  let s = `<rect width="100" height="100" rx="12" fill="${FUNDO[i % 6]}"/>${tras}
+    <path d="M16 100Q18 76 50 76T84 100Z" fill="${ROUPA[(i * 5) % 6]}"/>
+    <circle cx="25" cy="54" r="7" fill="${pele}"/><circle cx="75" cy="54" r="7" fill="${pele}"/>
+    <ellipse cx="50" cy="52" rx="25" ry="29" fill="${pele}"/>
+    <circle cx="33" cy="63" r="5" fill="#ff6b6b" opacity=".35"/><circle cx="67" cy="63" r="5" fill="#ff6b6b" opacity=".35"/>`;
+  if (x('barba')) s += `<path d="M26 55Q26 92 50 92T74 55Q68 68 50 63T26 55Z" fill="${h}"/>`;
+  s += frente;
+  s += x('dorme') ? `<path d="M35 49q5 5 10 0M55 49q5 5 10 0" ${S}/>` : `<circle cx="40" cy="49" r="4" fill="#fff"/><circle cx="60" cy="49" r="4" fill="#fff"/><circle cx="40.5" cy="49.5" r="2.6" fill="#2a0f20"/><circle cx="59.5" cy="49.5" r="2.6" fill="#2a0f20"/>`;
+  s += `<path d="M34 41q6-4 11-1M55 40q6-3 11 1" ${S}/><path d="M50 53q-4 7 2 7" ${S}/>`;
+  s += x('batom') ? '<path d="M40 70Q45 66 50 69Q55 66 60 70Q50 80 40 70Z" fill="#e0103f"/>'
+    : `<path d="M40 69Q50 77 60 69" stroke="${x('barba') ? '#fff' : '#7a1f2b'}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  if (x('lingua')) s += '<path d="M45 73Q44 86 50 86T55 73Z" fill="#ff5d8f" stroke="#a8204c" stroke-width="1.5"/>';
+  if (x('bigode')) s += `<path d="M50 62Q42 58 36 66Q28 70 27 62Q30 76 41 72Q48 69 50 66Q52 69 59 72Q70 76 73 62Q72 70 64 66Q58 58 50 62Z" fill="${h}" stroke="#2a0f20" stroke-width="1"/>`;
+  if (x('oculos')) s += '<g stroke="#152a5e" stroke-width="3" fill="#8fd8ff55"><circle cx="39" cy="49" r="9"/><circle cx="61" cy="49" r="9"/><path d="M48 48h4M30 48l-5-2M70 48l5-2" fill="none"/></g>';
+  if (x('brinco')) s += '<circle cx="23" cy="65" r="5" fill="#ffd23f" stroke="#a86b00" stroke-width="2"/><circle cx="77" cy="65" r="5" fill="#ffd23f" stroke="#a86b00" stroke-width="2"/>';
+  if (x('gravata')) s += '<path d="M46 82h8l5 14-9 5-9-5Z" fill="#111" stroke="#fff" stroke-width="1.5"/>';
+  if (x('chapeu')) s += '<path d="M28 30Q33 2 70 6L86 26Q74 14 68 30Z" fill="#e0202f"/><rect x="22" y="26" width="54" height="10" rx="5" fill="#fff"/><circle cx="86" cy="27" r="7" fill="#fff"/>';
+  if (x('dorme')) s += '<text x="76" y="24" font-size="17" font-weight="900" fill="#3b2a8c">z</text><text x="86" y="13" font-size="12" font-weight="900" fill="#3b2a8c">z</text>';
+  return `<svg viewBox="0 0 100 100">${s}</svg>`;
+}
+
+let meu, ele = null, chutando = false, assinatura = '', ultimoEnvio = 0, vezAntes = false;
+const novaPartida = n => ({ n, segredo: Math.random() * GENTE.length | 0, jogadas: [], fora: [] });
+const guardar = () => sessionStorage.setItem(CHAVE, JSON.stringify(meu));
+meu = JSON.parse(sessionStorage.getItem(CHAVE) || 'null') || novaPartida(1);
+guardar();
+
+// o meu celular responde sozinho o que o outro perguntou
+const respostas = () => (ele?.jogadas || []).map(m => 'q' in m ? PERGUNTAS[m.q][1](GENTE[meu.segredo]) : m.c === meu.segredo);
+function estado() {
+  const res = respostas(), meusRes = ele?.res?.slice(0, meu.jogadas.length) || [];
+  const ganhei = meu.jogadas.some((m, i) => 'c' in m && meusRes[i] === true);
+  const perdi = (ele?.jogadas || []).some(m => m.c === meu.segredo);
+  const primeiro = meu.n % 2 ? 1 : 2, fim = ganhei || perdi;
+  const vez = !!ele && !fim && (eu === primeiro ? meu.jogadas.length === ele.jogadas.length : meu.jogadas.length < ele.jogadas.length) && meusRes.length === meu.jogadas.length;
+  return { res, meusRes, ganhei, perdi, fim, vez };
+}
+function enviar() {
+  ultimoEnvio = Date.now();
+  const e = estado();
+  const dados = { s: sala, n: meu.n, jogadas: meu.jogadas, res: e.res, rev: e.fim ? meu.segredo : null };
+  fetch('/duelo', { method: 'POST', body: JSON.stringify({ j: eu, jogo: 'quem', dados }) }).catch(() => {});
+}
+async function buscar() {
+  try {
+    const d = (await (await fetch('/duelo')).json()).quem?.[outro];
+    if (d && d.s === sala) {
+      if (d.n > meu.n) { meu = novaPartida(d.n); chutando = false; guardar(); }
+      const antes = JSON.stringify(ele);
+      ele = d.n === meu.n ? d : null;
+      if (JSON.stringify(ele) !== antes) { desenhar(); enviar(); return; }
+    }
+  } catch {}
+  desenhar();
+  if (Date.now() - ultimoEnvio > 1000) enviar();
+}
+
+function jogar(m) {
+  if (!estado().vez) return;
+  meu.jogadas.push(m); chutando = false;
+  if ('c' in m && !meu.fora.includes(m.c)) meu.fora.push(m.c);
+  $('perguntas').hidden = true; guardar(); enviar(); desenhar();
+}
+const cartas = GENTE.map((p, i) => {
+  const b = document.createElement('button');
+  b.innerHTML = rosto(i) + `<span>${p.nome}</span>`;
+  b.style.background = '#fff7ea';
+  b.onclick = () => {
+    if (chutando) return jogar({ c: i });
+    const k = meu.fora.indexOf(i);
+    k < 0 ? meu.fora.push(i) : meu.fora.splice(k, 1);
+    guardar(); desenhar();
+  };
+  $('mesa').append(b); return b;
+});
+PERGUNTAS.forEach(([texto], q) => {
+  const b = document.createElement('button');
+  b.textContent = texto; b.onclick = () => jogar({ q });
+  $('perguntas').append(b);
+});
+const fechar = Object.assign(document.createElement('button'), { id: 'fechar', textContent: 'Fechar', onclick: () => $('perguntas').hidden = true });
+$('perguntas').append(fechar);
+
+function desenhar() {
+  const e = estado();
+  const sig = JSON.stringify([meu, ele, chutando, e.vez]);
+  if (sig === assinatura) return;
+  assinatura = sig;
+  if (e.vez && !vezAntes) navigator.vibrate?.(80);
+  vezAntes = e.vez;
+  if (!e.vez) { chutando = false; $('perguntas').hidden = true; }
+
+  // no fim, o segredo do outro fica em destaque
+  const revelado = e.fim && ele?.rev != null ? ele.rev : null;
+  cartas.forEach((b, i) => {
+    b.className = revelado === null ? (meu.fora.includes(i) ? 'fora' : '') : (i === revelado ? '' : 'fora');
+    b.style.background = i === revelado ? '#7dffa8' : '#fff7ea';
+  });
+  $('mesa').className = chutando ? 'chutando' : '';
+  $('segredo').innerHTML = rosto(meu.segredo) + `<div>Seu segredo<b>${GENTE[meu.segredo].nome}</b></div>`;
+
+  const fala = (m, r) => 'q' in m ? `${PERGUNTAS[m.q][0]} ${r ? 'SIM' : 'NÃO'}` : `chutou ${GENTE[m.c].nome}: ${r ? 'ACERTOU' : 'errou'}`;
+  const linhas = [];
+  const n = meu.jogadas.length, dela = ele?.jogadas || [];
+  if (n && e.meusRes[n - 1] !== undefined) linhas.push('Você: ' + fala(meu.jogadas[n - 1], e.meusRes[n - 1]));
+  if (dela.length) linhas.push('O outro: ' + fala(dela[dela.length - 1], e.res[dela.length - 1]));
+
+  let vez;
+  if (e.fim) vez = e.ganhei ? 'VOCÊ VENCEU!' : 'O outro venceu';
+  else if (!ele) vez = 'Esperando...';
+  else vez = e.vez ? 'SUA VEZ' : 'Vez do outro';
+  $('vez').textContent = vez; $('vez').className = e.vez || e.ganhei ? 'minha' : '';
+  let aviso = linhas.join('\n');
+  if (chutando) aviso = 'Toque em quem você acha que é.';
+  else if (e.fim && revelado !== null) aviso = `O segredo do outro era ${GENTE[revelado].nome}.`;
+  else if (!aviso) aviso = !ele ? 'O outro ainda está chegando.' : e.vez ? 'Faça uma pergunta ou chute.' : 'O outro está pensando.';
+  $('aviso').textContent = aviso; $('aviso').style.whiteSpace = 'pre-line';
+
+  $('perguntar').hidden = $('chutar').hidden = e.fim;
+  $('denovo').hidden = !e.fim;
+  $('perguntar').disabled = $('chutar').disabled = !e.vez;
+  $('chutar').textContent = chutando ? 'Cancelar' : 'Chutar';
+  [...$('perguntas').children].forEach((b, q) => { if (q < PERGUNTAS.length) b.disabled = meu.jogadas.some(m => m.q === q); });
+}
+
+$('perguntar').onclick = () => { chutando = false; desenhar(); $('perguntas').hidden = false; };
+$('chutar').onclick = () => { chutando = !chutando; desenhar(); };
+$('denovo').onclick = () => { meu = novaPartida(meu.n + 1); ele = null; chutando = false; guardar(); enviar(); desenhar(); };
+enviar(); desenhar();
+setInterval(buscar, 400);
+navigator.wakeLock?.request('screen').catch(() => {});
+</script>
+</body>
+</html>

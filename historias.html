@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Babado da noite</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(170deg,#3d0f2b,#1b1030);background-attachment:fixed;color:#fff7ea;font:18px/1.45 ui-rounded,"Nunito",system-ui,sans-serif;padding:14px 16px 120px;max-width:480px;margin:auto;min-height:100vh}
+a{color:#fff7ea;font-weight:800}
+h1{margin:12px 0 4px;font-size:30px}h2{margin:22px 0 8px;font-size:19px;color:#ffd97a}
+button{border:0;border-radius:18px;background:#fff7ea;color:#2a0f20;font-family:inherit;font-weight:800;font-size:17px;padding:14px;cursor:pointer}
+.par{display:flex;gap:10px;margin:10px 0}.par button{flex:1;min-height:76px}
+.par button small{display:block;font-weight:600;font-size:13px}
+.par button.sel{background:#ffd97a;outline:4px solid #fff}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grade button{min-height:92px;text-align:left;font-size:17px;line-height:1.2;box-shadow:0 4px 0 #0005}
+.fala{padding:12px 14px;border-radius:18px;margin-top:8px;background:#ffffff14}
+.fala b{display:block;font-size:14px;letter-spacing:.5px}
+.fala.t b{color:#7cd4ff}.fala.b b{color:#ff9ec9}
+.fala:last-child{font-size:23px;font-weight:800;background:#fff7ea;color:#2a0f20}
+.fala:last-child b{font-size:20px}.fala.t:last-child b{color:#0d5c8c}.fala.b:last-child b{color:#b3175c}
+#barra{position:fixed;bottom:0;left:0;right:0;background:#1b1030;padding:12px 16px;display:flex;gap:10px;max-width:480px;margin:auto}
+#prox{flex:1;background:#ffd97a;font-size:20px}
+.pausa{margin-top:10px;padding:16px;border-radius:22px;background:#ffd97a;color:#2a0f20;font-weight:800}
+.pausa p{font-size:21px;margin:6px 0}.pausa span{display:block;background:#fff7ea;border-radius:12px;padding:10px;margin-top:6px}
+#falas .pausa b{font-size:14px}
+.oculto{display:none!important}
+</style>
+<script>
+if (parent === window || !parent.Rede) location.replace('index.html');
+else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '/') { e.preventDefault(); parent.fecharJogo(); } }, true); }
+</script>
+</head>
+<body>
+<a href="/">Voltar ao menu</a>
+<h1 id="titulo">Babado da noite</h1>
+<div id="escolha">
+  <h2>1. Quem vai narrar?</h2>
+  <p>Quem narra conta a história. O outro comenta, se espanta e zoa. A tela sempre diz o nome de quem lê.</p>
+  <div class="par"><button data-n="1">Thiago narra<small>Bianca comenta</small></button><button data-n="2">Bianca narra<small>Thiago comenta</small></button></div>
+  <h2>2. Escolham a história</h2>
+  <div id="lista"></div>
+</div>
+<div id="falas" class="oculto"></div>
+<div id="barra" class="oculto"><button id="outras">Sair</button><button id="ant">Voltar uma</button><button id="prox">Próxima fala</button></div>
+<script src="episodios.js"></script>
+<script>
+const $ = id => document.getElementById(id), NOMES = ['', 'Thiago', 'Bianca'];
+// o estado vai num número só: história + 100 quando a Bianca narra
+let est = { h: -1, i: 0 }, visto = '', narra = 1;
+const falasDe = h => HISTORIAS[h][2].trim().split('\n');
+const mandar = async d => { est = await (await fetch('/leitura', { method: 'POST', body: JSON.stringify(d) })).json(); desenhar(); };
+function desenhar() {
+  const chave = est.h + ':' + est.i + ':' + narra; if (chave === visto) return; visto = chave;
+  const lendo = est.h >= 0, h = est.h % 100, quemNarra = lendo ? (est.h >= 100 ? 2 : 1) : narra;
+  document.querySelectorAll('[data-n]').forEach(b => b.classList.toggle('sel', +b.dataset.n === narra));
+  $('escolha').classList.toggle('oculto', lendo); $('falas').classList.toggle('oculto', !lendo); $('barra').classList.toggle('oculto', !lendo);
+  $('titulo').textContent = lendo ? HISTORIAS[h][0] : 'Babado da noite';
+  if (!lendo) return;
+  const falas = falasDe(h);
+  $('falas').replaceChildren(...falas.slice(0, est.i).map(l => {
+    if (l[0] === 'P') { // pausa: os dois palpitam antes de seguir
+      const [pergunta, ...opcoes] = l.slice(2).split('|'), caixa = document.createElement('div');
+      caixa.className = 'pausa';
+      caixa.append(Object.assign(document.createElement('b'), { textContent: 'PAUSA: OS DOIS RESPONDEM' }), Object.assign(document.createElement('p'), { textContent: pergunta }), ...opcoes.map((o, k) => Object.assign(document.createElement('span'), { textContent: `${'ABC'[k]}) ${o}` })));
+      return caixa;
+    }
+    const p = document.createElement('p'), quem = l[0] === 'C' ? quemNarra : 3 - quemNarra;
+    p.className = 'fala ' + (quem === 1 ? 't' : 'b');
+    p.append(Object.assign(document.createElement('b'), { textContent: `${NOMES[quem].toUpperCase()} LÊ${quem === parent.Rede.eu ? ' (é você)' : ''}` }), l.slice(2)); return p;
+  }));
+  $('prox').textContent = est.i >= falas.length ? 'Fim da história' : `Próxima fala (${est.i} de ${falas.length})`;
+  scrollTo(0, document.body.scrollHeight);
+}
+for (const cat of [...new Set(HISTORIAS.map(h => h[1]))]) {
+  const titulo = Object.assign(document.createElement('h2'), { textContent: cat }), grade = document.createElement('div');
+  grade.className = 'grade'; grade.style.gridTemplateColumns = '1fr';
+  grade.append(...HISTORIAS.map((h, i) => [h, i]).filter(([h]) => h[1] === cat).map(([h, i]) => Object.assign(document.createElement('button'), { textContent: h[0], onclick: () => mandar({ h: narra === 2 ? i + 100 : i, i: 1 }) })));
+  $('lista').append(titulo, grade);
+}
+document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { narra = +b.dataset.n; desenhar(); });
+$('prox').onclick = () => { if (est.i < falasDe(est.h % 100).length) mandar({ h: est.h, i: est.i + 1 }); };
+$('ant').onclick = () => mandar({ h: est.h, i: Math.max(1, est.i - 1) });
+$('outras').onclick = () => mandar({ h: -1, i: 0 });
+(async function ouvir() {
+  try { est = await (await fetch('/leitura')).json(); desenhar(); } catch {}
+  setTimeout(ouvir, 500);
+})();
+</script>
+</body>
+</html>

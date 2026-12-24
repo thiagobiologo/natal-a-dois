@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Organizador de viagem 2027</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(170deg,#3d0f2b,#1b1030);background-attachment:fixed;color:#fff7ea;font:16px/1.45 ui-rounded,"Nunito",system-ui,sans-serif;padding:12px 14px 40px;max-width:480px;margin:auto;min-height:100vh;overflow-wrap:anywhere}
+a{color:#fff7ea;font-weight:800}
+h1{font-size:26px;line-height:1.1;margin:8px 0 2px}h2{font-size:19px;color:#ffd97a;margin:18px 0 8px}h3{font-size:19px;line-height:1.2}
+button,input,select,textarea{font-family:inherit;font-size:16px;border:0;border-radius:14px}
+button{font-weight:800;background:#fff7ea;color:#2a0f20;padding:12px;cursor:pointer}
+input,select,textarea{width:100%;background:#f0e6d8;color:#2a0f20;padding:11px}
+textarea{min-height:58px;resize:vertical}
+label{display:block;font-weight:800;margin:12px 0 4px}
+#capa svg{display:block;width:100%;height:92px}
+#abas{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px 0;background:#2b1030}
+#abas button{padding:8px 2px;font-size:13px;line-height:1.2}
+#abas button b{display:block;font-size:17px}
+#abas button.sel,.fichas button.sel,.acao{background:#ffd97a;color:#2a0f20}
+.cartao{background:#fff7ea;color:#2a0f20;border-radius:22px;padding:14px;margin-top:12px}
+.cartao a{color:#0d5c8c}
+.cartao h2{color:#2a0f20;margin-top:0}
+.t{border-top:8px solid #1673a8}.b{border-top:8px solid #c2306b}
+.fichas{display:flex;flex-wrap:wrap;gap:6px}
+.fichas button{border:2px solid #d8c7b4;background:transparent;padding:8px 12px;border-radius:99px;font-size:15px}
+.fichas button.sel{border-color:#d69a10}
+.acao,.largo{display:block;width:100%;margin-top:12px;text-align:center}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.selo{display:inline-block;border-radius:99px;padding:3px 10px;margin:2px;font-size:13px;font-weight:800;background:#f0e6d8;color:#2a0f20}
+.selo.ok{background:#12795a;color:#fff}.selo.nao{background:#8a2142;color:#fff}.selo.t1{background:#1673a8;color:#fff;border:0}.selo.t2{background:#c2306b;color:#fff;border:0}
+.destino{padding:0;overflow:hidden}.destino>svg{display:block;width:100%;height:80px}.destino>div{padding:12px 14px 14px}
+.preco{background:#f0e6d8;border-radius:14px;padding:10px;margin-top:8px}.preco strong{display:block;font-size:20px}
+details{margin-top:8px}summary{font-weight:800;cursor:pointer;padding:6px 0}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.links a{display:block;text-align:center;background:#3d0f2b;color:#fff7ea;border-radius:14px;padding:11px 4px;text-decoration:none;font-size:15px}
+.aviso{font-size:13px;opacity:.8;margin-top:6px}
+.total{font-size:26px;font-weight:800;line-height:1.2}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #0002;font-weight:600;margin:0}
+.check input{width:22px;height:22px;flex:none;accent-color:#12795a}
+.tela{display:none}.tela.sel{display:block}
+#status{font-weight:800;margin-top:8px;text-align:center}
+</style>
+<script>
+if (parent === window || !parent.Rede) location.replace('index.html');
+else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '/') { e.preventDefault(); parent.fecharJogo(); } }, true); }
+</script>
+</head>
+<body>
+<a href="/">Voltar ao menu</a>
+<header id="capa">
+  <h1>Nossa viagem 2027</h1>
+  <svg viewBox="0 0 360 92" aria-hidden="true">
+    <path d="M24 70C90 4 250 4 330 62" fill="none" stroke="#ffd97a" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>
+    <circle cx="24" cy="70" r="11" fill="#1673a8"/><circle cx="330" cy="62" r="11" fill="#c2306b"/>
+    <path d="M168 14l34 9c6 2 5 9-1 9l-12-1-13 17-7-1 6-17-12-2-6 7-5-1 4-10-2-10 5-1 8 6 11 1-10-15z" fill="#fff7ea"/>
+    <path d="M0 92q45-22 90-6t90-4 90 2 90-8v16z" fill="#12795a" opacity=".55"/>
+  </svg>
+</header>
+<nav id="abas">
+  <button data-aba="1"><b>1</b>Gostos</button><button data-aba="2"><b>2</b>Destinos</button><button data-aba="3"><b>3</b>Passagem</button><button data-aba="4"><b>4</b>Plano</button>
+</nav>
+
+<section class="tela" id="t1">
+  <div id="meu" class="cartao">
+    <h2 id="quem"></h2>
+    <label for="orc">Quanto VOCÊ consegue gastar na viagem toda (R$)</label>
+    <input id="orc" type="number" inputmode="numeric" min="0" step="100" placeholder="ex.: 4000">
+    <label for="dias">Quantos dias</label>
+    <input id="dias" type="number" inputmode="numeric" min="2" max="30" placeholder="ex.: 7">
+    <label>Em que meses de 2027 dá</label><div class="fichas" id="fMeses"></div>
+    <label>O que você curte</label><div class="fichas" id="fCurte"></div>
+    <label>Destinos que você quer</label><div class="fichas" id="fQuero"></div>
+    <label for="outro">Outro lugar que você sonha</label><input id="outro" maxlength="80" placeholder="escreva aqui">
+    <details id="mest"><summary>Viagem do mestrado (só quem tem)</summary>
+      <label for="mestD">Destino</label><input id="mestD" maxlength="80" placeholder="ainda não sei">
+      <label for="mestQ">Data de ida</label><input id="mestQ" type="date">
+    </details>
+    <p class="aviso">Salva sozinho e vai para o outro celular quando os dois estiverem ligados.</p>
+  </div>
+  <div id="comum" class="cartao"></div>
+  <button class="acao" data-ir="2">Ver destinos para nós dois</button>
+</section>
+
+<section class="tela" id="t2">
+  <p class="aviso" id="criterio">Ordem: gosto dos dois, bolso de quem pode menos, destinos marcados, meses e viagem do mestrado.</p>
+  <div id="destinos"></div>
+</section>
+
+<section class="tela" id="t3">
+  <div class="cartao">
+    <h2>Busca</h2>
+    <label for="destino">Destino</label><select id="destino"></select>
+    <label for="cidade">Saindo de</label><input id="cidade" list="cidades" maxlength="60">
+    <datalist id="cidades"></datalist>
+    <div class="duas"><div><label for="ida">Data de ida</label><input id="ida" type="date"></div><div><label for="nDias">Dias</label><input id="nDias" type="number" inputmode="numeric" min="2" max="30"></div></div>
+  </div>
+  <div id="passagem"></div>
+</section>
+
+<section class="tela" id="t4">
+  <div id="resumo" class="cartao"></div>
+  <div class="cartao">
+    <label for="guardado" style="margin-top:0">Quanto os dois já têm guardado (R$)</label>
+    <input id="guardado" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
+    <div id="guardar"></div>
+    <button class="acao" id="meta">Colocar nas minhas metas 2027</button>
+    <p id="status" role="status"></p>
+  </div>
+  <div class="cartao"><h2>Checklist</h2><div id="check"></div></div>
+  <div class="cartao"><h2>Roteiro dia a dia</h2><p class="aviso">É uma sugestão. Toque e mude do seu jeito.</p><div id="roteiro"></div></div>
+</section>
+
+<details><summary>De onde saíram os números</summary>
+  <p class="aviso">Pesquisa na web feita em 24/12/2026. Passagens: páginas do Decolar, Kayak, Momondo, Mundi, Skyscanner, Melhores Destinos, TAP e Aeroméxico, com datas de coleta diferentes (algumas antigas). Custo por dia: Hostelz, LATAM Travellers, Mantle Magazine, Stingy Nomads, Voyaige, BackpackingIsLife e Digital Backpacker, convertido a US$ 1 = R$ 5,66 (cotação de 22/12/2026). Cultura, comida, passeios, melhor época e documentos são um resumo geral: confirme no site oficial antes de comprar.</p>
+</details>
+
+<script>
+const $ = id => document.getElementById(id), EU = parent.Rede.eu === 2 ? 2 : 1, OUTRO = 3 - EU, NOMES = ['', 'Thiago', 'Bianca'];
+const DOLAR = 5.66, DATA_PESQUISA = '24/12/2026';
+const GOSTOS = { praia: 'Praia', historia: 'História', noite: 'Noite', comida: 'Comida', natureza: 'Natureza', museus: 'Museus', compras: 'Compras' };
+const MESES = ['', 'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+const RG = 'RG em bom estado (de preferência com menos de 10 anos) ou passaporte. Sem visto para turismo.';
+// voo: ida e volta por pessoa saindo de São Paulo (R$); dia: US$ por pessoa (hostel, comida, transporte)
+const DESTINOS = [
+  { id: 'bue', nome: 'Buenos Aires', pais: 'Argentina', cena: 'cidade', tags: ['historia', 'noite', 'comida', 'museus', 'compras'], meses: [3, 4, 5, 9, 10, 11], voo: [1220, 1810], dia: [45, 75], doc: RG,
+    cultura: 'Tango, livrarias, futebol e cafés antigos. Cidade que janta tarde.', comida: 'Parrilla, empanadas, milanesa, alfajor e doce de leite.', fazer: ['San Telmo e a feira de domingo', 'La Boca e o Caminito', 'Recoleta e o cemitério', 'Museu MALBA e os parques de Palermo', 'Noite de milonga (tango)', 'Passeio no Tigre', 'Avenida de Mayo e Café Tortoni'] },
+  { id: 'mdz', nome: 'Mendoza', pais: 'Argentina', cena: 'montanha', tags: ['natureza', 'comida'], meses: [3, 4, 10, 11], voo: [1650, 2600], dia: [45, 75], doc: RG,
+    cultura: 'Terra do vinho aos pés dos Andes, ritmo calmo.', comida: 'Vinho malbec, carne na brasa, empanadas e azeite.', fazer: ['Bicicleta entre vinícolas em Maipú', 'Alta montanha e Puente del Inca', 'Parque General San Martín', 'Termas de Cacheuta', 'Vinícolas de Luján de Cuyo', 'Praça Independência e feira'] },
+  { id: 'mvd', nome: 'Montevidéu', pais: 'Uruguai', cena: 'praia', tags: ['praia', 'comida', 'historia', 'museus'], meses: [1, 2, 3, 11, 12], voo: [1600, 2200], dia: [55, 90], doc: RG,
+    cultura: 'Candombe, mate na rambla e vida tranquila.', comida: 'Chivito, asado, doce de leite e medio y medio.', fazer: ['Rambla no pôr do sol', 'Mercado del Puerto', 'Cidade Velha e Teatro Solís', 'Bate e volta a Colonia del Sacramento', 'Feira de Tristán Narvaja', 'Praia de Pocitos'] },
+  { id: 'scl', nome: 'Santiago e Valparaíso', pais: 'Chile', cena: 'montanha', tags: ['natureza', 'comida', 'museus', 'compras', 'historia'], meses: [3, 4, 7, 9, 10, 11], voo: [1200, 1600], dia: [55, 90], doc: RG,
+    cultura: 'Poesia de Neruda, arte de rua em Valparaíso e a cordilheira no horizonte.', comida: 'Empanada de pino, pastel de choclo, frutos do mar e vinho.', fazer: ['Cerro San Cristóbal', 'Valparaíso e os morros grafitados', 'Cajón del Maipo', 'Museu da Memória', 'Mercado Central', 'Neve nos arredores (junho a setembro)', 'Bairro Lastarria'] },
+  { id: 'asu', nome: 'Assunção', pais: 'Paraguai', cena: 'cidade', tags: ['compras', 'comida', 'historia'], meses: [5, 6, 7, 8, 9], voo: [1500, 2300], dia: [25, 35], doc: RG,
+    cultura: 'Língua guarani no dia a dia, tereré e artesanato. É o mais barato por dia.', comida: 'Chipa, sopa paraguaia, mandioca e carne.', fazer: ['Centro histórico e Panteão dos Heróis', 'Costanera', 'Mercado 4', 'Aregua e o lago Ypacaraí', 'Manzana de la Rivera', 'Compras nos shoppings'] },
+  { id: 'lim', nome: 'Lima', pais: 'Peru', cena: 'praia', tags: ['comida', 'historia', 'museus', 'praia', 'noite'], meses: [1, 2, 3, 4, 11, 12], voo: [1380, 2600], dia: [30, 55], doc: RG,
+    cultura: 'Uma das capitais da gastronomia, com mistura indígena, espanhola, africana e asiática.', comida: 'Ceviche, lomo saltado, ají de gallina e pisco sour.', fazer: ['Miraflores e o calçadão', 'Barranco à noite', 'Centro histórico e catacumbas', 'Museu Larco', 'Huaca Pucllana', 'Parque das águas'] },
+  { id: 'cuz', nome: 'Cusco e Machu Picchu', pais: 'Peru', cena: 'ruina', tags: ['historia', 'natureza', 'comida', 'museus'], meses: [4, 5, 6, 9, 10], voo: [1100, 1630], dia: [25, 50], doc: RG, extra: 'Trem e ingresso de Machu Picchu são caros e ficam fora do custo por dia.',
+    cultura: 'Capital do império inca, língua quéchua e festas andinas. Altitude forte: vá devagar no primeiro dia.', comida: 'Alpaca, milho andino, sopa de quinoa e chicha morada.', fazer: ['Praça de Armas e Qorikancha', 'Machu Picchu', 'Vale Sagrado', 'Sacsayhuamán', 'Bairro de San Blas', 'Montanha Colorida', 'Mercado San Pedro'] },
+  { id: 'lpb', nome: 'La Paz e Uyuni', pais: 'Bolívia', cena: 'montanha', tags: ['natureza', 'historia', 'compras'], meses: [5, 6, 7, 8, 9], voo: [2650, 2680], dia: [25, 40], doc: RG + ' Confira a vacina de febre amarela.',
+    cultura: 'Cultura aimará, mercados de rua e teleféricos. Altitude muito forte.', comida: 'Salteña, api, pique macho e sopa de amendoim.', fazer: ['Teleférico de La Paz', 'Mercado das Bruxas', 'Vale da Lua', 'Salar de Uyuni (3 dias)', 'Tiwanaku', 'Lago Titicaca e Copacabana'] },
+  { id: 'bog', nome: 'Bogotá', pais: 'Colômbia', cena: 'cidade', tags: ['museus', 'historia', 'noite', 'comida', 'compras'], meses: [1, 2, 7, 8, 12], voo: [1840, 2970], dia: [30, 50], doc: RG,
+    cultura: 'Arte de rua, cumbia e café. Clima fresco o ano todo.', comida: 'Ajiaco, arepa, bandeja paisa e café.', fazer: ['La Candelaria e o grafite', 'Museu do Ouro', 'Museu Botero', 'Cerro de Monserrate', 'Catedral de Sal de Zipaquirá', 'Noite na Zona T', 'Mercado de Paloquemao'] },
+  { id: 'mde', nome: 'Medellín e Guatapé', pais: 'Colômbia', cena: 'montanha', tags: ['noite', 'natureza', 'compras', 'comida', 'museus'], meses: [1, 2, 7, 8, 12], voo: [1950, 3000], dia: [30, 50], doc: RG,
+    cultura: 'Cidade da eterna primavera, reggaeton e história de virada social.', comida: 'Bandeja paisa, arepa de chócolo, frutas e café.', fazer: ['Comuna 13', 'Guatapé e a Pedra do Peñol', 'Praça Botero', 'Parque Arví de teleférico', 'Noite em El Poblado', 'Tour do café'] },
+  { id: 'ctg', nome: 'Cartagena', pais: 'Colômbia', cena: 'praia', tags: ['praia', 'historia', 'noite', 'comida'], meses: [1, 2, 3, 4, 12], voo: [1840, 2440], dia: [35, 50], doc: RG,
+    cultura: 'Caribe colonial, herança africana, champeta e salsa.', comida: 'Arroz de coco, peixe frito, patacón e limonada de coco.', fazer: ['Cidade murada', 'Getsemaní à noite', 'Ilhas do Rosário', 'Castelo de San Felipe', 'Praia Blanca (Barú)', 'Pôr do sol nas muralhas'] },
+  { id: 'uio', nome: 'Quito', pais: 'Equador', cena: 'montanha', tags: ['historia', 'natureza', 'museus'], meses: [6, 7, 8, 9], voo: [2080, 2800], dia: [34, 35], doc: RG,
+    cultura: 'Centro colonial enorme e povos andinos, na linha do equador.', comida: 'Locro de batata, ceviche equatoriano, llapingachos e chocolate.', fazer: ['Centro histórico', 'Mitad del Mundo', 'TelefériQo', 'Mercado de Otavalo', 'Vulcão Cotopaxi', 'Termas de Papallacta'] },
+  { id: 'mex', nome: 'Cidade do México', pais: 'México', cena: 'ruina', tags: ['historia', 'comida', 'museus', 'noite', 'compras'], meses: [3, 4, 10, 11, 12], voo: [2660, 4000], dia: [35, 60], doc: 'Passaporte e visto eletrônico (e-Visa), exigido desde 05/02/2026. Pedir antes em visaelectronica.sre.gob.mx.',
+    cultura: 'Astecas, Frida Kahlo, muralismo, mariachi e luta livre.', comida: 'Tacos al pastor, pozole, mole, tamales e churros.', fazer: ['Zócalo e Templo Mayor', 'Pirâmides de Teotihuacán', 'Coyoacán e a casa da Frida', 'Museu de Antropologia', 'Barcos de Xochimilco', 'Luta livre à noite', 'Roma e Condesa'] },
+  { id: 'hav', nome: 'Havana', pais: 'Cuba', cena: 'praia', tags: ['historia', 'praia', 'noite', 'museus'], meses: [1, 2, 3, 4, 12], voo: [2556, 2556], notaVoo: 'Só achei uma promoção antiga (set/2025). Trate como piso e pesquise no link.', dia: [40, 60], doc: 'Passaporte (validade de 6 meses), visto eletrônico, seguro viagem e formulário D’Viajeros.',
+    cultura: 'Son, rumba, carros antigos e revolução. Leve dinheiro: cartão brasileiro costuma não funcionar.', comida: 'Ropa vieja, moros y cristianos, lagosta e mojito.', fazer: ['Havana Velha', 'Malecón no fim da tarde', 'Museu da Revolução', 'Vale de Viñales', 'Praias del Este', 'Música ao vivo'] },
+  { id: 'pty', nome: 'Cidade do Panamá', pais: 'Panamá', cena: 'praia', tags: ['compras', 'praia', 'historia', 'natureza'], meses: [1, 2, 3, 4], voo: [1635, 1635], notaVoo: 'Só achei o menor preço visto, não uma faixa.', dia: [72, 76], doc: 'Passaporte. Sem visto para turismo. Confira a exigência de vacina de febre amarela.',
+    cultura: 'Encontro de Caribe e Pacífico, com o canal e povos indígenas guna.', comida: 'Sancocho, patacón, ceviche e raspado.', fazer: ['Canal do Panamá', 'Casco Antiguo', 'Ilhas de San Blas', 'Compras no Albrook Mall', 'Trilha no Parque Metropolitano', 'Ilha Taboga'] },
+  { id: 'puj', nome: 'Punta Cana e Santo Domingo', pais: 'República Dominicana', cena: 'praia', tags: ['praia', 'noite', 'historia'], meses: [1, 2, 3, 4, 12], voo: [2095, 2320], dia: [77, 79], doc: 'Passaporte e formulário eletrônico de entrada (e-Ticket).',
+    cultura: 'Merengue, bachata e a primeira cidade colonial das Américas.', comida: 'La bandera (arroz, feijão e carne), mangú e peixe com coco.', fazer: ['Praia Bávaro', 'Ilha Saona', 'Zona Colonial de Santo Domingo', 'Cenote Hoyo Azul', 'Noite de bachata', 'Praia Macao'] },
+  { id: 'mad', nome: 'Madri e Toledo', pais: 'Espanha', cena: 'cidade', tags: ['museus', 'historia', 'noite', 'comida', 'compras'], meses: [4, 5, 6, 9, 10], voo: [3900, 4100], dia: [40, 60], doc: 'Passaporte, seguro viagem, passagem de volta, hospedagem e dinheiro comprovados. Sem visto até 90 dias. ETIAS previsto para 2027: confira.',
+    cultura: 'Flamenco, Prado, tapas e rua cheia até tarde.', comida: 'Tortilla, bocadillo de calamares, paella e churros com chocolate.', fazer: ['Museu do Prado (tem horário grátis)', 'Parque do Retiro', 'Bate e volta a Toledo', 'Feira El Rastro', 'La Latina e tapas', 'Gran Vía à noite'] }
+];
+const CODIGOS = { 'São Paulo': 'sao', 'Campinas': 'vcp', 'Rio de Janeiro': 'rio', 'Belo Horizonte': 'bhz', 'Curitiba': 'cwb', 'Porto Alegre': 'poa', 'Florianópolis': 'fln', 'Brasília': 'bsb', 'Salvador': 'ssa', 'Recife': 'rec', 'Fortaleza': 'for', 'Goiânia': 'gyn' };
+const PAIS_EN = { Argentina: 'Argentina', Uruguai: 'Uruguay', Chile: 'Chile', Paraguai: 'Paraguay', Peru: 'Peru', 'Bolívia': 'Bolivia', 'Colômbia': 'Colombia', Equador: 'Ecuador', 'México': 'Mexico', Cuba: 'Cuba', 'Panamá': 'Panama', 'República Dominicana': 'Dominican Republic', Espanha: 'Spain' };
+const BUSCA = { bue: 'Buenos Aires', mdz: 'Mendoza', mvd: 'Montevideo', scl: 'Santiago', asu: 'Asuncion', lim: 'Lima', cuz: 'Cusco', lpb: 'La Paz', bog: 'Bogota', mde: 'Medellin', ctg: 'Cartagena', uio: 'Quito', mex: 'Mexico City', hav: 'Havana', pty: 'Panama City', puj: 'Punta Cana', mad: 'Madrid' };
+
+// ---------- guardar e sincronizar ----------
+const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) || padrao; } catch { return padrao; } };
+const vazio = () => ({ orc: '', dias: '', meses: [], curte: [], quero: [], outro: '', mestD: '', mestQ: '', plano: { t: 0 } });
+let eu = { ...vazio(), ...ler('viagem-' + EU, {}) }, ela = ler('viagem-outro-' + EU, null);
+const plano = () => {
+  const p = (ela?.plano?.t || 0) > eu.plano.t ? ela.plano : eu.plano;
+  return { dest: '', cidade: 'São Paulo', ida: '', dias: '', guardado: '', chk: {}, rot: {}, ...p };
+};
+const enviar = () => fetch('/duelo', { method: 'POST', body: JSON.stringify({ j: EU, jogo: 'viagem', dados: eu }) }).catch(() => {});
+function salvar() { localStorage.setItem('viagem-' + EU, JSON.stringify(eu)); enviar(); }
+function mudarPlano(mudanca) { eu.plano = { ...plano(), ...mudanca, t: Date.now() }; salvar(); }
+
+// ---------- contas ----------
+const el = (tag, texto, classe) => { const e = document.createElement(tag); if (texto !== undefined) e.textContent = texto; if (classe) e.className = classe; return e; };
+const real = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const faixa = ([a, b]) => Math.round(a) === Math.round(b) ? real(a) : `${real(a)} a ${real(b)}`;
+const pessoas = () => [[EU, eu], [OUTRO, ela]].filter(([, p]) => p && (p.curte.length || p.quero.length || p.orc || p.meses.length || p.dias)).sort((a, b) => a[0] - b[0]);
+const bolso = () => { const v = pessoas().map(([, p]) => +p.orc).filter(Boolean); return v.length ? Math.min(...v) : 0; };
+const diasDos = () => { const v = pessoas().map(([, p]) => +p.dias).filter(Boolean); return v.length ? Math.min(...v) : 7; };
+const diasPlano = () => Math.min(30, Math.max(2, +plano().dias || diasDos()));
+const custo = (d, dias) => [0, 1].map(i => d.voo[i] + d.dia[i] * DOLAR * dias); // por pessoa
+const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const mestrado = () => [eu, ela].find(p => p && (p.mestD || p.mestQ));
+const ehDoMestrado = d => { const m = semAcento(mestrado()?.mestD || ''); return m.length > 2 && semAcento(d.nome + ' ' + d.pais).includes(m.split(',')[0]); };
+function nota(d) {
+  const ps = pessoas(); let n = 0;
+  const gosto = ps.filter(([, p]) => p.curte.length).map(([, p]) => p.curte.filter(c => d.tags.includes(c)).length / p.curte.length);
+  if (gosto.length) n += gosto.reduce((a, b) => a + b, 0) / gosto.length * 40 + Math.min(...gosto) * 20;
+  ps.forEach(([, p]) => { if (p.quero.includes(d.id)) n += 15; if (p.meses.some(m => d.meses.includes(m))) n += 5; });
+  if (ehDoMestrado(d)) n += 25;
+  const c = custo(d, diasDos()), tem = bolso(), meio = (c[0] + c[1]) / 2;
+  n += tem ? Math.max(-40, Math.min(20, (tem - meio) / tem * 50)) : -meio / 500;
+  return n;
+}
+const ordenados = () => [...DESTINOS].sort((a, b) => nota(b) - nota(a));
+const escolhido = () => DESTINOS.find(d => d.id === plano().dest) || ordenados()[0];
+
+// ---------- desenhos ----------
+const CENAS = {
+  praia: '<circle cx="270" cy="30" r="17" fill="#ffd97a"/><path d="M0 52q45-10 90 0t90 0 90 0 90 0v28H0z" fill="#1673a8"/><path d="M0 68q90-16 180 0t180-4v16H0z" fill="#f0d9a8"/><path d="M62 70q6-28-2-44" stroke="#7a4a2b" stroke-width="6" fill="none"/><path d="M60 26q-22-10-34 6 20-6 34-6zM60 26q6-22 28-18-20 4-28 18zM60 26q24-6 32 12-16-12-32-12z" fill="#12795a"/>',
+  montanha: '<circle cx="300" cy="24" r="13" fill="#ffd97a"/><path d="M0 80L80 22l45 36 55-46 70 58 40-28 70 38z" fill="#6c4ad1"/><path d="M62 35l18-13 17 14-11-3-7 6-7-5zM162 27l18-15 20 17-13-4-8 7-6-6z" fill="#fff"/><path d="M0 80q90-22 180-4t180-6v10z" fill="#12795a"/>',
+  cidade: '<circle cx="50" cy="24" r="12" fill="#fff7ea"/><g fill="#c2306b"><path d="M20 80V42h34v38zM96 80V30h26v50zM190 80V22h30v58zM276 80V46h40v34z"/></g><g fill="#1673a8"><path d="M58 80V54h34v26zM128 80V48h56v32zM226 80V38h44v42zM322 80V56h28v24z"/></g><path d="M198 22l7-16 7 16z" fill="#ffd97a"/><g stroke="#ffd97a" stroke-width="4" stroke-dasharray="5 7"><path d="M28 52h22M102 40h16M196 34h18M234 50h30M136 60h42M282 58h30"/></g>',
+  ruina: '<circle cx="62" cy="28" r="15" fill="#ffd97a"/><path d="M90 80V66h22V52h22V38h22V24h48v14h22v14h22v14h22v14z" fill="#e8a05c"/><path d="M168 80V24h24v56z" fill="#b96f35"/><path d="M0 80q60-30 120-4t240-2v6z" fill="#12795a"/>'
+};
+const cena = tipo => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 360 80'); s.setAttribute('preserveAspectRatio', 'xMidYMid slice'); s.setAttribute('aria-hidden', 'true'); s.style.background = '#2b1b4a'; s.innerHTML = CENAS[tipo]; return s; };
+
+// ---------- etapa 1 ----------
+const marcar = (caixa, itens, campo) => $(caixa).append(...itens.map(([v, texto]) => {
+  const b = el('button', texto); b.type = 'button';
+  const pintar = () => { b.classList.toggle('sel', eu[campo].includes(v)); b.setAttribute('aria-pressed', eu[campo].includes(v)); };
+  pintar();
+  b.onclick = () => { eu[campo] = eu[campo].includes(v) ? eu[campo].filter(x => x !== v) : [...eu[campo], v]; pintar(); salvar(); desenhar(); };
+  return b;
+}));
+marcar('fMeses', MESES.slice(1).map((m, i) => [i + 1, m]), 'meses');
+marcar('fCurte', Object.entries(GOSTOS), 'curte');
+marcar('fQuero', DESTINOS.map(d => [d.id, d.nome]), 'quero');
+for (const k of ['orc', 'dias', 'outro', 'mestD', 'mestQ']) { $(k).value = eu[k]; $(k).oninput = () => { eu[k] = $(k).value; salvar(); desenhar(); }; }
+$('mest').open = !!(eu.mestD || eu.mestQ);
+$('quem').textContent = `${NOMES[EU]}, responda no seu celular`;
+$('meu').classList.add(EU === 1 ? 't' : 'b');
+
+const linha = (titulo, itens, falta) => { const d = el('div'); d.append(el('label', titulo)); d.append(...(itens.length ? itens.map(i => el('span', i, 'selo ok')) : [el('p', falta)])); return d; };
+function desenharComum() {
+  const c = $('comum'), ps = pessoas(); c.replaceChildren(el('h2', 'Pontos em comum'));
+  for (const [j, p] of ps) {
+    const caixa = el('div');
+    caixa.append(el('span', NOMES[j], 'selo t' + j), ` ${p.orc ? real(+p.orc) : 'sem valor'}, ${p.dias || '?'} dias. ${p.curte.map(x => GOSTOS[x]).join(', ')}${p.outro ? '. Sonha com: ' + p.outro : ''}`);
+    c.append(caixa);
+  }
+  if (ps.length < 2) { c.append(el('p', `Falta ${NOMES[ps.length && ps[0][0] === EU ? OUTRO : EU]} responder no celular. Assim que responder, os pontos em comum aparecem aqui.`)); return; }
+  const [a, b] = ps.map(([, p]) => p), junto = k => a[k].filter(x => b[k].includes(x));
+  c.append(linha('Os dois curtem', junto('curte').map(x => GOSTOS[x]), 'Nada igual ainda. Os destinos vão tentar agradar os dois.'),
+    linha('Meses que dão para os dois', junto('meses').sort((x, y) => x - y).map(x => MESES[x]), 'Nenhum mês em comum: conversem sobre a data.'),
+    linha('Os dois querem ir', junto('quero').map(x => DESTINOS.find(d => d.id === x)?.nome).filter(Boolean), 'Nenhum destino marcado pelos dois.'));
+  if (bolso()) c.append(el('label', 'Conta pelo bolso de quem pode menos'), el('p', `${real(bolso())} por pessoa, ${diasDos()} dias.`));
+}
+
+// ---------- etapa 2 ----------
+function desenharDestinos() {
+  const abertos = new Set([...document.querySelectorAll('#destinos details[open]')].map(d => d.dataset.id));
+  const dias = diasDos(), tem = bolso(), m = mestrado();
+  const itens = ordenados().map((d, i) => {
+    const art = el('article', undefined, 'cartao destino'), dentro = el('div'), c = custo(d, dias);
+    dentro.append(el('h3', `${i + 1}. ${d.nome}`), el('p', d.pais));
+    if (tem) dentro.append(el('span', c[1] <= tem ? 'Cabe no bolso' : c[0] <= tem ? 'Cabe apertado' : 'Acima do bolso', 'selo ' + (c[0] <= tem ? 'ok' : 'nao')));
+    pessoas().forEach(([j, p]) => { const t = p.curte.filter(x => d.tags.includes(x)).map(x => GOSTOS[x]); if (t.length || p.quero.includes(d.id)) dentro.append(el('span', `${NOMES[j]}: ${p.quero.includes(d.id) ? 'quer ir' : t.join(', ')}`, 'selo t' + j)); });
+    if (ehDoMestrado(d)) dentro.append(el('span', 'Viagem do mestrado', 'selo ok'));
+    const preco = el('div', undefined, 'preco');
+    preco.append(el('span', `Estimativa por pessoa, ${dias} dias, com passagem`), el('strong', faixa(c)), el('small', `Dia: ${faixa(d.dia.map(v => v * DOLAR))}. Passagem: ${faixa(d.voo)}.`));
+    const det = el('details'); det.dataset.id = d.id; det.open = abertos.has(d.id);
+    det.append(el('summary', 'Cultura, comida, passeios e documentos'));
+    for (const [t, v] of [['Cultura', d.cultura], ['Comida típica', d.comida], ['O que fazer', d.fazer.join('; ') + '.'], ['Melhor época', d.meses.map(x => MESES[x]).join(', ')], ['Documentos para brasileiro', d.doc], ['Atenção', d.extra]]) if (v) det.append(el('label', t), el('p', v));
+    const b = el('button', plano().dest === d.id ? 'Escolhido. Ver passagem' : 'Escolher este', 'acao');
+    b.onclick = () => { mudarPlano({ dest: d.id }); desenhar(); aba(3); };
+    dentro.append(preco, det, b); art.append(cena(d.cena), dentro); return art;
+  });
+  if (m) itens.unshift(el('p', `Viagem do mestrado: ${m.mestD || 'destino a definir'}${m.mestQ ? ', ' + m.mestQ.split('-').reverse().join('/') : ', data a definir'}.`, 'cartao'));
+  $('destinos').replaceChildren(...itens);
+}
+
+// ---------- etapa 3 ----------
+$('destino').append(...DESTINOS.map(d => new Option(`${d.nome} (${d.pais})`, d.id)));
+$('cidades').append(...Object.keys(CODIGOS).map(c => new Option(c)));
+$('destino').onchange = () => { mudarPlano({ dest: $('destino').value }); desenhar(); };
+for (const [id, k] of [['cidade', 'cidade'], ['ida', 'ida'], ['nDias', 'dias'], ['guardado', 'guardado']]) $(id).oninput = () => { mudarPlano({ [k]: $(id).value }); desenhar(); };
+const fixar = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v; };
+const somaDias = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const link = (texto, url) => Object.assign(el('a', texto), { href: url, target: '_blank', rel: 'noopener' });
+function desenharPassagem() {
+  const p = plano(), d = escolhido(), dias = diasPlano();
+  fixar('destino', d.id); fixar('cidade', p.cidade); fixar('ida', p.ida); fixar('nDias', p.dias || dias);
+  const cidade = p.cidade.trim() || 'São Paulo', sp = semAcento(cidade) === 'sao paulo';
+  const codigo = Object.entries(CODIGOS).find(([n]) => semAcento(n) === semAcento(cidade))?.[1];
+  const ida = p.ida, volta = ida ? somaDias(ida, dias - 1) : '', curto = x => x.slice(2).replaceAll('-', '');
+  const local = BUSCA[d.id], q = encodeURIComponent;
+  const google = `https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=${q(`Flights from ${cidade} to ${local}${ida ? ` on ${ida} through ${volta}` : ''} for 2 adults`)}`;
+  const sky = codigo ? `https://www.skyscanner.com.br/transport/flights/${codigo}/${d.id}/${ida ? curto(ida) + '/' + curto(volta) + '/' : ''}?adultsv2=2` : 'https://www.skyscanner.com.br/';
+  const booking = `https://www.booking.com/searchresults.pt-br.html?ss=${q(local + ', ' + PAIS_EN[d.pais])}&group_adults=2&no_rooms=1&group_children=0&selected_currency=BRL${ida ? `&checkin=${ida}&checkout=${volta}` : ''}`;
+  const hostel = `https://www.hostelworld.com/pwa/s?q=${q(local + ', ' + PAIS_EN[d.pais])}&type=city${ida ? `&from=${ida}&to=${volta}` : ''}&guests=2`;
+  const caixa = el('div', undefined, 'cartao'), preco = el('div', undefined, 'preco');
+  caixa.append(el('h2', `${cidade} para ${d.nome}`));
+  if (sp) {
+    preco.append(el('span', 'Ida e volta por pessoa'), el('strong', faixa(d.voo)), el('span', `Para os dois: ${faixa(d.voo.map(v => v * 2))}`));
+    caixa.append(preco, el('p', `ESTIMATIVA pesquisada em ${DATA_PESQUISA}, não é cotação. Preço muda todo dia e pode não incluir bagagem. ${d.notaVoo || ''}`, 'aviso'));
+  } else {
+    preco.append(el('strong', 'Pesquise no link'), el('span', `Só pesquisamos saindo de São Paulo (${faixa(d.voo)} por pessoa). O plano usa esse valor como referência.`));
+    caixa.append(preco);
+  }
+  const voos = el('div', undefined, 'links'), camas = el('div', undefined, 'links');
+  voos.append(link('Google Flights', google), link('Skyscanner', sky));
+  camas.append(link('Booking', booking), link('Hostelworld', hostel));
+  caixa.append(el('label', 'Ver passagem de verdade'), voos, el('label', 'Ver hospedagem'), camas);
+  if (!ida) caixa.append(el('p', 'Preencha a data de ida para os links já abrirem com as datas.', 'aviso'));
+  if (!codigo) caixa.append(el('p', 'Para essa cidade, escolha a origem dentro do Skyscanner.', 'aviso'));
+  const prox = el('button', 'Montar o plano', 'acao'); prox.onclick = () => aba(4); caixa.append(prox);
+  $('passagem').replaceChildren(caixa);
+}
+
+// ---------- etapa 4 ----------
+function contas() {
+  const p = plano(), d = escolhido(), dias = diasPlano();
+  const total = custo(d, dias).map(v => v * 2), falta = total.map(v => Math.max(0, v - (+p.guardado || 0)));
+  const meses = p.ida ? Math.max(1, Math.ceil((new Date(p.ida + 'T12:00') - Date.now()) / 2629800000)) : 0;
+  return { p, d, dias, total, meses, mensal: meses ? falta.map(v => v / meses) : null };
+}
+const CHECK = ['Os dois com documento válido', 'Exigências de visto, vacina e seguro conferidas no site oficial', 'Férias ou folga combinadas', 'Passagem comprada', 'Hospedagem reservada', 'Seguro viagem', 'Dinheiro e cartão internacional', 'Chip ou eSIM', 'Data do mestrado conferida'];
+function desenharPlano() {
+  const { p, d, dias, total, meses, mensal } = contas();
+  const dataBr = p.ida ? p.ida.split('-').reverse().join('/') : 'data a definir';
+  $('resumo').replaceChildren(el('h2', `${d.nome}, ${d.pais}`), el('p', `${dias} dias, ${dataBr}. Saindo de ${p.cidade || 'São Paulo'}.`), el('label', 'Orçamento estimado dos dois'), el('p', faixa(total), 'total'),
+    el('p', `Passagem, hostel, comida e transporte. Passeios pagos, seguro e documentos ficam por fora. ${d.extra || ''}`, 'aviso'));
+  if (bolso() && total[0] > bolso() * 2) $('resumo').append(el('span', `Passa do que dá hoje (${real(bolso() * 2)} os dois)`, 'selo nao'));
+  fixar('guardado', p.guardado);
+  const g = el('div', undefined, 'preco');
+  if (mensal) g.append(el('span', `Guardar por mês, os dois juntos, por ${meses} ${meses > 1 ? 'meses' : 'mês'}`), el('strong', faixa(mensal)), el('span', `Cada um: ${faixa(mensal.map(v => v / 2))}`));
+  else g.append(el('span', 'Escolham a data de ida na etapa 3 para saber quanto guardar por mês.'));
+  $('guardar').replaceChildren(g);
+  $('check').replaceChildren(...CHECK.map((texto, i) => {
+    const l = el('label', undefined, 'check'), c = el('input'); c.type = 'checkbox'; c.checked = !!p.chk[i];
+    c.onchange = () => mudarPlano({ chk: { ...plano().chk, [i]: c.checked } });
+    l.append(c, el('span', texto)); return l;
+  }));
+  if ($('roteiro').contains(document.activeElement)) return;
+  $('roteiro').replaceChildren(...Array.from({ length: dias }, (_, i) => {
+    const caixa = el('div'), t = el('textarea'), rot = p.rot[d.id] || [];
+    const padrao = i === 0 ? 'Chegada, instalar e passear perto' : i === dias - 1 ? 'Arrumar a mala e voltar' : d.fazer[i - 1] || 'Dia livre';
+    t.value = rot[i] ?? padrao; t.id = 'dia' + i; t.maxLength = 300;
+    t.oninput = () => { const r = plano().rot, lista = [...(r[d.id] || [])]; lista[i] = t.value; mudarPlano({ rot: { ...r, [d.id]: lista } }); };
+    const l = el('label', `Dia ${i + 1}${p.ida ? ' (' + somaDias(p.ida, i).slice(5).split('-').reverse().join('/') + ')' : ''}`); l.htmlFor = t.id;
+    caixa.append(l, t); return caixa;
+  }));
+}
+$('meta').onclick = async () => {
+  const { p, d, dias, meses, mensal } = contas();
+  if (!p.dest) mudarPlano({ dest: d.id });
+  try {
+    const todas = await (await fetch('/metas')).json();
+    const antigas = todas[EU]?.metas || ler('metas', {})[EU]?.metas || [];
+    const metas = Array.from({ length: 8 }, (_, i) => antigas[i] || '');
+    metas[4] = `Viagem a dois: ${d.nome} (${d.pais}), ${dias} dias${p.ida ? ', ida ' + p.ida.split('-').reverse().join('/') : ' em 2027'}${mensal ? `. Guardar os dois ${faixa(mensal)} por mês (${meses} meses)` : ''}`.slice(0, 200);
+    await fetch('/metas', { method: 'POST', body: JSON.stringify({ j: EU, nome: NOMES[EU], metas }) });
+    $('status').textContent = `Guardado nas metas de ${NOMES[EU]}. ${NOMES[OUTRO]} toca no mesmo botão no outro celular.`;
+  } catch { $('status').textContent = 'Não consegui guardar. Tente de novo.'; }
+};
+
+// ---------- telas ----------
+function desenhar() { desenharComum(); desenharDestinos(); desenharPassagem(); desenharPlano(); }
+function aba(n) {
+  document.querySelectorAll('.tela').forEach(t => t.classList.toggle('sel', t.id === 't' + n));
+  document.querySelectorAll('[data-aba]').forEach(b => b.classList.toggle('sel', +b.dataset.aba === n));
+  scrollTo(0, 0);
+}
+document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => aba(+b.dataset.aba));
+document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => aba(+b.dataset.ir));
+aba(1); desenhar(); enviar();
+let visto = JSON.stringify(ela), voltas = 0;
+(async function ouvir() {
+  try {
+    const novo = (await (await fetch('/duelo')).json()).viagem?.[OUTRO];
+    if (novo?.plano && JSON.stringify(novo) !== visto) {
+      visto = JSON.stringify(novo); ela = { ...vazio(), ...novo }; localStorage.setItem('viagem-outro-' + EU, visto); desenhar();
+    }
+    if (++voltas % 3 === 0) enviar(); // o outro pode ter ligado depois
+  } catch {}
+  setTimeout(ouvir, 1000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barraco dublado</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:linear-gradient(170deg,#3d0f2b,#1b1030);background-attachment:fixed;color:#fff7ea;font:16px/1.4 ui-rounded,"Nunito",system-ui,sans-serif}
+#app{max-width:480px;margin:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:8px 14px 10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;font-size:14px}
+a{color:#fff7ea;font-weight:800}
+#passos{display:flex;gap:4px;list-style:none;font-size:11px;font-weight:800}
+#passos li{padding:3px 7px;border-radius:99px;background:#ffffff18;opacity:.6}
+#passos li.on{background:#ffd97a;color:#2a0f20;opacity:1}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-top:8px}
+h1{font-size:28px;line-height:1.1}h2{font-size:21px;color:#ffd97a;line-height:1.15}
+button{border:0;border-radius:16px;background:#fff7ea;color:#2a0f20;font-family:inherit;font-weight:800;font-size:16px;padding:12px;cursor:pointer}
+.amarelo{background:#ffd97a}
+.claro{background:#ffffff1c;color:#fff7ea}
+button:disabled{opacity:.4;cursor:default}
+.t{--c:#1673a8}.b{--c:#c2306b}
+.cartao{flex:none;display:block;padding:0;overflow:hidden;text-align:left;border-radius:22px;box-shadow:0 5px 0 #0006}
+.cartao svg{display:block;width:100%;height:auto}
+.cartao div{padding:10px 14px 12px}
+.cartao strong{display:block;font-size:19px;line-height:1.15}
+.cartao small{font-weight:600;color:#7a5a6b;font-size:13px}
+.folha{flex:none;background:#fff7ea;color:#2a0f20;border-radius:22px;padding:14px}
+.folha svg{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:8px}
+.folha h2{color:#8c1d4f;margin-bottom:4px}
+.pessoa{flex:none;background:#fff7ea;color:#2a0f20;border-radius:20px;padding:12px 14px;border-left:10px solid var(--c,#d8c7b4)}
+.pessoa h3{font-size:18px;line-height:1.2}
+.pessoa p{font-size:14px;margin-top:4px}
+.pessoa em{display:block;font-style:normal;font-weight:800;color:var(--c,#8a6f7d);font-size:13px}
+.duas{display:flex;gap:8px;margin-top:8px}
+.duas button{flex:1;background:#eadfce;font-size:14px;padding:10px 4px}
+.duas button.sel{background:var(--c);color:#fff}
+.segredo{margin-top:8px;background:#2a0f20;color:#ffd97a;border-radius:12px;padding:9px 10px;font-size:14px;width:100%;text-align:left;font-weight:700}
+/* leitura */
+#topo{flex:none;font-size:13px;font-weight:800;color:#ffd97a;display:flex;justify-content:space-between;gap:8px}
+#barra{flex:none;height:8px;background:#ffffff22;border-radius:9px;overflow:hidden}
+#barra i{display:block;height:100%;background:#ffd97a;transition:width .25s}
+#antes{flex:none;opacity:.42;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+#agora{flex:1;min-height:0;background:#fff7ea;color:#2a0f20;border-radius:26px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 24px #0007}
+#quem{flex:none;background:var(--c);color:#fff;padding:10px 16px;text-align:center}
+#quem b{display:block;font-size:30px;line-height:1.05;letter-spacing:1px}
+#quem span{font-size:14px;font-weight:700;opacity:.92}
+#miolo{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:safe center;gap:8px;padding:12px 16px;overflow-y:auto;text-align:center}
+#dir{font-size:14px;font-style:italic;color:#8a6f7d}
+#texto{font-weight:800;line-height:1.22}
+.pe{flex:none;display:flex;gap:8px}
+.pe button:last-child{flex:1;font-size:18px}
+.pausa{margin:auto 0;text-align:center}
+.pausa .num{font-size:64px;font-weight:800;color:#ffd97a;line-height:1}
+.pausa p{margin-top:10px;font-size:18px}
+.estrelas{display:flex;justify-content:center;gap:4px;margin-top:8px}
+.estrelas button{background:none;padding:2px;width:48px;height:48px}
+.estrelas svg,.mini svg{width:100%;height:100%;fill:#e2d5c3}
+.estrelas .on svg,.mini .on svg{fill:#e8a50f}
+.mini{display:flex;justify-content:center;gap:3px;margin-top:6px}.mini i{width:28px;height:28px}
+</style>
+<script>
+if (parent === window || !parent.Rede) location.replace('index.html');
+else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '/') { e.preventDefault(); parent.fecharJogo(); } }, true); }
+</script>
+</head>
+<body>
+<div id="app">
+  <header><a href="/">Voltar ao menu</a><ol id="passos"><li>1 Cena</li><li>2 Ficha</li><li>3 Atos</li><li>4 Nota</li></ol></header>
+  <main id="tela"></main>
+</div>
+<script>
+// Cada fala: "0|direção|texto" (0 = primeiro personagem, 1 = segundo). Linha "#" abre um ato.
+const CENAS = [
+{ titulo: 'O peru de quatrocentos reais', tag: 'Ceia rachada, planilha na mão', arte: 'peru',
+contexto: 'Noite de 24, cozinha da mãe, nove da noite. A ceia foi rachada no grupo da família e uma irmã cuidou de tudo, com planilha. Ao irmão coube uma única tarefa: trazer o peru. Ele acabou de entrar com uma sacola que não tem formato de peru.',
+gente: [
+ ['Soraia', 'A irmã da planilha', 'Quer uma ceia perfeita para a mãe e, pela primeira vez na vida, um obrigado.', 'Sua planilha tem uma linha que você jura que ninguém vai abrir.'],
+ ['Waldir', 'O irmão do peru', 'Quer atravessar a noite sem que ninguém pergunte do dinheiro nem do trabalho.', 'Os quatrocentos e oitenta reais do peru não existem mais. E o motivo não é o que ela pensa.']],
+roteiro: `
+# A sacola
+0|sem olhar, mexendo a farofa|Coloca o peru ali na pia, que o forno já está esperando desde as sete.
+1|animado demais|Boa noite para você também. Que cozinha cheirosa. Você mudou o cabelo?
+0|ainda de costas|Waldir. O peru.
+1|pousando a sacola com cuidado|Está aqui. Eu fiz uma escolha mais moderna.
+0|virando devagar|Isso é uma sacola de mercadinho com duas caixas dentro.
+1|orgulhoso|São nuggets em formato de estrela. Temáticos.
+0|respirando fundo|Eu vou fingir que ouvi errado e você vai até o carro buscar a ave.
+1|sincero|Que carro? Eu vim de ônibus.
+0|voz fina de perigo|Eu te transferi quatrocentos e oitenta reais no dia dez.
+1|abrindo os braços|E eu recebi. Transparência total. Caiu certinho.
+0|largando a colher|Então me explica em que mundo quatrocentos e oitenta reais viram estrelinha empanada.
+1|de professor|A inflação, Soraia. Você não acompanha o noticiário?
+0|puxando o celular|Eu acompanho a planilha. Aba Ceia, linha quatro. Peru, responsável Waldir, status: pago.
+1|espiando a tela|Tem cor? Você pintou a minha linha de verde?
+0|seca|Pintei porque eu confiei. Vai voltar para o vermelho agora.
+1|ofendido|Verde você pinta calada. Vermelho você anuncia.
+0|apontando para a sala|A mãe contou para a vizinha que hoje tem peru. A vizinha vem provar.
+1|empalidecendo|A Dona Cida? A que fala no portão com a rua inteira?
+# A planilha
+0|cruzando os braços|Senta. Você tem um minuto para dizer onde está o dinheiro.
+1|sentando|Se eu contar, você jura que não grita?
+0|já quase gritando|Eu não juro nada para quem trouxe nugget.
+1|baixinho|Eu fui mandado embora em outubro.
+0|parando|Em outubro? E os stories de crachá? O café na firma?
+1|sem graça|Era o mesmo café. Eu tirei quarenta fotos no último dia e fui soltando.
+0|sentando também|Waldir. Por que você não me falou?
+1|amargo|Porque você ia fazer uma aba para mim. Aba Waldir. Status: fracassado.
+0|magoada, mas firme|Eu ia fazer uma aba de vagas. Com filtro.
+1|quase rindo|Está vendo? É exatamente disso que eu tenho medo.
+0|amolecendo|Então o dinheiro do peru pagou o aluguel. Está bom. Isso eu engulo.
+1|olhando para o teto|O aluguel. É. Vamos dizer que sim.
+0|estreitando os olhos|Essa foi a voz do vaso quebrado em dois mil e nove.
+1|levantando|Que horas são? A missa do galo é que horas?
+0|barrando a porta|Para onde foi o dinheiro?
+1|tomando coragem|Foi para a mãe. Ela me ligou dia onze pedindo quatrocentos e cinquenta emprestados. Disse que era segredo, principalmente de você.
+0|boquiaberta|A mãe? A mãe me pediu dinheiro dia doze para o gás.
+# A linha escondida
+0|andando em círculo|Quanto custa o gás desta casa, afinal? É gás importado?
+1|juntando as peças|Quanto você deu?
+0|envergonhada|Seiscentos.
+1|fazendo conta nos dedos|Então a mãe levantou mil e cinquenta reais em dois dias e não tem um peru.
+0|assustada|Será que é golpe? Príncipe estrangeiro? Cantor famoso pedindo ajuda no chat?
+1|abrindo a geladeira|Aqui não tem pernil também. Não tem nem a sobremesa da tia.
+0|mexendo no celular|Espera. Ela postou agora. Foto na sala com legenda.
+1|lendo por cima|Meu presente de mim para mim. Televisão de sessenta e cinco polegadas.
+0|ultrajada|Curvada! Ela comprou a curvada!
+1|aliviado e feliz|Então não fui eu. Eu quero que isso conste. Quem furou a ceia foi a matriarca.
+0|pegando a sacola|Ótimo. Então os dois vão lá cobrar.
+1|segurando o braço dela|Antes me deixa ver essa planilha. Você falou em linha quatro. O que é a linha nove?
+0|escondendo o celular|Nada. Custos diversos.
+1|lendo rápido|Taxa de organização. Cento e vinte reais por pessoa. Favorecida: Soraia.
+0|gaguejando|Alguém precisa ser remunerado pelo estresse.
+1|em estado de glória|Você cobrou comissão de Natal! Da própria mãe!
+0|negociando|Eu apago a linha nove se você apagar a palavra nugget da memória da família.
+1|esticando a mão|Fechado. E você diz que o peru queimou por culpa da televisão nova.
+0|apertando a mão, chamando a sala|Mãe! Aumenta o som que a ceia é intimista este ano. E traz o ketchup!`
+},
+{ titulo: 'Amigo secreto, teto de cinquenta', tag: 'O presente veio com bilhete', arte: 'presente',
+contexto: 'Amigo secreto da família, teto de cinquenta reais, proibido repetir meia. Uma tia caprichou e anunciou que caprichou. O sobrinho dela entregou um embrulho amassado. Os dois se trancaram na área de serviço para resolver isso como adultos. Não vai acontecer.',
+gente: [
+ ['Marlene', 'A tia que lembra de tudo', 'Quer ser reconhecida como a única que ainda se esforça nesta família.', 'Aquele presente você conhece muito bem. Bem demais.'],
+ ['Jonas', 'O sobrinho sem embrulho', 'Quer defender o presente até o fim e jamais admitir que esqueceu o sorteio.', 'Você pegou o presente em um armário. O armário não era o seu.']],
+roteiro: `
+# O embrulho
+0|fechando a porta|Fecha. Não quero que a família veja uma senhora passando vergonha.
+1|confuso|Que senhora?
+0|com a mão no peito|Eu. Eu te dei um fone de ouvido. Com caixa. Com nota.
+1|encantado|E eu adorei. Já estou usando no coração.
+0|erguendo o objeto|E você me devolve isto. Uma vela.
+1|com ar de vendedor|Vela aromática artesanal. Essência de capim do campo.
+0|cheirando|Essência de gaveta.
+1|sem perder a pose|É o envelhecimento. Vela boa envelhece, igual vinho.
+0|virando a vela|O pavio está preto, Jonas.
+1|rápido demais|Teste de qualidade. O artesão acende antes para garantir.
+0|passando o dedo|E esta cera derretida aqui? O artesão também estava sem luz?
+1|ofendido|A senhora está fazendo perícia no meu carinho.
+0|implacável|Quanto custou?
+1|olhando para o tanque|Quarenta e nove e noventa. Respeitei o teto.
+0|estendendo a mão|Nota.
+1|batendo nos bolsos|Artesão não dá nota. É um senhor muito simples, de chapéu.
+0|interessada de repente|Nome do senhor?
+1|olhando o produto de limpeza|Seu Amaciante. Amâncio. Seu Amâncio.
+# O bilhete
+0|abrindo a tampa|Pois o Seu Amâncio deixou um papel colado aqui embaixo.
+1|avançando|Isso é o manual. Deixa que eu leio, a letra é pequena.
+0|afastando o braço|Eu opero de catarata em março, mas ainda leio. Para Marlene.
+1|brilhando|Olha aí! Personalizado! Eu mandei escrever o seu nome!
+0|lendo devagar|Para Marlene, minha madrinha preferida, com amor.
+1|abraçando o próprio peito|Saiu do fundo de mim.
+0|sem piscar|Você não é meu afilhado.
+1|depois de um silêncio|É que eu me sinto. No espírito.
+0|terminando de ler|Com amor, da Kelly. Natal de dois mil e dezenove.
+1|sem saída, ainda lutando|O Seu Amâncio tem uma filha que assina as peças.
+0|baixando o bilhete|A Kelly é filha da minha comadre. Ela me deu esta vela há cinco anos.
+1|murchando|Ah. Então ela circulou.
+0|chocada|Onde você achou isto?
+1|confessando|No armário do corredor da casa da minha mãe. Numa caixa escrito Coisas da Marlene, Não Mexer.
+0|juntando as sobrancelhas|A sua mãe ainda tem essa caixa?
+1|animado por mudar de assunto|Tem três. A senhora deixou lá quando reformou o banheiro. Em dois mil e vinte.
+0|de repente nervosa|E você abriu as outras?
+1|percebendo|Por quê, tia? O que tem nas outras?
+# A caixa três
+0|doce como nunca|Sabe que esta vela é até graciosa? Vamos voltar para a sala.
+1|barrando a porta|Não senhora. Há um minuto era crime. Agora é graciosa?
+0|abanando-se|Está calor aqui dentro.
+1|lembrando|A caixa dois tinha fita isolante e a três tinha um porta-retrato de prata embrulhado.
+0|parando de abanar|Você não viu porta-retrato nenhum.
+1|saboreando|Com um cartão. Aos noivos Beto e Luana, felicidades, da família toda.
+0|em voz baixíssima|Fala baixo.
+1|com o dedo em riste|O presente do casamento do primo Beto! Que a família fez vaquinha! Que sumiu!
+0|se defendendo|Sumiu não. Ficou em observação.
+1|indignado|A tia Neusa levou a culpa! Ela não vem no Natal desde então!
+0|encolhendo os ombros|A Neusa já não vinha com gosto.
+1|sentando no balde virado|Eu dei vela usada. A senhora deu golpe na vaquinha.
+0|recuperando a classe|Vamos colocar as coisas em proporção. O que você quer?
+1|calculando|Quero o meu fone. Quero que a vela vire obra de arte. E quero não entrar no sorteio do ano que vem.
+0|rápida|Dois pedidos. No sorteio você fica, que eu sofro, você sofre.
+1|estendendo a mão|Fechado. E o porta-retrato?
+0|pensativa|O Beto se separou em agosto. Tecnicamente eu poupei prata.
+1|admirado|A senhora é um monstro de visão de futuro.
+0|abrindo a porta, teatral|Família, venham ver a vela maravilhosa que o meu afilhado me deu!`
+},
+{ titulo: 'O áudio no grupo errado', tag: 'Quarenta e sete segundos de perigo', arte: 'celular',
+contexto: 'Manhã de 25, mesa do café, ressaca geral. Às duas da manhã caiu no grupo Família Abençoada um áudio de quarenta e sete segundos falando mal de quase todo mundo. A dona do áudio acordou agora. O primo dela já está acordado, sorrindo, com o celular carregado.',
+gente: [
+ ['Priscila', 'A dona do áudio', 'Quer apagar a noite de ontem antes que a avó aprenda a apertar o triângulo.', 'O áudio era para uma pessoa. Essa pessoa está mais perto do que ele imagina.'],
+ ['Rodrigo', 'O primo que salvou', 'Quer usar o áudio para nunca mais lavar uma louça nesta família.', 'Você acha que manda na situação, mas também já falou o que não devia.']],
+roteiro: `
+# A ressaca
+1|mexendo o café bem alto|Bom dia, estrela do rádio.
+0|de óculos escuros|Fala baixo. O que foi que deram naquele ponche?
+1|solícito|Não sei. Mas soltou a sua voz. Quer ouvir?
+0|sem entender|Ouvir o quê?
+1|levantando o celular|Quarenta e sete segundos. Grupo Família Abençoada. Duas e treze da manhã.
+0|tirando os óculos|Não.
+1|fazendo a voz dela, arrastada|Amiga, se eu ouvir mais uma vez a pergunta do namoradinho, eu enfio a cara no pavê.
+0|procurando o telefone|Eu apago. Está tudo bem. Eu apago agora.
+1|calmo|Pode apagar. Eu baixei. Fiz cópia. Mandei para o meu e-mail.
+0|olhando o aparelho|Sessenta e oito pessoas no grupo. Quantas ouviram?
+1|conferindo|Onze. Contando o padre, que ninguém sabe por que está no grupo.
+0|gemendo|A vó ouviu?
+1|tomando um gole|A vó acha que é uma reza. Está esperando o neto certo para dar o play.
+0|estreitando os olhos|E o neto certo é você.
+1|sorrindo|O neto favorito e disponível. A não ser que eu esteja muito ocupado descansando.
+0|seca|Quanto?
+1|abrindo um papel|Não é dinheiro. É um regulamento. Cláusula um: a louça de hoje é sua.
+0|lendo por cima|São sete cláusulas. Você passou a madrugada nisso?
+# O regulamento
+1|solene|Cláusula dois: você diz para todos que eu sou o primo mais bem-sucedido.
+0|rindo sem querer|Você vende capinha de celular e mora com a sua mãe.
+1|levantando o dedo|Cláusula três: sem piadas sobre capinha.
+0|entrando no jogo|E se eu recusar?
+1|com o polegar no botão|Eu toco o trecho da tia Rosa. O do bronzeado cor de salsicha.
+0|tapando o celular dele|Eu falei isso?
+1|feliz|Falou. E riu sozinha por seis segundos.
+0|respirando|Está bem. Me deixa ouvir o final. Eu preciso saber o tamanho do buraco.
+1|apertando o play e imitando|E o Rodrigo, amiga, o Rodrigo é um encostado. Mas o pior não é isso.
+0|muito rápida|Pode desligar, já entendi.
+1|desconfiado|Calma. O pior não é isso. O que é o pior?
+0|sorrindo amarelo|A calvície. Era sobre a calvície.
+1|passando a mão na cabeça|Que calvície? Não, o áudio continua. Faltam doze segundos.
+0|puxando o telefone|Me dá isso.
+1|subindo na cadeira|Nunca! Vamos todos ouvir juntos!
+0|num fôlego|O pior é que o encostado me contou chorando que foi ele que arranhou o carro do tio Jair.
+1|descendo da cadeira devagar|Isso está no áudio?
+0|cruzando as pernas|Com data, local e a cor da tinta.
+# Os doze segundos
+1|sentando|O tio Jair ainda culpa o motoboy.
+0|pegando o regulamento|Cláusula dois, riscada. Cláusula três, riscada. A calvície volta a ser assunto.
+1|tentando pensar|Ninguém ouviu até o fim. Tio velho não passa de vinte segundos.
+0|conferindo|Aparece como reproduzido até o final por uma pessoa.
+1|tremendo|Quem?
+0|lendo|Jair do Depósito.
+1|levantando|Eu preciso viajar. Tem ônibus no dia vinte e cinco?
+0|segurando a camisa dele|Senta. Nós dois afundamos ou nós dois saímos. A gente diz que hackearam o meu celular.
+1|cético|Um criminoso internacional com a sua voz, falando de pavê?
+0|convicta|Inteligência artificial. Este ano cola qualquer coisa.
+1|se animando|Aí ninguém falou nada, ninguém arranhou nada. É perfeito.
+0|digitando e lendo|Família, clonaram a minha voz, não acreditem em nada. Enviado.
+1|olhando a tela dele|Chegou resposta do tio Jair. Um áudio.
+0|apertando os olhos|Lê a transcrição.
+1|lendo devagar|Priscila, minha filha, robô não sabe que o risco era na porta esquerda.
+0|derrotada|Eu nunca falei que era na esquerda.
+1|encolhendo|Então não está no áudio. É que ele viu. Ele sempre soube.
+0|lendo a segunda mensagem|O menino paga o conserto e a menina lava a louça até o carnaval.
+1|oferecendo o detergente|Cláusula um. Pelo menos uma coisa minha foi aprovada.`
+},
+{ titulo: 'A casa de praia da foto', tag: 'Réveillon, vista para o muro', arte: 'praia',
+contexto: 'Trinta de dezembro. Doze pessoas racharam uma casa de praia para o réveillon. O anúncio prometia piscina, pé na areia e quatro quartos. Quem organizou chegou antes. Quem chega agora, depois de sete horas de estrada, é o primeiro a ver a piscina de plástico.',
+gente: [
+ ['Débora', 'A organizadora', 'Quer convencer pelo menos um antes que os outros dez cheguem.', 'Você não alugou a casa do anúncio. E houve uma diferença de preço.'],
+ ['Cauê', 'O que pagou adiantado', 'Quer dormir numa cama e ver o mar, nesta ordem.', 'Você prometeu a mais alguém um lugar nesta casa. Sem avisar.']],
+roteiro: `
+# A chegada
+0|no portão, de braços abertos|Chegou! Sente essa maresia!
+1|descarregando o isopor|Isso é cheiro de peixaria.
+0|sorrindo sem parar|Peixaria na esquina. Fruto do mar fresco. Luxo.
+1|olhando em volta|Débora, cadê o mar?
+0|apontando longe|Para lá.
+1|forçando a vista|Para lá é um muro.
+0|sem se abalar|Depois do muro tem a rodovia. Depois da rodovia, o bairro. Aí é areia pura.
+1|abrindo o anúncio|Aqui diz pé na areia.
+0|apontando o chão|E o que é isso no seu pé?
+1|sacudindo o chinelo|Isso é areia de obra!
+0|mudando de assunto|Vem ver a piscina antes que esquente.
+1|depois de um silêncio|Isso é uma piscina de montar. Com um remendo de fita.
+0|orgulhosa|Três mil litros. Cabe todo mundo em pé e de lado.
+1|entrando na casa|Me mostra o meu quarto. Eu dirigi sete horas.
+0|abrindo uma porta|Este é o quarto um. Os outros três são conceituais.
+1|parado|Conceituais?
+0|mostrando a sala|O quarto dois é ali onde está o sofá. O três é a varanda. O quatro depende do carro de vocês.
+# A conta
+1|sentando no isopor|Eu paguei seiscentos reais. Adiantado. Em setembro.
+0|servindo um copo|E garantiu o melhor preço. Quer gelo? O gelo é à parte.
+1|recusando|Somos doze. Seiscentos vezes doze dá sete mil e duzentos.
+0|fingindo surpresa|Você sempre foi tão bom de cabeça.
+1|apontando o teto mofado|Essa casa não custa sete mil e duzentos nem com escritura.
+0|séria|Teve taxa. Taxa de limpeza.
+1|passando o dedo na janela|Que limpeza?
+0|sem pausa|Taxa de reserva. Taxa de temporada. Taxa de muro.
+1|levantando|Me manda o contrato.
+0|entregando um guardanapo|Está aqui. O dono é um senhor das antigas.
+1|lendo o guardanapo|Recebi três mil pela casinha. Assinado, Seu Nonato.
+0|arrancando o guardanapo|Essa é a primeira parcela.
+1|lendo o verso no ar|Dizia quitado. Com dois riscos embaixo.
+0|abanando-se|O calor está fazendo você ver coisas.
+1|calculando devagar|Sete mil e duzentos menos três mil. Onde estão quatro mil e duzentos reais, Débora?
+0|explodindo|No meu aparelho nos dentes e em três parcelas do cartão! Pronto! Feliz ano novo!
+1|quase admirado|Você sorri para mim com o meu dinheiro.
+# Os outros dez
+0|desabando no sofá-quarto|Eu ia repor em janeiro. A casa boa subiu o preço, eu me desesperei.
+1|mostrando o celular|Eles estão chegando. O carro da Lu está a quinze minutos.
+0|agarrando o braço dele|Me defende. Você é querido, eles acreditam em você.
+1|pensando|Depende. Qual é a minha parte?
+0|ofendida e aliviada|Seiscentos de volta e a única cama.
+1|deitando na cama imaginária|Então é uma casa charmosa. Rústica. Com muro afetivo.
+0|chorando de gratidão|Eu sabia. E ninguém mais dorme no quarto um, é só seu.
+1|sentando de repente|Só meu e dos meus.
+0|parando de chorar|Que meus?
+1|falando rápido|Eu chamei a minha chefe. Ela vem com o marido e um cachorro grande.
+0|levantando|Você enfiou três bocas numa casa de um quarto sem avisar?
+1|se defendendo|Eu disse para ela que era uma mansão! Ela está avaliando a minha promoção!
+0|saboreando|Ah. Então agora o muro é seu também.
+1|em pânico|Débora, por favor. Me diz que a gente consegue fazer isso parecer chique.
+0|pegando uma toalha|Vela na garrafa, luz baixa e chamamos a piscina de ofurô.
+1|estendendo a mão|E os quatro mil e duzentos?
+0|apertando|Viram experiência imersiva. A sua chefe chegou.
+1|correndo para o portão, voz fina|Doutora! Seja bem-vinda! Sente essa maresia!`
+},
+{ titulo: 'Guerra do pisca-pisca', tag: 'Síndica contra o apartamento 302', arte: 'luzes',
+contexto: 'Dia 23, hall do prédio, disjuntor desarmado pela terceira vez. O morador do 302 cobriu a sacada com onze mil lâmpadas e um boneco inflável de três metros. A síndica subiu as escadas no escuro com uma pasta. Os vizinhos estão com a porta entreaberta.',
+gente: [
+ ['Neide', 'A síndica', 'Quer apagar o 302 e, se possível, ser reeleita em janeiro.', 'Há um concurso de decoração no bairro, e você não é só espectadora.'],
+ ['Márcio', 'O morador do 302', 'Quer ganhar o concurso de decoração e o prêmio de cinco mil reais.', 'Sua conta de luz está baixa demais para quem tem onze mil lâmpadas.']],
+roteiro: `
+# O disjuntor
+0|batendo na porta no escuro|Seu Márcio. Abra em nome do condomínio.
+1|com lanterna na testa|Dona Neide! Veio ver de perto?
+0|protegendo os olhos|Eu vejo de longe. O avião vê de longe.
+1|emocionado|A senhora acha mesmo? Obrigado.
+0|abrindo a pasta|Notificação um: excesso de luminosidade. Notificação dois: boneco obstruindo a janela do 402.
+1|defendendo o boneco|O nome dele é Noel. E a moradora do 402 ganhou companhia.
+0|seca|Ela achou que era um homem na janela e jogou uma panela.
+1|preocupado|Acertou o Noel?
+0|virando a folha|Notificação três: o prédio está sem elevador e sem interfone.
+1|apontando para baixo|Quem prova que fui eu? Pode ter sido o chuveiro do 101.
+0|mostrando o celular|Filmei. O senhor grita três, dois, um, e a cidade apaga.
+1|limpando a garganta|Foi o ensaio geral.
+0|firme|Desliga tudo.
+1|cruzando os braços|Artigo dezessete da convenção: a sacada é área privativa.
+0|sem consultar|Artigo dezessete, parágrafo único: salvo quando ameaçar a paz e a fiação.
+1|impressionado|A senhora decorou.
+0|ajeitando os óculos|É o único enfeite que eu tenho.
+1|chegando perto|Isso aqui não é sobre fiação. Isso é inveja de pisca-pisca.
+# A inveja
+0|ofendidíssima|Inveja? Eu? De uma rena sem cabeça?
+1|apontando|Ela está de perfil.
+0|tirando outra folha|Multa de oitocentos reais. Para começar.
+1|sem olhar|Eu pago com o prêmio. Cinco mil do concurso da padaria.
+0|rápida demais|O senhor não vai ganhar. O júri não gosta de exagero.
+1|parando|Como a senhora sabe o que o júri gosta?
+0|fechando a pasta|Bom senso.
+1|puxando um panfleto do bolso|Categorias, prazo, jurados. Deixa eu ver. Presidente do júri: senhor Armando.
+0|olhando a escada|Nome comum.
+1|juntando as peças|Armando do 201. Que toma café na casa da senhora toda quarta.
+0|muito digna|Para tratar do vazamento.
+1|radiante|Há três anos? Esse prédio devia estar boiando.
+0|contra-atacando|E o senhor, que gasta essa energia toda e paga quarenta reais de luz?
+1|engolindo seco|Sou econômico. Lâmpada de LED.
+0|batendo na pasta|Eu tenho a conta do condomínio. A da área comum triplicou em dezembro.
+1|assobiando|Os reajustes andam pesados.
+0|seguindo um fio com o dedo|E este fio preto que sai da sua porta e entra no quadro do corredor?
+# O fio preto
+1|pisando no fio|É decorativo. Representa a união entre os vizinhos.
+0|triunfante|É gato. O senhor está iluminando o Noel com o dinheiro da dona do 402.
+1|sussurrando|Fala baixo que a porta dela está aberta.
+0|falando mais alto|Vai falar é a assembleia. Com polícia e companhia de luz.
+1|encurralado, depois esperto|Muito bem. E a assembleia também vai ouvir quem inscreveu a sacada da síndica no concurso.
+0|gelando|Quem te contou?
+1|lendo o panfleto|Inscrita número sete. Presépio luminoso de Dona Neide. Jurado: o do vazamento.
+0|baixando a pasta|É um presépio discreto.
+1|olhando por cima do ombro dela|E de onde sai a tomada do seu presépio discreto?
+0|depois de um silêncio|Do quadro do corredor.
+1|abrindo os braços|Dois gatos! O disjuntor não aguentava era a nossa sociedade!
+0|negociando|O que o senhor sugere?
+1|empolgado|Juntamos tudo. Meu Noel, suas ovelhas. Inscrição única, prêmio dividido.
+0|pensando|Sessenta para mim. Eu tenho o jurado.
+1|estendendo a mão|E a multa vira pó. E a luz do condomínio?
+0|anotando|Entra como manutenção do elevador.
+1|olhando a escada|Dona Neide, a moradora do 402 está descendo. Com a panela.
+0|empurrando ele para dentro|Entra e acende o Noel, que ela tem pena de acertar!`
+}];
+
+// cada cena vira uma fila de passos: abertura de ato ou fala
+for (const c of CENAS) {
+  c.passos = []; let ato = 0, n = 0;
+  for (const l of c.roteiro.trim().split('\n')) {
+    if (l[0] === '#') c.passos.push({ ato: ++ato, nome: l.slice(2) });
+    else { const [p, dir, texto] = l.split('|'); c.passos.push({ p: +p, dir, texto, ato, n: ++n }); }
+  }
+  c.falas = n;
+}
+
+const ARTES = {
+  peru: ['#1673a8', '<ellipse cx="160" cy="88" rx="92" ry="15" fill="#fff7ea"/><path d="M108 82c0-52 104-52 104 0z" fill="#c9742c"/><path d="M118 70l-28-22M202 70l28-22" stroke="#c9742c" stroke-width="15" stroke-linecap="round"/><circle cx="88" cy="46" r="9" fill="#fff"/><circle cx="232" cy="46" r="9" fill="#fff"/><path d="M160 14l6 13 14 2-10 9 3 14-13-7-13 7 3-14-10-9 14-2z" fill="#ffd97a"/>'],
+  presente: ['#12795a', '<rect x="112" y="46" width="96" height="58" rx="6" fill="#c2306b"/><rect x="104" y="34" width="112" height="18" rx="5" fill="#e0548c"/><rect x="150" y="34" width="20" height="70" fill="#ffd97a"/><path d="M160 34c-42 4-38-32-14-24 9 4 13 14 14 24 1-10 5-20 14-24 24-8 28 28-14 24z" fill="#ffd97a"/><rect x="240" y="66" width="22" height="38" rx="4" fill="#fff7ea"/><path d="M251 46c10 10 6 18 0 18s-10-8 0-18z" fill="#ff8a3d"/>'],
+  celular: ['#6c4ad1', '<rect x="128" y="8" width="64" height="104" rx="12" fill="#2a0f20"/><rect x="134" y="18" width="52" height="84" rx="5" fill="#fff7ea"/><rect x="139" y="50" width="42" height="20" rx="10" fill="#12795a"/><path d="M146 60v0M153 54v12M160 57v6M167 52v16M174 58v4" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M104 40c-12 12-12 28 0 40M84 28c-20 20-20 44 0 64M216 40c12 12 12 28 0 40M236 28c20 20 20 44 0 64" fill="none" stroke="#ffd97a" stroke-width="7" stroke-linecap="round"/>'],
+  praia: ['#4cc9f0', '<circle cx="262" cy="32" r="20" fill="#ffd97a"/><rect y="88" width="320" height="32" fill="#e8c98a"/><rect x="190" y="52" width="130" height="50" fill="#b9a9a0"/><path d="M190 69h130M190 85h130M222 52v17M270 52v17M246 69v16M294 69v16" stroke="#8a7a74" stroke-width="2"/><path d="M40 62l42-32 42 32v40H40z" fill="#fff7ea"/><path d="M34 64l48-38 48 38" fill="none" stroke="#c2306b" stroke-width="9" stroke-linecap="round"/><rect x="72" y="74" width="20" height="28" fill="#7a4a2b"/><ellipse cx="158" cy="102" rx="30" ry="11" fill="#1673a8" stroke="#fff" stroke-width="4"/>'],
+  luzes: ['#1b1030', '<rect x="70" y="24" width="180" height="96" fill="#5b3550"/><path d="M92 40h38v28H92zM190 40h38v28h-38z" fill="#ffd97a"/><rect x="142" y="80" width="36" height="40" fill="#2a0f20"/><path d="M20 14q70 34 140 0t140 0" fill="none" stroke="#7fbf9a" stroke-width="3"/><g><circle cx="48" cy="26" r="7" fill="#c2306b"/><circle cx="90" cy="33" r="7" fill="#ffd97a"/><circle cx="132" cy="24" r="7" fill="#4cc9f0"/><circle cx="188" cy="28" r="7" fill="#ff8a3d"/><circle cx="230" cy="33" r="7" fill="#b388ff"/><circle cx="272" cy="23" r="7" fill="#7fbf9a"/></g><circle cx="280" cy="92" r="24" fill="#b3173a"/><circle cx="280" cy="62" r="14" fill="#f6c9a8"/><path d="M266 58l14-24 16 24z" fill="#b3173a"/><path d="M268 68q12 16 24 0z" fill="#fff"/>']
+};
+const arte = k => `<svg viewBox="0 0 320 120" aria-hidden="true"><rect width="320" height="120" fill="${ARTES[k][0]}"/>${ARTES[k][1]}</svg>`;
+const ESTRELA = '<svg viewBox="0 0 48 48"><path d="M24 4l6 13 14 2-10 10 3 15-13-8-13 8 3-15L4 19l14-2z"/></svg>';
+
+const $ = id => document.getElementById(id), NOMES = ['', 'Thiago', 'Bianca'], CLASSE = ['', 't', 'b'];
+const eu = parent.Rede.eu === 2 ? 2 : 1, outro = 3 - eu;
+// st: estado comum (o de versão maior vale). nota: as estrelas que EU dou, cada celular guarda a sua.
+// st.c = cena, st.tp = personagem do Thiago, st.i = passo (-1 = ficha), st.r = rodada
+let st = { v: 0, c: -1, tp: -1, i: -1, r: '' }, nota = { r: '', n: 0 }, dele = null, pronto = false, ultimo = 0, visto = '', segredo = false;
+
+const dados = () => ({ st, nota });
+function enviar() { if (!pronto) return; ultimo = Date.now(); fetch('/duelo', { method: 'POST', body: JSON.stringify({ j: eu, jogo: 'barraco', dados: dados() }) }).catch(() => {}); }
+function mudar(m) { st = { ...st, ...m, v: st.v + 1 }; desenhar(); enviar(); }
+async function buscar() {
+  try {
+    const d = (await (await fetch('/duelo')).json()).barraco?.[outro];
+    if (d?.st) {
+      dele = d.nota;
+      // empate de versão (os dois tocaram juntos): vale o do Thiago
+      if (d.st.v > st.v || (d.st.v === st.v && outro === 1 && d.st.v)) st = d.st;
+    }
+    pronto = true; desenhar();
+    if (Date.now() - ultimo > 1000) enviar();
+  } catch { pronto = true; }
+  setTimeout(buscar, 400);
+}
+
+function el(tag, props = {}, ...filhos) { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; }
+const botao = (texto, onclick, classe = '') => el('button', { textContent: texto, onclick, className: classe });
+const quemFaz = p => st.tp === p ? 1 : 2; // jogador que interpreta o personagem p
+const cenas = () => mudar({ c: -1, tp: -1, i: -1 });
+
+function desenhar() {
+  const chave = [st.v, nota.r, nota.n, dele?.r, dele?.n, segredo].join();
+  if (chave === visto) return; visto = chave;
+  const c = CENAS[st.c], fase = !c ? 0 : st.i < 0 ? 1 : st.i < c.passos.length ? 2 : 3;
+  [...$('passos').children].forEach((li, k) => li.className = k === fase ? 'on' : '');
+  const tela = $('tela'), rolagem = tela.dataset.fase === String(fase) ? tela.scrollTop : 0;
+  tela.dataset.fase = fase;
+  tela.replaceChildren(...[escolha, ficha, palco, final][fase](c));
+  tela.scrollTop = rolagem;
+  if (fase === 2) ajustar();
+}
+
+function escolha() {
+  return [el('h1', { textContent: 'Barraco dublado' }), el('p', { textContent: 'Escolham a briga. Cada um faz um papel e lê em voz alta, com vontade.' }),
+    ...CENAS.map((c, k) => el('button', { className: 'cartao', onclick: () => { segredo = false; mudar({ c: k, tp: -1, i: -1 }); } },
+      el('span', { innerHTML: arte(c.arte) }),
+      el('div', {}, el('strong', { textContent: c.titulo }), el('small', { textContent: `${c.tag}. 3 atos, ${c.falas} falas` }))))];
+}
+
+function ficha(c) {
+  const meuP = st.tp < 0 ? -1 : eu === 1 ? st.tp : 1 - st.tp;
+  const folha = el('div', { className: 'folha' }, el('span', { innerHTML: arte(c.arte) }), el('h2', { textContent: c.titulo }), el('p', { textContent: c.contexto }));
+  const gente = c.gente.map(([nome, papel, quer, seg], p) => {
+    const dono = st.tp < 0 ? 0 : quemFaz(p);
+    const caixa = el('div', { className: 'pessoa ' + CLASSE[dono] },
+      el('em', { textContent: dono ? `${NOMES[dono].toUpperCase()} faz` : 'Sem intérprete' }),
+      el('h3', { textContent: `${nome}, ${papel[0].toLowerCase() + papel.slice(1)}` }),
+      el('p', { textContent: quer }),
+      el('div', { className: 'duas' }, ...[1, 2].map(j => botao(`${NOMES[j]} faz`, () => mudar({ tp: j === 1 ? p : 1 - p }), CLASSE[j] + (dono === j ? ' sel' : '')))));
+    if (p === meuP) caixa.append(botao(segredo ? 'Seu segredo: ' + seg : 'Ver o seu segredo (não mostre a tela)', () => { segredo = !segredo; desenhar(); }, 'segredo'));
+    return caixa;
+  });
+  const comecar = botao(st.tp < 0 ? 'Escolham os papéis' : 'Começar', () => { segredo = false; mudar({ i: 0, r: Date.now().toString(36) }); }, 'amarelo');
+  comecar.disabled = st.tp < 0; comecar.style.flex = 'none';
+  return [folha, ...gente, comecar, botao('Trocar de cena', cenas, 'claro')].map(x => (x.style.flex = 'none', x));
+}
+
+function palco(c) {
+  const s = c.passos[st.i], feitas = c.passos.slice(0, st.i).filter(x => x.texto).length + (s.texto ? 1 : 0);
+  const barra = el('div', { id: 'barra' }, el('i'));
+  barra.firstChild.style.width = feitas / c.falas * 100 + '%';
+  const topo = el('div', { id: 'topo' }, el('span', { textContent: `Ato ${s.ato} de 3` }), el('span', { textContent: `Fala ${feitas} de ${c.falas}` }));
+  const voltar = botao('Voltar', () => mudar({ i: st.i - 1 }), 'claro');
+  const ir = () => mudar({ i: st.i + 1 });
+  if (!s.texto) {
+    const elenco = [0, 1].map(p => `${NOMES[quemFaz(p)]} é ${c.gente[p][0]}`).join('. ');
+    return [topo, barra,
+      el('div', { className: 'pausa' },
+        el('h2', { textContent: s.ato === 1 ? 'Abram a cortina' : 'Intervalo' }),
+        el('div', { className: 'num', textContent: s.ato }),
+        el('h1', { textContent: s.nome }),
+        el('p', { textContent: s.ato === 1 ? elenco + '.' : s.ato === 2 ? 'Bebam uma água. A coisa vai piorar.' : 'Último ato. Podem exagerar sem dó.' })),
+      el('div', { className: 'pe' }, voltar, botao(`Começar o ato ${s.ato}`, ir, 'amarelo'))];
+  }
+  const j = quemFaz(s.p), ant = c.passos[st.i - 1];
+  const antes = el('p', { id: 'antes', textContent: ant?.texto ? `${c.gente[ant.p][0]}: ${ant.texto}` : '' });
+  const agora = el('div', { id: 'agora', className: CLASSE[j] },
+    el('div', { id: 'quem' }, el('b', { textContent: NOMES[j].toUpperCase() }), el('span', { textContent: `como ${c.gente[s.p][0]}${j === eu ? ', é você' : ''}` })),
+    el('div', { id: 'miolo' }, el('p', { id: 'dir', textContent: `(${s.dir})` }), el('p', { id: 'texto', textContent: s.texto })));
+  const prox = botao(j === eu ? (st.i === c.passos.length - 1 ? 'Fim da cena' : 'Falei, próxima') : `Vez de ${NOMES[j]}. Passar`, ir, j === eu ? 'amarelo' : 'claro');
+  return [topo, barra, antes, agora, el('div', { className: 'pe' }, voltar, prox)];
+}
+function ajustar() { // a maior letra que cabe no cartão
+  const miolo = $('miolo'), texto = $('texto'); if (!miolo) return;
+  let t = 32; texto.style.fontSize = t + 'px';
+  while (t > 16 && miolo.scrollHeight > miolo.clientHeight) texto.style.fontSize = --t + 'px';
+}
+addEventListener('resize', ajustar);
+
+const VEREDITOS = ['', 'Leu como quem lê bula de remédio.', 'Figurante com potencial.', 'Barraco respeitável.', 'Os vizinhos acreditaram.', 'Merece novela no horário nobre.'];
+function final(c) {
+  const minha = nota.r === st.r ? nota.n : 0, recebi = dele?.r === st.r ? dele.n : 0;
+  const estrelas = el('div', { className: 'estrelas' }, ...[1, 2, 3, 4, 5].map(n => el('button', { innerHTML: ESTRELA, className: n <= minha ? 'on' : '', ariaLabel: n + ' estrelas', onclick: () => { nota = { r: st.r, n }; desenhar(); enviar(); } })));
+  const nomeDe = j => c.gente[st.tp === 0 ? j - 1 : 2 - j][0];
+  return [el('h1', { textContent: 'Fim do barraco' }),
+    el('div', { className: 'pessoa ' + CLASSE[outro] }, el('em', { textContent: `Sua nota para ${NOMES[outro]}` }), el('h3', { textContent: `Como foi ${NOMES[outro]} de ${nomeDe(outro)}?` }), estrelas, el('p', { textContent: minha ? VEREDITOS[minha] : 'Toque nas estrelas.' })),
+    el('div', { className: 'pessoa ' + CLASSE[eu] }, el('em', { textContent: `A nota que você recebeu` }), el('h3', { textContent: `Você de ${nomeDe(eu)}` }),
+      recebi ? el('div', { className: 'mini', innerHTML: [1, 2, 3, 4, 5].map(n => `<i class="${n <= recebi ? 'on' : ''}">${ESTRELA}</i>`).join('') }) : '',
+      el('p', { textContent: recebi ? VEREDITOS[recebi] : `Esperando ${NOMES[outro]} avaliar.` })),
+    botao('Repetir trocando os papéis', () => mudar({ tp: 1 - st.tp, i: -1 }), 'claro'),
+    botao('Outra cena', cenas, 'amarelo')].map(x => (x.style.flex = 'none', x));
+}
+
+desenhar();
+buscar();
+</script>
+</body>
+</html>

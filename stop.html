@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stop</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(160deg,#3a1d5c,#17121f 60%,#4a1736);background-attachment:fixed;color:#f6efe4;font:16px ui-rounded,"Nunito",system-ui,sans-serif;min-height:100dvh;-webkit-user-select:none;user-select:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;gap:8px;font-size:14px}
+header a,header span{color:#f6efe4;text-decoration:none;font-weight:700;white-space:nowrap}
+main{padding:0 12px 20px;max-width:460px;margin:auto}
+button{border:0;border-radius:18px;width:100%;padding:16px;font:900 20px ui-rounded,"Nunito",system-ui,sans-serif;background:#ffd23e;color:#17121f}
+button:disabled{opacity:.55}
+.centro{text-align:center;padding-top:50px;display:flex;flex-direction:column;gap:18px}
+h1{font-size:54px;color:#ffd23e}
+.letra{width:66px;height:66px;border-radius:18px;background:#ffd23e;color:#17121f;font:900 46px/66px ui-rounded,system-ui;text-align:center;margin:0 auto 6px}
+label{display:block;border-radius:14px;padding:5px 8px 7px;margin-bottom:6px;font-size:13px;font-weight:800;color:#17121f}
+label input{display:block;width:100%;border:0;border-radius:9px;padding:7px 10px;margin-top:3px;font:700 17px system-ui,sans-serif;background:#fff;color:#17121f;-webkit-user-select:text;user-select:text}
+.stop{background:#ff3d5a;color:#fff;font-size:30px;padding:12px;margin-top:4px}
+.cat{font-size:13px;font-weight:800;margin:10px 0 4px}
+.par{display:flex;gap:6px}
+.par button{flex:1;min-width:0;padding:8px 6px;font-size:16px;border-radius:13px;overflow-wrap:anywhere;color:#17121f}
+.par small{display:block;font-size:11px;font-weight:700;opacity:.75}
+.par .nao{background:#4b4458!important;color:#f6efe4;text-decoration:line-through}
+.par .meu{opacity:1}
+.total{display:flex;gap:8px;margin-top:4px}
+.total div{flex:1;border-radius:14px;padding:6px;text-align:center;font-weight:800;color:#17121f}
+.total b{display:block;font-size:30px}
+p{line-height:1.35}
+</style>
+<script>
+if (parent === window || !parent.Rede) location.replace('index.html');
+else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '/') { e.preventDefault(); parent.fecharJogo(); } }, true); }
+</script>
+</head>
+<body>
+<header><a href="/">Voltar</a><span>Stop</span><span id="info"></span></header>
+<main id="tela"></main>
+<script>
+const $ = id => document.getElementById(id);
+const eu = parent.Rede?.eu === 2 ? 2 : 1;
+const COR = ['#ff6b3d', '#2fd6b5'];
+const CORES = ['#ffd23e', '#ff8fb3', '#7fe0ff', '#a8f08a', '#ffb06b', '#cdb4ff'];
+const LETRAS = 'ABCDEFGIJLMNOPRSTV';
+const TEMAS = [
+  'Desculpa para fugir da ceia', 'Apelido de casal', 'Lugar para dar uns amassos', 'Presente de Natal horrível',
+  'Coisa irritante no parceiro', 'Comida que dá fogo', 'Motivo de briga boba', 'O que dizer depois do beijo',
+  'Mania de parente chato', 'Coisa que se acha na bolsa', 'Desculpa para chegar tarde', 'Programa de casal preguiçoso',
+  'Coisa que se faz escondido', 'Nome de bebida', 'Cantada barata', 'Motivo para ligar pro ex',
+];
+const sozinho = () => !parent.Rede.ligado && eu === 1;
+const limpo = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// O jogador 1 manda na rodada (letra, temas, total). Cada um publica as próprias respostas.
+const meu = { rodada: '', quer: '', parou: '', fim: '', resp: [], marcas: [] };
+if (eu === 1) Object.assign(meu, { jogo: { rodada: Date.now() + ':0', n: 0, letra: '', temas: [], total: [0, 0], usadas: '' } });
+let outro = null, desenhado = '';
+const jogo = () => eu === 1 ? meu.jogo : outro?.jogo;
+
+function parcelas(j) {                      // pontos de cada categoria, iguais nos dois celulares
+  const lados = eu === 1 ? [meu, outro] : [outro, meu];
+  return j.temas.map((_, i) => {
+    const vale = [0, 1].map(k => {
+      const d = lados[k], juiz = lados[1 - k], t = limpo(d?.fim === j.rodada ? d.resp[i] : '');
+      const barrada = juiz?.rodada === j.rodada && juiz.marcas[i] === false;
+      return t.length > 1 && t[0] === j.letra.toLowerCase() && !barrada ? t : '';
+    });
+    const igual = vale[0] && vale[0] === vale[1];
+    return vale.map(t => !t ? 0 : igual ? 5 : 10);
+  });
+}
+const soma = (p, k) => p.reduce((s, x) => s + x[k], 0);
+
+function sortear() {
+  const j = meu.jogo, total = [...j.total];
+  if (j.n) { const p = parcelas(j); total[0] += soma(p, 0); total[1] += soma(p, 1); }
+  let livres = [...LETRAS].filter(l => !j.usadas.includes(l)), usadas = j.usadas;
+  if (!livres.length) { livres = [...LETRAS]; usadas = ''; }
+  const letra = livres[Math.random() * livres.length | 0];
+  const temas = [...TEMAS].sort(() => Math.random() - .5).slice(0, 6);
+  meu.jogo = { rodada: j.rodada.split(':')[0] + ':' + (j.n + 1), n: j.n + 1, letra, temas, total, usadas: usadas + letra };
+}
+function parar() {
+  const j = jogo(); meu.parou = j.rodada; trancar(j); ciclo();
+}
+function trancar(j) {
+  if (meu.fim === j.rodada) return;
+  meu.fim = j.rodada;
+  meu.resp = j.temas.map((_, i) => $('r' + i)?.value.trim().slice(0, 30) || '');
+  document.activeElement?.blur();
+  navigator.vibrate?.(200);
+}
+
+function tela() {
+  const j = jogo(), solo = sozinho(), main = $('tela');
+  const quando = j?.rodada;
+  const jogando = j?.n && meu.fim !== quando;
+  const esperandoOutro = j?.n && !solo && outro?.fim !== quando;
+  const quer = quando && meu.quer === quando;
+  $('info').textContent = solo ? 'treino' : j?.n ? `rodada ${j.n}` : '';
+
+  let chave;
+  if (!j?.n) chave = `inicio ${solo} ${!!j} ${quer} ${outro?.quer === quando}`;
+  else if (jogando) chave = `jogo ${quando}`;
+  else if (esperandoOutro) chave = `espera ${quando}`;
+  else chave = `placar ${quando} ${JSON.stringify([parcelas(j), meu.marcas, meu.resp, outro?.resp, quer, outro?.quer === quando, j.total, solo])}`;
+  if (chave === desenhado) return;
+  desenhado = chave;
+
+  if (!j?.n) {
+    main.innerHTML = `<div class="centro"><h1>STOP!</h1>
+      <p>Sai uma letra. Preencha as 6 caixinhas. Quem acabar primeiro aperta STOP e trava os dois.</p>
+      <p>Resposta única vale 10, repetida vale 5.</p>
+      <button id="ir" ${quer || !j ? 'disabled' : ''}>${!j ? 'Esperando o outro celular' : quer ? 'Esperando o outro...' : 'Começar'}</button>
+      <p>${outro?.quer === quando && quando && !quer ? 'O outro já está pronto!' : ''}</p></div>`;
+    $('ir').onclick = () => { meu.quer = quando; ciclo(); };
+  } else if (jogando) {
+    main.innerHTML = `<div class="letra">${j.letra}</div>` + j.temas.map((t, i) =>
+      `<label style="background:${CORES[i]}">${t}<input id="r${i}" maxlength="30" autocomplete="off" enterkeyhint="next" placeholder="com ${j.letra}"></label>`).join('') +
+      `<button class="stop" id="ir">STOP</button>`;
+    j.temas.forEach((_, i) => $('r' + i).onkeydown = e => { if (e.key === 'Enter') $('r' + (i + 1))?.focus(); });
+    $('ir').onclick = parar;
+    scrollTo(0, 0);
+  } else if (esperandoOutro) {
+    main.innerHTML = `<div class="centro"><h1>STOP!</h1><p>Juntando as respostas...</p></div>`;
+  } else {
+    const p = parcelas(j), meuK = eu - 1, deleK = 2 - eu;
+    const nomes = k => k === meuK ? 'Você' : 'O outro';
+    const caixa = (i, k) => {
+      const d = k === meuK ? meu : outro, t = d?.resp[i] || '';
+      const cor = p[i][k] ? COR[k] : '';
+      const toque = solo ? k === meuK : k === deleK;   // no treino você mesmo confere
+      return `<button class="${p[i][k] ? 'meu' : 'nao'}" ${toque && t ? `data-i="${i}"` : 'disabled'} style="${cor ? 'background:' + cor : ''}"><small>${nomes(k)} · ${p[i][k]}</small>${esc(t) || '---'}</button>`;
+    };
+    main.innerHTML = `<div class="letra">${j.letra}</div>
+      <p style="text-align:center;font-size:13px">${solo ? 'Toque numa resposta para anular.' : 'Toque na resposta do outro para anular ou liberar.'}</p>` +
+      j.temas.map((t, i) => `<div class="cat" style="color:${CORES[i]}">${t}</div><div class="par">${caixa(i, meuK)}${solo ? '' : caixa(i, deleK)}</div>`).join('') +
+      `<p class="cat">Total de pontos</p><div class="total">` +
+      (solo ? [meuK] : [meuK, deleK]).map(k => `<div style="background:${COR[k]}">${nomes(k)} (+${soma(p, k)})<b>${j.total[k] + soma(p, k)}</b></div>`).join('') +
+      `</div><button id="ir" style="margin-top:12px" ${quer ? 'disabled' : ''}>${quer ? 'Esperando o outro...' : 'Próxima rodada'}</button>
+      <p style="text-align:center;margin-top:8px">${outro?.quer === quando && !quer ? 'O outro já quer a próxima!' : ''}</p>`;
+    main.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const i = +b.dataset.i; meu.marcas[i] = meu.marcas[i] === false; ciclo(); });
+    $('ir').onclick = () => { meu.quer = quando; ciclo(); };
+  }
+}
+
+let ocupado = false;
+async function ciclo() {
+  if (ocupado) return; ocupado = true;
+  try {
+    const tudo = await (await fetch('/duelo')).json();
+    outro = sozinho() ? null : tudo.stop?.[3 - eu] || null;
+    let j = jogo();
+    if (j) {
+      if (meu.rodada !== j.rodada) { meu.rodada = j.rodada; meu.marcas = []; }
+      if (eu === 1 && meu.quer === j.rodada && (sozinho() || outro?.quer === j.rodada)) {
+        sortear(); j = meu.jogo; meu.rodada = j.rodada; meu.marcas = [];
+      }
+      if (j.n && outro?.parou === j.rodada) trancar(j);
+      if (j.n && meu.parou === j.rodada) trancar(j);
+    }
+    tela();
+    await fetch('/duelo', { method: 'POST', body: JSON.stringify({ j: eu, jogo: 'stop', dados: meu }) });
+  } finally { ocupado = false; }
+}
+if (parent.Rede) {
+  ciclo();
+  setInterval(ciclo, 250);
+  navigator.wakeLock?.request('screen').catch(() => {});
+}
+</script>
+</body>
+</html>
