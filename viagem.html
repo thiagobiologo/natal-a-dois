@@ -7,38 +7,52 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:linear-gradient(170deg,#3d0f2b,#1b1030);background-attachment:fixed;color:#fff7ea;font:16px/1.45 ui-rounded,"Nunito",system-ui,sans-serif;padding:12px 14px 40px;max-width:480px;margin:auto;min-height:100vh;overflow-wrap:anywhere}
 a{color:#fff7ea;font-weight:800}
-h1{font-size:26px;line-height:1.1;margin:8px 0 2px}h2{font-size:19px;color:#ffd97a;margin:18px 0 8px}h3{font-size:19px;line-height:1.2}
+h1{font-size:26px;line-height:1.1;margin:8px 0 2px}h2{font-size:20px;line-height:1.2;margin-bottom:6px}h3{font-size:18px;line-height:1.2}
 button,input,select,textarea{font-family:inherit;font-size:16px;border:0;border-radius:14px}
 button{font-weight:800;background:#fff7ea;color:#2a0f20;padding:12px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
 input,select,textarea{width:100%;background:#f0e6d8;color:#2a0f20;padding:11px}
 textarea{min-height:58px;resize:vertical}
-label{display:block;font-weight:800;margin:12px 0 4px}
-#capa svg{display:block;width:100%;height:92px}
-#abas{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:8px 0;background:#2b1030}
-#abas button{padding:8px 2px;font-size:13px;line-height:1.2}
-#abas button b{display:block;font-size:17px}
-#abas button.sel,.fichas button.sel,.acao{background:#ffd97a;color:#2a0f20}
+label,.rot{display:block;font-weight:800;margin:12px 0 4px}
+#capa svg{display:block;width:100%;height:80px}
+#passos{position:sticky;top:0;z-index:3;background:#2b1030;padding:8px 0 6px}
+#passos .linha{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#passos button{background:none;color:#fff7ea;padding:2px 0;font-size:11px;line-height:1.3;border-radius:8px}
+#passos button b{display:block;width:30px;height:30px;line-height:30px;border-radius:50%;background:#5a2a4c;margin:0 auto 2px;font-size:15px}
+#passos button.sel b{background:#ffd97a;color:#2a0f20}
+#passos button.feito b{background:#12795a}#passos button.feito.sel b{background:#ffd97a}
+#barra{height:6px;background:#5a2a4c;border-radius:9px;margin-top:4px;overflow:hidden}#barra i{display:block;height:100%;background:#ffd97a;transition:width .3s}
 .cartao{background:#fff7ea;color:#2a0f20;border-radius:22px;padding:14px;margin-top:12px}
 .cartao a{color:#0d5c8c}
-.cartao h2{color:#2a0f20;margin-top:0}
 .t{border-top:8px solid #1673a8}.b{border-top:8px solid #c2306b}
 .fichas{display:flex;flex-wrap:wrap;gap:6px}
-.fichas button{border:2px solid #d8c7b4;background:transparent;padding:8px 12px;border-radius:99px;font-size:15px}
-.fichas button.sel{border-color:#d69a10}
+.fichas button{border:2px solid #d8c7b4;background:transparent;padding:8px 11px;border-radius:99px;font-size:14px}
+.fichas button.sel{border-color:#d69a10;background:#ffd97a}
+#filtros button{color:#fff7ea;border-color:#7a4a6c}#filtros button.sel{color:#2a0f20}
+.sub{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}
+.sub button{background:#5a2a4c;color:#fff7ea;font-size:13px;padding:9px 2px}.sub button.sel{background:#ffd97a;color:#2a0f20}
 .acao,.largo{display:block;width:100%;margin-top:12px;text-align:center}
+.acao{background:#ffd97a}
+.sec{background:#f0e6d8}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .selo{display:inline-block;border-radius:99px;padding:3px 10px;margin:2px;font-size:13px;font-weight:800;background:#f0e6d8;color:#2a0f20}
-.selo.ok{background:#12795a;color:#fff}.selo.nao{background:#8a2142;color:#fff}.selo.t1{background:#1673a8;color:#fff;border:0}.selo.t2{background:#c2306b;color:#fff;border:0}
-.destino{padding:0;overflow:hidden}.destino>svg{display:block;width:100%;height:80px}.destino>div{padding:12px 14px 14px}
-.preco{background:#f0e6d8;border-radius:14px;padding:10px;margin-top:8px}.preco strong{display:block;font-size:20px}
+.selo.ok{background:#12795a;color:#fff}.selo.nao{background:#8a2142;color:#fff}.selo.t1{background:#1673a8;color:#fff}.selo.t2{background:#c2306b;color:#fff}
+.destino{padding:0;overflow:hidden}.destino>svg{display:block;width:100%;height:78px}.destino>div{padding:12px 14px 14px}
+.destino.fechado{outline:4px solid #ffd97a}
+.preco{background:#f0e6d8;border-radius:14px;padding:10px;margin-top:8px}.preco strong{display:block;font-size:20px;line-height:1.25}
 details{margin-top:8px}summary{font-weight:800;cursor:pointer;padding:6px 0}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.links a{display:block;text-align:center;background:#3d0f2b;color:#fff7ea;border-radius:14px;padding:11px 4px;text-decoration:none;font-size:15px}
+.cartao .links a{display:block;text-align:center;background:#3d0f2b;color:#fff7ea;border-radius:14px;padding:11px 4px;text-decoration:none;font-size:15px}
+.cartao .links a.um{grid-column:1/-1;background:#c2306b}
+ul{padding-left:18px}li{margin:3px 0}
 .aviso{font-size:13px;opacity:.8;margin-top:6px}
-.total{font-size:26px;font-weight:800;line-height:1.2}
+.total{font-size:25px;font-weight:800;line-height:1.2}
+.conta{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #0002;padding:6px 0}.conta b{text-align:right}
 .check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #0002;font-weight:600;margin:0}
 .check input{width:22px;height:22px;flex:none;accent-color:#12795a}
 .tela{display:none}.tela.sel{display:block}
+.espera{text-align:center}.pontos i{display:inline-block;width:10px;height:10px;margin:6px 4px;border-radius:50%;background:#c2306b;animation:p 1s infinite alternate}.pontos i:nth-child(2){animation-delay:.3s}.pontos i:nth-child(3){animation-delay:.6s}
+@keyframes p{to{opacity:.2}}
 #status{font-weight:800;margin-top:8px;text-align:center}
 </style>
 <script>
@@ -50,61 +64,89 @@ else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.
 <a href="/">Voltar ao menu</a>
 <header id="capa">
   <h1>Nossa viagem 2027</h1>
-  <svg viewBox="0 0 360 92" aria-hidden="true">
-    <path d="M24 70C90 4 250 4 330 62" fill="none" stroke="#ffd97a" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>
-    <circle cx="24" cy="70" r="11" fill="#1673a8"/><circle cx="330" cy="62" r="11" fill="#c2306b"/>
-    <path d="M168 14l34 9c6 2 5 9-1 9l-12-1-13 17-7-1 6-17-12-2-6 7-5-1 4-10-2-10 5-1 8 6 11 1-10-15z" fill="#fff7ea"/>
-    <path d="M0 92q45-22 90-6t90-4 90 2 90-8v16z" fill="#12795a" opacity=".55"/>
+  <svg viewBox="0 0 360 80" aria-hidden="true">
+    <path d="M24 60C90 0 250 0 330 52" fill="none" stroke="#ffd97a" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>
+    <circle cx="24" cy="60" r="11" fill="#1673a8"/><circle cx="330" cy="52" r="11" fill="#c2306b"/>
+    <path d="M168 10l34 9c6 2 5 9-1 9l-12-1-13 17-7-1 6-17-12-2-6 7-5-1 4-10-2-10 5-1 8 6 11 1-10-15z" fill="#fff7ea"/>
+    <path d="M0 80q45-22 90-6t90-4 90 2 90-8v16z" fill="#12795a" opacity=".55"/>
   </svg>
 </header>
-<nav id="abas">
-  <button data-aba="1"><b>1</b>Gostos</button><button data-aba="2"><b>2</b>Destinos</button><button data-aba="3"><b>3</b>Passagem</button><button data-aba="4"><b>4</b>Plano</button>
-</nav>
+<nav id="passos"><div class="linha">
+  <button data-aba="1"><b>1</b>Você</button><button data-aba="2"><b>2</b>Nós dois</button><button data-aba="3"><b>3</b>Escolha</button><button data-aba="4"><b>4</b>Destino</button><button data-aba="5"><b>5</b>Plano</button>
+</div><div id="barra"><i></i></div></nav>
 
 <section class="tela" id="t1">
-  <div id="meu" class="cartao">
-    <h2 id="quem"></h2>
-    <label for="orc">Quanto VOCÊ consegue gastar na viagem toda (R$)</label>
-    <input id="orc" type="number" inputmode="numeric" min="0" step="100" placeholder="ex.: 4000">
-    <label for="dias">Quantos dias</label>
-    <input id="dias" type="number" inputmode="numeric" min="2" max="30" placeholder="ex.: 7">
-    <label>Em que meses de 2027 dá</label><div class="fichas" id="fMeses"></div>
-    <label>O que você curte</label><div class="fichas" id="fCurte"></div>
-    <label>Destinos que você quer</label><div class="fichas" id="fQuero"></div>
-    <label for="outro">Outro lugar que você sonha</label><input id="outro" maxlength="80" placeholder="escreva aqui">
-    <details id="mest"><summary>Viagem do mestrado (só quem tem)</summary>
-      <label for="mestD">Destino</label><input id="mestD" maxlength="80" placeholder="ainda não sei">
-      <label for="mestQ">Data de ida</label><input id="mestQ" type="date">
-    </details>
-    <p class="aviso">Salva sozinho e vai para o outro celular quando os dois estiverem ligados.</p>
+  <div id="form">
+    <div class="sub"><button data-sub="a">Meus gostos</button><button data-sub="b">Bolso e datas</button><button data-sub="c">Meus sonhos</button></div>
+    <div class="cartao meu" data-painel="a">
+      <h2 class="quem"></h2>
+      <p class="rot">O que você quer VER</p><div class="fichas" id="fVer"></div>
+      <p class="rot">O que você gosta de FAZER</p><div class="fichas" id="fCurte"></div>
+      <p class="rot">Clima que prefere</p><div class="fichas" id="fClima"></div>
+      <p class="rot">Ritmo da viagem</p><div class="fichas" id="fRitmo"></div>
+      <button class="acao" data-subir="b">Continuar</button>
+    </div>
+    <div class="cartao meu" data-painel="b">
+      <label for="orc">Quanto VOCÊ consegue gastar na viagem toda (R$)</label>
+      <input id="orc" type="number" inputmode="numeric" min="0" step="100" placeholder="ex.: 4000">
+      <label for="dia">Por dia, sua parte de comida, transporte e passeios (R$)</label>
+      <input id="dia" type="number" inputmode="numeric" min="0" step="10" placeholder="quanto quer gastar por dia">
+      <label for="dias">Quantos dias</label>
+      <input id="dias" type="number" inputmode="numeric" min="2" max="30" placeholder="ex.: 7">
+      <p class="rot">Em que meses de 2027 dá</p><div class="fichas" id="fMeses"></div>
+      <p class="rot">Passaporte</p><div class="fichas" id="fPass"></div>
+      <button class="acao" data-subir="c">Continuar</button>
+    </div>
+    <div class="cartao meu" data-painel="c">
+      <p class="rot" style="margin-top:0">Destinos dos seus sonhos</p>
+      <details><summary id="nSonhos">Abrir a lista</summary><div class="fichas" id="fSonhos"></div></details>
+      <label for="outro">Outro lugar que você sonha</label><input id="outro" maxlength="80" placeholder="escreva aqui">
+      <label for="livre">Escreva do seu jeito (o que não pode faltar, o que você não quer)</label><textarea id="livre" maxlength="400"></textarea>
+      <details id="mest"><summary>Viagem do mestrado (só quem tem)</summary>
+        <label for="mestD">Destino</label><input id="mestD" maxlength="80" placeholder="ainda não sei">
+        <label for="mestQ">Data de ida</label><input id="mestQ" type="date">
+      </details>
+      <button class="acao" id="proximo">Próximo</button>
+      <p class="aviso" id="falta"></p>
+    </div>
   </div>
-  <div id="comum" class="cartao"></div>
-  <button class="acao" data-ir="2">Ver destinos para nós dois</button>
+  <div id="espera"></div>
 </section>
 
-<section class="tela" id="t2">
-  <p class="aviso" id="criterio">Ordem: gosto dos dois, bolso de quem pode menos, destinos marcados, meses e viagem do mestrado.</p>
+<section class="tela" id="t2"><div id="comum"></div></section>
+
+<section class="tela" id="t3">
+  <div class="cartao" id="votos"></div>
+  <div class="fichas" id="filtros" style="margin-top:12px"></div>
+  <p class="aviso" id="criterio">Ordem: gosto dos dois, meio-termo do bolso, sonhos, meses, passaporte e mestrado.</p>
   <div id="destinos"></div>
 </section>
 
-<section class="tela" id="t3">
+<section class="tela" id="t4">
+  <div id="escolhido"></div>
   <div class="cartao">
-    <h2>Busca</h2>
-    <label for="destino">Destino</label><select id="destino"></select>
+    <h2>Quando e de onde</h2>
     <label for="cidade">Saindo de</label><input id="cidade" list="cidades" maxlength="60">
     <datalist id="cidades"></datalist>
     <div class="duas"><div><label for="ida">Data de ida</label><input id="ida" type="date"></div><div><label for="nDias">Dias</label><input id="nDias" type="number" inputmode="numeric" min="2" max="30"></div></div>
   </div>
   <div id="passagem"></div>
+  <div class="cartao">
+    <h2>Hospedagem: Airbnb</h2>
+    <div id="airbnb"></div>
+    <label for="diaria">Achou outro preço no Airbnb? Diária para os dois (R$)</label>
+    <input id="diaria" type="number" inputmode="numeric" min="0" step="10" placeholder="opcional, entra na conta">
+    <button class="acao" data-ir="5">Montar o plano</button>
+  </div>
 </section>
 
-<section class="tela" id="t4">
+<section class="tela" id="t5">
   <div id="resumo" class="cartao"></div>
   <div class="cartao">
     <label for="guardado" style="margin-top:0">Quanto os dois já têm guardado (R$)</label>
     <input id="guardado" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
     <div id="guardar"></div>
-    <button class="acao" id="meta">Colocar nas minhas metas 2027</button>
+    <button class="acao" id="meta">Colocar nas metas</button>
     <p id="status" role="status"></p>
   </div>
   <div class="cartao"><h2>Checklist</h2><div id="check"></div></div>
@@ -112,63 +154,101 @@ else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.
 </section>
 
 <details><summary>De onde saíram os números</summary>
-  <p class="aviso">Pesquisa na web feita em 24/12/2026. Passagens: páginas do Decolar, Kayak, Momondo, Mundi, Skyscanner, Melhores Destinos, TAP e Aeroméxico, com datas de coleta diferentes (algumas antigas). Custo por dia: Hostelz, LATAM Travellers, Mantle Magazine, Stingy Nomads, Voyaige, BackpackingIsLife e Digital Backpacker, convertido a US$ 1 = R$ 5,66 (cotação de 22/12/2026). Cultura, comida, passeios, melhor época e documentos são um resumo geral: confirme no site oficial antes de comprar.</p>
+  <p class="aviso">Pesquisa na web feita em 24/12/2026. Passagens ida e volta por pessoa saindo de São Paulo: Decolar, Kayak, Momondo, Mundi, Skyscanner, Melhores Destinos, TAP, Viajanet e LATAM, com datas de coleta diferentes (várias de meados de 2026). Diária do Airbnb: médias de mercado do AirDNA, AirROI e Airbtics (misturam tamanhos de imóvel e, em alguns casos, outras plataformas), convertidas a US$ 1 = R$ 5,66. Nada disso é cotação. Onde não achei número confiável aparece "veja no link". Cultura, comida, passeios, época e documentos são um resumo geral: confirme no site oficial antes de comprar.</p>
 </details>
 
 <script>
 const $ = id => document.getElementById(id), EU = parent.Rede.eu === 2 ? 2 : 1, OUTRO = 3 - EU, NOMES = ['', 'Thiago', 'Bianca'];
 const DOLAR = 5.66, DATA_PESQUISA = '24/12/2026';
-const GOSTOS = { praia: 'Praia', historia: 'História', noite: 'Noite', comida: 'Comida', natureza: 'Natureza', museus: 'Museus', compras: 'Compras' };
+const DE = ['', 'o Thiago', 'a Bianca'];
+const VER = { mon: 'Montanhas', pra: 'Praia e mar', sal: 'Salar e lagoas coloridas', des: 'Deserto e dunas', nev: 'Neve e geleiras', cac: 'Cachoeiras e rios', ani: 'Bichos soltos', est: 'Céu estrelado', rui: 'Ruínas antigas', his: 'Cidade colonial', vul: 'Vulcões' };
+const CURTE = { nat: 'Natureza', tri: 'Trilhas e aventura', com: 'Comida típica', vin: 'Vinho e café', mus: 'Música e dança', noi: 'Noite', art: 'Museus e arte', fei: 'Feiras e compras', cid: 'Cidade grande', sos: 'Sossego a dois', cul: 'Cultura do povo', fot: 'Fotos bonitas' };
+const TAG = { ...VER, ...CURTE };
+const CLIMA = { frio: 'Frio', ameno: 'Ameno', calor: 'Calor', tanto: 'Tanto faz' };
+const RITMO = { calmo: 'Devagar', meio: 'Meio-termo', cheio: 'Ver tudo' };
+const PASS = { tenho: 'Já tenho', tiro: 'Não tenho, mas tiro', nao: 'Não tenho e prefiro não tirar' };
 const MESES = ['', 'Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-const RG = 'RG em bom estado (de preferência com menos de 10 anos) ou passaporte. Sem visto para turismo.';
-// voo: ida e volta por pessoa saindo de São Paulo (R$); dia: US$ por pessoa (hostel, comida, transporte)
+const RG = 'RG (ou a nova identidade) em bom estado, emitido há menos de 10 anos, ou passaporte. CNH não vale. Sem visto para turismo.';
+const DOCS = {
+  rg: RG,
+  bo: RG + ' Confira a vacina de febre amarela.',
+  br: 'Documento com foto.',
+  mex: 'Passaporte e visto eletrônico (e-Visa), exigido desde 05/02/2026, em visaelectronica.sre.gob.mx. Quem tem visto válido dos EUA ou Schengen é dispensado.',
+  cub: 'Passaporte (6 meses de validade), visto eletrônico, seguro viagem e formulário D’Viajeros.',
+  pas: 'Passaporte. Confira exigências de vacina e entrada.',
+  dom: 'Passaporte e formulário eletrônico de entrada (e-Ticket).',
+  eur: 'Passaporte, seguro viagem, passagem de volta, hospedagem e dinheiro comprovados. Sem visto até 90 dias. Confira se o ETIAS já está valendo.'
+};
+const comPassaporte = d => !['rg', 'bo', 'br'].includes(d.doc);
+const soRG = d => d.doc === 'rg' || d.doc === 'bo';
+const HISPANOS = ['Argentina', 'Uruguai', 'Chile', 'Paraguai', 'Peru', 'Bolívia', 'Colômbia', 'Equador', 'México', 'Cuba', 'Panamá', 'República Dominicana', 'Costa Rica', 'Espanha'];
+const EN = { Argentina: 'Argentina', Uruguai: 'Uruguay', Chile: 'Chile', Paraguai: 'Paraguay', Peru: 'Peru', 'Bolívia': 'Bolivia', 'Colômbia': 'Colombia', Equador: 'Ecuador', 'México': 'Mexico', Cuba: 'Cuba', 'Panamá': 'Panama', 'República Dominicana': 'Dominican Republic', 'Costa Rica': 'Costa Rica', Espanha: 'Spain', Portugal: 'Portugal', Marrocos: 'Morocco', 'África do Sul': 'South Africa', Brasil: 'Brazil' };
+
+// voo: R$ ida e volta por pessoa de São Paulo; u: diária Airbnb em US$; r: em R$; null = não achei
+const D = (id, nome, pais, cena, clima, voo, u, meses, doc, busca, cultura, comida, fazer, extra = {}) => ({ id, nome, pais, cena, clima, voo, u, meses, doc, busca, cultura, comida, fazer: fazer.split(';').map(x => { const [n, t] = x.split('#'); return { n, t: t.split(',') }; }), ...extra });
 const DESTINOS = [
-  { id: 'bue', nome: 'Buenos Aires', pais: 'Argentina', cena: 'cidade', tags: ['historia', 'noite', 'comida', 'museus', 'compras'], meses: [3, 4, 5, 9, 10, 11], voo: [1220, 1810], dia: [45, 75], doc: RG,
-    cultura: 'Tango, livrarias, futebol e cafés antigos. Cidade que janta tarde.', comida: 'Parrilla, empanadas, milanesa, alfajor e doce de leite.', fazer: ['San Telmo e a feira de domingo', 'La Boca e o Caminito', 'Recoleta e o cemitério', 'Museu MALBA e os parques de Palermo', 'Noite de milonga (tango)', 'Passeio no Tigre', 'Avenida de Mayo e Café Tortoni'] },
-  { id: 'mdz', nome: 'Mendoza', pais: 'Argentina', cena: 'montanha', tags: ['natureza', 'comida'], meses: [3, 4, 10, 11], voo: [1650, 2600], dia: [45, 75], doc: RG,
-    cultura: 'Terra do vinho aos pés dos Andes, ritmo calmo.', comida: 'Vinho malbec, carne na brasa, empanadas e azeite.', fazer: ['Bicicleta entre vinícolas em Maipú', 'Alta montanha e Puente del Inca', 'Parque General San Martín', 'Termas de Cacheuta', 'Vinícolas de Luján de Cuyo', 'Praça Independência e feira'] },
-  { id: 'mvd', nome: 'Montevidéu', pais: 'Uruguai', cena: 'praia', tags: ['praia', 'comida', 'historia', 'museus'], meses: [1, 2, 3, 11, 12], voo: [1600, 2200], dia: [55, 90], doc: RG,
-    cultura: 'Candombe, mate na rambla e vida tranquila.', comida: 'Chivito, asado, doce de leite e medio y medio.', fazer: ['Rambla no pôr do sol', 'Mercado del Puerto', 'Cidade Velha e Teatro Solís', 'Bate e volta a Colonia del Sacramento', 'Feira de Tristán Narvaja', 'Praia de Pocitos'] },
-  { id: 'scl', nome: 'Santiago e Valparaíso', pais: 'Chile', cena: 'montanha', tags: ['natureza', 'comida', 'museus', 'compras', 'historia'], meses: [3, 4, 7, 9, 10, 11], voo: [1200, 1600], dia: [55, 90], doc: RG,
-    cultura: 'Poesia de Neruda, arte de rua em Valparaíso e a cordilheira no horizonte.', comida: 'Empanada de pino, pastel de choclo, frutos do mar e vinho.', fazer: ['Cerro San Cristóbal', 'Valparaíso e os morros grafitados', 'Cajón del Maipo', 'Museu da Memória', 'Mercado Central', 'Neve nos arredores (junho a setembro)', 'Bairro Lastarria'] },
-  { id: 'asu', nome: 'Assunção', pais: 'Paraguai', cena: 'cidade', tags: ['compras', 'comida', 'historia'], meses: [5, 6, 7, 8, 9], voo: [1500, 2300], dia: [25, 35], doc: RG,
-    cultura: 'Língua guarani no dia a dia, tereré e artesanato. É o mais barato por dia.', comida: 'Chipa, sopa paraguaia, mandioca e carne.', fazer: ['Centro histórico e Panteão dos Heróis', 'Costanera', 'Mercado 4', 'Aregua e o lago Ypacaraí', 'Manzana de la Rivera', 'Compras nos shoppings'] },
-  { id: 'lim', nome: 'Lima', pais: 'Peru', cena: 'praia', tags: ['comida', 'historia', 'museus', 'praia', 'noite'], meses: [1, 2, 3, 4, 11, 12], voo: [1380, 2600], dia: [30, 55], doc: RG,
-    cultura: 'Uma das capitais da gastronomia, com mistura indígena, espanhola, africana e asiática.', comida: 'Ceviche, lomo saltado, ají de gallina e pisco sour.', fazer: ['Miraflores e o calçadão', 'Barranco à noite', 'Centro histórico e catacumbas', 'Museu Larco', 'Huaca Pucllana', 'Parque das águas'] },
-  { id: 'cuz', nome: 'Cusco e Machu Picchu', pais: 'Peru', cena: 'ruina', tags: ['historia', 'natureza', 'comida', 'museus'], meses: [4, 5, 6, 9, 10], voo: [1100, 1630], dia: [25, 50], doc: RG, extra: 'Trem e ingresso de Machu Picchu são caros e ficam fora do custo por dia.',
-    cultura: 'Capital do império inca, língua quéchua e festas andinas. Altitude forte: vá devagar no primeiro dia.', comida: 'Alpaca, milho andino, sopa de quinoa e chicha morada.', fazer: ['Praça de Armas e Qorikancha', 'Machu Picchu', 'Vale Sagrado', 'Sacsayhuamán', 'Bairro de San Blas', 'Montanha Colorida', 'Mercado San Pedro'] },
-  { id: 'lpb', nome: 'La Paz e Uyuni', pais: 'Bolívia', cena: 'montanha', tags: ['natureza', 'historia', 'compras'], meses: [5, 6, 7, 8, 9], voo: [2650, 2680], dia: [25, 40], doc: RG + ' Confira a vacina de febre amarela.',
-    cultura: 'Cultura aimará, mercados de rua e teleféricos. Altitude muito forte.', comida: 'Salteña, api, pique macho e sopa de amendoim.', fazer: ['Teleférico de La Paz', 'Mercado das Bruxas', 'Vale da Lua', 'Salar de Uyuni (3 dias)', 'Tiwanaku', 'Lago Titicaca e Copacabana'] },
-  { id: 'bog', nome: 'Bogotá', pais: 'Colômbia', cena: 'cidade', tags: ['museus', 'historia', 'noite', 'comida', 'compras'], meses: [1, 2, 7, 8, 12], voo: [1840, 2970], dia: [30, 50], doc: RG,
-    cultura: 'Arte de rua, cumbia e café. Clima fresco o ano todo.', comida: 'Ajiaco, arepa, bandeja paisa e café.', fazer: ['La Candelaria e o grafite', 'Museu do Ouro', 'Museu Botero', 'Cerro de Monserrate', 'Catedral de Sal de Zipaquirá', 'Noite na Zona T', 'Mercado de Paloquemao'] },
-  { id: 'mde', nome: 'Medellín e Guatapé', pais: 'Colômbia', cena: 'montanha', tags: ['noite', 'natureza', 'compras', 'comida', 'museus'], meses: [1, 2, 7, 8, 12], voo: [1950, 3000], dia: [30, 50], doc: RG,
-    cultura: 'Cidade da eterna primavera, reggaeton e história de virada social.', comida: 'Bandeja paisa, arepa de chócolo, frutas e café.', fazer: ['Comuna 13', 'Guatapé e a Pedra do Peñol', 'Praça Botero', 'Parque Arví de teleférico', 'Noite em El Poblado', 'Tour do café'] },
-  { id: 'ctg', nome: 'Cartagena', pais: 'Colômbia', cena: 'praia', tags: ['praia', 'historia', 'noite', 'comida'], meses: [1, 2, 3, 4, 12], voo: [1840, 2440], dia: [35, 50], doc: RG,
-    cultura: 'Caribe colonial, herança africana, champeta e salsa.', comida: 'Arroz de coco, peixe frito, patacón e limonada de coco.', fazer: ['Cidade murada', 'Getsemaní à noite', 'Ilhas do Rosário', 'Castelo de San Felipe', 'Praia Blanca (Barú)', 'Pôr do sol nas muralhas'] },
-  { id: 'uio', nome: 'Quito', pais: 'Equador', cena: 'montanha', tags: ['historia', 'natureza', 'museus'], meses: [6, 7, 8, 9], voo: [2080, 2800], dia: [34, 35], doc: RG,
-    cultura: 'Centro colonial enorme e povos andinos, na linha do equador.', comida: 'Locro de batata, ceviche equatoriano, llapingachos e chocolate.', fazer: ['Centro histórico', 'Mitad del Mundo', 'TelefériQo', 'Mercado de Otavalo', 'Vulcão Cotopaxi', 'Termas de Papallacta'] },
-  { id: 'mex', nome: 'Cidade do México', pais: 'México', cena: 'ruina', tags: ['historia', 'comida', 'museus', 'noite', 'compras'], meses: [3, 4, 10, 11, 12], voo: [2660, 4000], dia: [35, 60], doc: 'Passaporte e visto eletrônico (e-Visa), exigido desde 05/02/2026. Pedir antes em visaelectronica.sre.gob.mx.',
-    cultura: 'Astecas, Frida Kahlo, muralismo, mariachi e luta livre.', comida: 'Tacos al pastor, pozole, mole, tamales e churros.', fazer: ['Zócalo e Templo Mayor', 'Pirâmides de Teotihuacán', 'Coyoacán e a casa da Frida', 'Museu de Antropologia', 'Barcos de Xochimilco', 'Luta livre à noite', 'Roma e Condesa'] },
-  { id: 'hav', nome: 'Havana', pais: 'Cuba', cena: 'praia', tags: ['historia', 'praia', 'noite', 'museus'], meses: [1, 2, 3, 4, 12], voo: [2556, 2556], notaVoo: 'Só achei uma promoção antiga (set/2025). Trate como piso e pesquise no link.', dia: [40, 60], doc: 'Passaporte (validade de 6 meses), visto eletrônico, seguro viagem e formulário D’Viajeros.',
-    cultura: 'Son, rumba, carros antigos e revolução. Leve dinheiro: cartão brasileiro costuma não funcionar.', comida: 'Ropa vieja, moros y cristianos, lagosta e mojito.', fazer: ['Havana Velha', 'Malecón no fim da tarde', 'Museu da Revolução', 'Vale de Viñales', 'Praias del Este', 'Música ao vivo'] },
-  { id: 'pty', nome: 'Cidade do Panamá', pais: 'Panamá', cena: 'praia', tags: ['compras', 'praia', 'historia', 'natureza'], meses: [1, 2, 3, 4], voo: [1635, 1635], notaVoo: 'Só achei o menor preço visto, não uma faixa.', dia: [72, 76], doc: 'Passaporte. Sem visto para turismo. Confira a exigência de vacina de febre amarela.',
-    cultura: 'Encontro de Caribe e Pacífico, com o canal e povos indígenas guna.', comida: 'Sancocho, patacón, ceviche e raspado.', fazer: ['Canal do Panamá', 'Casco Antiguo', 'Ilhas de San Blas', 'Compras no Albrook Mall', 'Trilha no Parque Metropolitano', 'Ilha Taboga'] },
-  { id: 'puj', nome: 'Punta Cana e Santo Domingo', pais: 'República Dominicana', cena: 'praia', tags: ['praia', 'noite', 'historia'], meses: [1, 2, 3, 4, 12], voo: [2095, 2320], dia: [77, 79], doc: 'Passaporte e formulário eletrônico de entrada (e-Ticket).',
-    cultura: 'Merengue, bachata e a primeira cidade colonial das Américas.', comida: 'La bandera (arroz, feijão e carne), mangú e peixe com coco.', fazer: ['Praia Bávaro', 'Ilha Saona', 'Zona Colonial de Santo Domingo', 'Cenote Hoyo Azul', 'Noite de bachata', 'Praia Macao'] },
-  { id: 'mad', nome: 'Madri e Toledo', pais: 'Espanha', cena: 'cidade', tags: ['museus', 'historia', 'noite', 'comida', 'compras'], meses: [4, 5, 6, 9, 10], voo: [3900, 4100], dia: [40, 60], doc: 'Passaporte, seguro viagem, passagem de volta, hospedagem e dinheiro comprovados. Sem visto até 90 dias. ETIAS previsto para 2027: confira.',
-    cultura: 'Flamenco, Prado, tapas e rua cheia até tarde.', comida: 'Tortilla, bocadillo de calamares, paella e churros com chocolate.', fazer: ['Museu do Prado (tem horário grátis)', 'Parque do Retiro', 'Bate e volta a Toledo', 'Feira El Rastro', 'La Latina e tapas', 'Gran Vía à noite'] }
+  D('bue', 'Buenos Aires', 'Argentina', 'cidade', 'ameno', [1220, 1810], [54, 64], [3, 4, 5, 9, 10, 11], 'rg', 'Buenos Aires', 'Tango, livrarias, futebol e cafés antigos. Cidade que janta tarde.', 'Parrilla, empanadas, milanesa, alfajor e doce de leite.', 'Noite de milonga (tango)#mus,noi,cul;Feira de San Telmo#fei,cul;La Boca e o Caminito#fot,cul,art;Museu MALBA#art;Recoleta e os parques de Palermo#cid,sos,fot;Café Tortoni#vin,com;Delta do Tigre de barco#nat,sos,cac'),
+  D('mdz', 'Mendoza', 'Argentina', 'montanha', 'ameno', [1650, 2600], [50, 50], [3, 4, 10, 11], 'rg', 'Mendoza', 'Terra do vinho aos pés dos Andes, ritmo calmo.', 'Malbec, carne na brasa, empanadas e azeite.', 'Bicicleta entre vinícolas#vin,sos,nat;Alta montanha e Puente del Inca#mon,nev,fot;Termas de Cacheuta#sos,cac,nat;Rafting no rio Mendoza#tri,cac;Parque San Martín#sos,nat;Parrilla com vinho#com,vin'),
+  D('brc', 'Bariloche', 'Argentina', 'neve', 'frio', [2100, 2510], [96, 131], [1, 2, 3, 7, 8, 11, 12], 'rg', 'San Carlos de Bariloche', 'Lagos, florestas e chocolate no estilo alpino.', 'Chocolate, cordeiro patagônico, truta e cerveja artesanal.', 'Circuito Chico e os lagos#mon,fot,nat,cac;Cerro Catedral na neve (inverno)#nev,tri;Trilhas no Parque Nahuel Huapi#tri,nat,mon;Caminho dos 7 Lagos#cac,fot,sos;Chocolaterias#com,vin,sos'),
+  D('sla', 'Salta e Jujuy', 'Argentina', 'colorida', 'ameno', [1880, 2690], [41, 41], [4, 5, 9, 10, 11], 'rg', 'Salta', 'Norte andino: folclore, mercados e vilarejos de adobe.', 'Empanada salteña, locro, humita e vinho de altitude.', 'Morro de Sete Cores em Purmamarca#mon,des,fot;Salinas Grandes#sal,des,fot;Quebrada de Humahuaca#mon,his,cul;Vinhos de Cafayate#vin,des;Peña folclórica#mus,noi,cul;Centro colonial de Salta#his,art'),
+  D('ush', 'Ushuaia', 'Argentina', 'neve', 'frio', [2625, 3820], [70, 89], [1, 2, 3, 11, 12], 'rg', 'Ushuaia', 'A cidade do fim do mundo, entre montanha e mar gelado.', 'Centolla (caranguejo), cordeiro fueguino e chocolate.', 'Canal de Beagle com leões-marinhos#ani,fot,pra;Pinguinera (verão)#ani;Parque Terra do Fogo#nat,tri,mon;Glaciar Martial#nev,tri;Trem do Fim do Mundo#his,sos'),
+  D('fte', 'El Calafate e Perito Moreno', 'Argentina', 'neve', 'frio', [2260, 3320], [64, 77], [1, 2, 3, 10, 11, 12], 'rg', 'El Calafate', 'Patagônia de estepe e gelo, cidade pequena.', 'Cordeiro na estaca, truta e doce de calafate.', 'Geleira Perito Moreno#nev,fot,nat,mon;Caminhada no gelo#tri,nev;El Chaltén e o Fitz Roy (bate e volta)#mon,tri;Navegação no Lago Argentino#cac,nev,sos;Laguna Nimez e flamingos#ani'),
+  D('igr', 'Puerto Iguazú', 'Argentina', 'cachoeira', 'calor', [450, 1055], [44, 44], [3, 4, 5, 8, 9, 10], 'rg', 'Puerto Iguazu', 'Tríplice fronteira, floresta e sotaque misturado.', 'Carne na brasa, surubim, chipa e empanadas.', 'Cataratas do lado argentino#cac,nat,fot;Garganta do Diabo#cac,tri;Parque das Aves#ani;Feirinha de Puerto Iguazú#fei,com,vin;Ruínas de San Ignacio (bate e volta longo)#rui,his', { nota: 'Voo até Foz do Iguaçu; atravesse a fronteira por terra.' }),
+  D('mvd', 'Montevidéu', 'Uruguai', 'praia', 'ameno', [1600, 2200], [56, 56], [1, 2, 3, 11, 12], 'rg', 'Montevideo', 'Candombe, mate na rambla e vida tranquila.', 'Chivito, asado, doce de leite e medio y medio.', 'Rambla no pôr do sol#sos,pra,fot;Mercado del Puerto#com,vin;Cidade Velha e Teatro Solís#his,art;Candombe no Barrio Sur#mus,cul;Feira de Tristán Narvaja#fei,cul'),
+  D('col', 'Colonia del Sacramento', 'Uruguai', 'colonial', 'ameno', [1600, 2200], [85, 85], [1, 2, 3, 10, 11, 12], 'rg', 'Colonia del Sacramento', 'Vila de pedra à beira do Rio da Prata, para andar devagar.', 'Chivito, queijos, vinho tannat e doce de leite.', 'Bairro histórico#his,fot,cul;Pôr do sol no rio#sos,fot;Farol de Colonia#fot;Vinícolas de Carmelo#vin,sos', { nota: 'Voo até Montevidéu; ônibus até Colonia à parte.' }),
+  D('pdp', 'Punta del Este', 'Uruguai', 'praia', 'calor', [1600, 2200], [168, 295], [1, 2, 3, 12], 'rg', 'Punta del Este', 'Balneário chique, muito cheio no verão.', 'Frutos do mar, asado e clericó.', 'La Mano na praia Brava#fot,pra;Casapueblo no pôr do sol#art,fot,sos;Isla de Lobos#ani;Praias#pra;Noite de verão#noi,mus', { nota: 'Voo até Montevidéu; ônibus à parte.' }),
+  D('scl', 'Santiago e Valparaíso', 'Chile', 'montanha', 'ameno', [1200, 1600], null, [3, 4, 7, 9, 10, 11], 'rg', 'Santiago', 'Poesia de Neruda, arte de rua em Valparaíso e a cordilheira no horizonte.', 'Empanada de pino, pastel de choclo, frutos do mar e vinho.', 'Cerro San Cristóbal#cid,fot,mon;Morros grafitados de Valparaíso#art,fot,pra,cul;Cajón del Maipo#mon,nat,cac,tri;Neve nos arredores (junho a setembro)#nev;Mercado Central#com,fei;Vinícolas#vin;Museu da Memória#art'),
+  D('atc', 'Deserto do Atacama', 'Chile', 'deserto', 'ameno', [1190, 3000], [58, 73], [3, 4, 5, 9, 10, 11], 'rg', 'San Pedro de Atacama', 'Povo atacamenho, ruas de barro e o céu mais limpo do mundo.', 'Cordeiro, quinoa, empanada e sorvete de rica-rica.', 'Vale da Lua#des,fot,mon;Lagoas altiplânicas e flamingos#sal,ani,mon;Tour das estrelas#est,sos;Gêiseres del Tatio#vul,tri;Laguna Cejar#sal,cac;Pukará de Quitor#rui,cul', { nota: 'Voo até Calama; transfer até San Pedro à parte.' }),
+  D('pnt', 'Torres del Paine', 'Chile', 'neve', 'frio', [1445, 1445], [70, 82], [1, 2, 3, 11, 12], 'rg', 'Puerto Natales', 'Patagônia chilena, vento forte e natureza enorme.', 'Cordeiro magalhânico, centolla e calafate.', 'Mirante das Torres#mon,tri,fot;Lago Grey e icebergs#nev,cac;Guanacos e condores#ani,nat;Cueva del Milodón#his,nat', { nota: 'Só achei um preço promocional de voo: trate como piso.' }),
+  D('asu', 'Assunção', 'Paraguai', 'cidade', 'calor', [1500, 2300], [42, 52], [5, 6, 7, 8, 9], 'rg', 'Asuncion', 'Guarani no dia a dia, tereré e artesanato.', 'Chipa, sopa paraguaia, mandioca e carne.', 'Panteão e centro histórico#his;Costanera#sos,cid;Mercado 4#fei,com,cul;Areguá e o lago Ypacaraí#sos,cac,fei;Harpa paraguaia#mus,cul;Shoppings#fei,cid'),
+  D('lim', 'Lima', 'Peru', 'praia', 'ameno', [1380, 2600], [52, 52], [1, 2, 3, 4, 11, 12], 'rg', 'Lima', 'Capital gastronômica, mistura indígena, espanhola, africana e asiática.', 'Ceviche, lomo saltado, ají de gallina e pisco sour.', 'Miraflores e o calçadão#pra,sos,fot;Barranco à noite#noi,mus,art;Centro e catacumbas#his;Museu Larco#art,rui;Huaca Pucllana#rui;Mercado de Surquillo#com,fei'),
+  D('cuz', 'Cusco e Machu Picchu', 'Peru', 'ruina', 'frio', [1100, 1630], [62, 62], [4, 5, 6, 9, 10], 'rg', 'Cusco', 'Capital do império inca, língua quéchua. Altitude forte: vá devagar.', 'Alpaca, milho andino, sopa de quinoa e chicha morada.', 'Machu Picchu#rui,mon,fot,his;Vale Sagrado#rui,mon,cul;Qorikancha e Praça de Armas#his,cul;Montanha Colorida#mon,tri,fot;Mercado San Pedro#fei,com;Bairro de San Blas#art,vin,sos', { aviso: 'Trem e ingresso de Machu Picchu são caros: veja no site oficial e some à parte.' }),
+  D('aqp', 'Arequipa e Colca', 'Peru', 'vulcao', 'ameno', [1560, 3060], [61, 61], [4, 5, 6, 9, 10], 'rg', 'Arequipa', 'Cidade branca de pedra vulcânica, orgulhosa da sua cozinha.', 'Rocoto relleno, chupe de camarões e queso helado.', 'Cânion do Colca e condores#mon,ani,tri;Vulcão Misti no horizonte#vul,fot;Mosteiro de Santa Catalina#his,art,sos;Picanterías#com,cul;Termas de Chivay#sos,cac'),
+  D('lpb', 'La Paz', 'Bolívia', 'montanha', 'frio', [2650, 2680], [28, 31], [5, 6, 7, 8, 9], 'bo', 'La Paz', 'Cultura aimará, mercados de rua e teleféricos. Altitude muito forte.', 'Salteña, api, pique macho e sopa de amendoim.', 'Teleférico sobre a cidade#cid,fot,mon;Mercado das Bruxas#fei,cul;Vale da Lua#des,fot;Ruínas de Tiwanaku#rui,his;Luta das cholitas#cul,noi;Estrada da Morte de bicicleta#tri,mon'),
+  D('uyu', 'Salar de Uyuni', 'Bolívia', 'salar', 'frio', [2650, 2680], [41, 80], [1, 2, 6, 7, 8, 9], 'bo', 'Uyuni', 'Comunidades quéchuas no maior deserto de sal do mundo.', 'Carne de llama, quinoa e api quente.', 'Travessia de 3 dias pelo salar#sal,des,tri,fot,nat;Efeito espelho (chuvas, início do ano)#sal,fot;Laguna Colorada e flamingos#sal,ani,nat,mon;Céu no meio do sal#est,sos;Cemitério de trens#his,fot;Gêiseres Sol de Mañana#vul', { nota: 'Voo até La Paz; o trecho até Uyuni e o passeio são à parte.' }),
+  D('cop', 'Copacabana e Lago Titicaca', 'Bolívia', 'lago', 'frio', [2650, 2680], [35, 35], [5, 6, 7, 8, 9], 'bo', 'Copacabana Bolivia', 'Vilarejo de peregrinação à beira do lago sagrado dos incas.', 'Truta do lago, quinoa e api.', 'Isla del Sol#rui,tri,sos,cac;Cerro Calvario no pôr do sol#mon,fot;Basílica e bênçãos#his,cul;Truta na beira do lago#com', { nota: 'Voo até La Paz; ônibus até o lago à parte.' }),
+  D('vvi', 'Santa Cruz e Samaipata', 'Bolívia', 'serra', 'calor', [1210, 1600], null, [4, 5, 6, 7, 8, 9], 'bo', 'Santa Cruz de la Sierra', 'Bolívia tropical e animada, porta de entrada barata.', 'Majadito, cuñapé, locro e somó.', 'Forte de Samaipata#rui,his;Parque Amboró#nat,tri,cac,ani;Dunas Lomas de Arena#des;Praça 24 de Setembro#his,cid;Vinhos de Samaipata#vin,sos'),
+  D('sre', 'Sucre e Potosí', 'Bolívia', 'colonial', 'ameno', [1770, 1800], null, [5, 6, 7, 8, 9], 'bo', 'Sucre Bolivia', 'Capital branca e colonial, tecidos indígenas.', 'Chorizo chuquisaqueño, salteñas e chocolate.', 'Centro branco#his,fot,sos;Museu de arte indígena#art,cul;Pegadas de dinossauro#his,nat;Mercado Central#fei,com;Minas de Potosí (bate e volta)#his,tri'),
+  D('bog', 'Bogotá', 'Colômbia', 'cidade', 'frio', [1840, 2970], [36, 40], [1, 2, 7, 8, 12], 'rg', 'Bogota', 'Arte de rua, cumbia e café. Clima fresco o ano todo.', 'Ajiaco, arepa, bandeja paisa e café.', 'La Candelaria e o grafite#art,his,fot;Museu do Ouro e Botero#art,cul;Cerro de Monserrate#mon,fot;Catedral de Sal de Zipaquirá#his,sos;Noite na Zona T#noi,mus,cid;Mercado de Paloquemao#fei,com'),
+  D('mde', 'Medellín e Guatapé', 'Colômbia', 'serra', 'ameno', [1950, 3000], [51, 71], [1, 2, 7, 8, 12], 'rg', 'Medellin', 'Cidade da eterna primavera, reggaeton e virada social.', 'Bandeja paisa, arepa de chócolo, frutas e café.', 'Comuna 13#art,cul,mus;Guatapé e a Pedra do Peñol#mon,cac,fot;Parque Arví de teleférico#nat,tri;Noite em El Poblado#noi,mus;Fazenda de café#vin,sos'),
+  D('ctg', 'Cartagena', 'Colômbia', 'colonial', 'calor', [1840, 2440], [86, 119], [1, 2, 3, 4, 12], 'rg', 'Cartagena Colombia', 'Caribe colonial, herança africana, champeta e salsa.', 'Arroz de coco, peixe frito, patacón e limonada de coco.', 'Cidade murada#his,fot,sos;Getsemaní à noite#noi,mus,art;Ilhas do Rosário#pra,ani;Castelo de San Felipe#his;Praia Blanca#pra;Palenqueras e frutas#cul,com'),
+  D('adz', 'San Andrés', 'Colômbia', 'praia', 'calor', [1860, 2740], [62, 62], [1, 2, 3, 4], 'rg', 'San Andres Colombia', 'Ilha caribenha de reggae e cultura raizal.', 'Rondón, peixe frito e coco.', 'Mar de sete cores#pra,fot;Johnny Cay#pra,sos;Mergulho e arraias#ani,tri,pra;Volta à ilha de mula#tri,sos;Reggae à noite#mus,noi,cul', { aviso: 'A ilha cobra cartão de turismo na entrada: confira o valor.' }),
+  D('uio', 'Quito', 'Equador', 'vulcao', 'ameno', [2080, 2800], [41, 51], [6, 7, 8, 9], 'rg', 'Quito', 'Centro colonial enorme e povos andinos, na linha do equador.', 'Locro, ceviche equatoriano, llapingachos e chocolate.', 'Centro histórico#his,art;Mitad del Mundo#cul,fot;TelefériQo#mon,vul,tri;Mercado de Otavalo#fei,cul;Vulcão Cotopaxi#vul,nev,tri;Termas de Papallacta#sos,cac'),
+  D('mex', 'Cidade do México', 'México', 'ruina', 'ameno', [2660, 4000], [82, 95], [3, 4, 10, 11, 12], 'mex', 'Mexico City', 'Astecas, Frida Kahlo, muralismo, mariachi e luta livre.', 'Tacos al pastor, pozole, mole, tamales e churros.', 'Pirâmides de Teotihuacán#rui,his,fot;Casa da Frida em Coyoacán#art,cul;Museu de Antropologia#art,rui;Xochimilco de barco#mus,cul,cac;Luta livre#noi,cul;Mercados e tacos#com,fei,cid'),
+  D('cun', 'Cancún e Tulum', 'México', 'praia', 'calor', [2050, 2970], [77, 129], [1, 2, 3, 4, 12], 'mex', 'Cancun', 'Caribe turístico com herança maia.', 'Cochinita pibil, tacos de peixe e marquesitas.', 'Ruínas de Tulum#rui,pra,fot;Chichén Itzá#rui,his;Cenotes#cac,nat,tri;Isla Mujeres#pra,sos;Noite na zona hoteleira#noi,mus'),
+  D('hav', 'Havana', 'Cuba', 'colonial', 'calor', [2556, 2556], [57, 57], [1, 2, 3, 4, 12], 'cub', 'Havana', 'Son, rumba, carros antigos e revolução. Cartão brasileiro costuma não funcionar.', 'Ropa vieja, moros y cristianos, lagosta e mojito.', 'Havana Velha#his,fot;Malecón no fim da tarde#sos,pra;Música ao vivo#mus,noi,cul;Museu da Revolução#art,his;Vale de Viñales#nat,mon;Praias del Este#pra', { nota: 'Só achei promoção antiga de voo (2025): trate como piso.' }),
+  D('pty', 'Panamá e San Blas', 'Panamá', 'praia', 'calor', [1635, 1635], [113, 130], [1, 2, 3, 4], 'pas', 'Panama City', 'Caribe e Pacífico, o canal e o povo guna.', 'Sancocho, patacón, ceviche e raspado.', 'Canal do Panamá#his,fot;Casco Antiguo#his,noi,art;Ilhas de San Blas#pra,cul,sos;Albrook Mall#fei,cid;Trilha no Parque Metropolitano#nat,tri,ani', { nota: 'Só achei o menor preço de voo, não uma faixa.' }),
+  D('puj', 'Punta Cana e Santo Domingo', 'República Dominicana', 'praia', 'calor', [2095, 2320], [120, 167], [1, 2, 3, 4, 12], 'dom', 'Punta Cana', 'Merengue, bachata e a primeira cidade colonial das Américas.', 'La bandera, mangú e peixe com coco.', 'Praia Bávaro#pra,sos;Ilha Saona#pra,fot;Zona Colonial de Santo Domingo#his,cul;Cenote Hoyo Azul#cac,tri;Noite de bachata#mus,noi'),
+  D('sjo', 'Costa Rica', 'Costa Rica', 'cachoeira', 'calor', [2100, 2690], null, [1, 2, 3, 4, 12], 'pas', 'La Fortuna Costa Rica', 'País sem exército, lema “pura vida”.', 'Gallo pinto, casado e café.', 'Vulcão Arenal e termas#vul,sos,cac;Preguiças e tucanos#ani,nat;Pontes suspensas na floresta#tri,nat;Praias do Pacífico#pra;Fazenda de café#vin'),
+  D('mad', 'Madri e Toledo', 'Espanha', 'cidade', 'ameno', [3900, 4100], [143, 160], [4, 5, 6, 9, 10], 'eur', 'Madrid', 'Flamenco, Prado, tapas e rua cheia até tarde.', 'Tortilla, bocadillo de calamares, paella e churros.', 'Museu do Prado#art;Parque do Retiro#sos,nat;Toledo#his,fot,cul;El Rastro#fei;Tapas em La Latina#com,vin,noi;Flamenco#mus,cul'),
+  D('lis', 'Lisboa e Sintra', 'Portugal', 'colonial', 'ameno', [4600, 5355], [132, 149], [4, 5, 6, 9, 10], 'eur', 'Lisbon', 'Fado, azulejos e ladeiras, em português.', 'Bacalhau, sardinha, pastel de nata e vinho.', 'Palácios de Sintra#his,fot,mon;Alfama e fado#mus,cul,sos;Belém#his,art,com;Cabo da Roca#pra,fot;Bairro Alto#noi,vin'),
+  D('opo', 'Porto e Douro', 'Portugal', 'colonial', 'ameno', [3950, 3950], [121, 121], [5, 6, 9, 10], 'eur', 'Porto', 'Cidade de granito, rio e vinho do Porto.', 'Francesinha, bacalhau e vinho do Porto.', 'Ribeira#his,fot,sos;Caves de vinho#vin;Trem pelo Vale do Douro#mon,cac,vin;Livraria Lello#art,cul;Mercado do Bolhão#fei,com', { nota: 'Só achei o menor preço de voo, não uma faixa.' }),
+  D('rak', 'Marrakech', 'Marrocos', 'deserto', 'calor', [5120, 5120], [84, 84], [3, 4, 10, 11], 'pas', 'Marrakech', 'Cultura árabe e berbere, medina e chá de menta.', 'Tagine, cuscuz, chá de menta e doces.', 'Medina e souks#fei,cul,his;Praça Jemaa el-Fnaa#com,noi,mus;Deserto e camelos#des,est,tri;Montanhas do Atlas#mon,nat;Jardim Majorelle#art,fot', { nota: 'Só achei o menor preço de voo, não uma faixa.' }),
+  D('cpt', 'Cidade do Cabo', 'África do Sul', 'montanha', 'ameno', [2780, 4000], [92, 103], [1, 2, 3, 10, 11, 12], 'pas', 'Cape Town', 'Muitas línguas, história do apartheid e mar gelado.', 'Braai, bobotie, frutos do mar e vinho.', 'Table Mountain#mon,tri,fot;Pinguins de Boulders#ani,pra;Cabo da Boa Esperança#pra,nat;Robben Island#his,cul;Vinícolas de Stellenbosch#vin,sos;Safári perto da cidade#ani'),
+  D('lec', 'Chapada Diamantina', 'Brasil', 'cachoeira', 'calor', [1350, 1670], null, [4, 5, 6, 7, 8, 9], 'br', 'Lencois Bahia', 'Vilas de garimpo e acolhida baiana.', 'Godó de banana, palma, carne de sol e cachaça.', 'Cachoeira da Fumaça#cac,tri,fot;Poço Azul#cac,sal;Morro do Pai Inácio#mon,fot,sos;Vale do Pati#tri,nat,est;Lençóis à noite#his,noi,com'),
+  D('slz', 'Lençóis Maranhenses', 'Brasil', 'deserto', 'calor', [630, 1100], null, [6, 7, 8, 9], 'br', 'Barreirinhas', 'Reggae, bumba meu boi e comunidades de pescadores.', 'Arroz de cuxá, camarão e guaraná Jesus.', 'Dunas com lagoas#des,sal,cac,fot;Pôr do sol nas dunas#sos,fot;Rio Preguiças e Caburé#cac,pra,nat;Atins#pra,sos;Centro de São Luís#his,mus,cul', { r: [418, 418], nota: 'Voo até São Luís; transfer até Barreirinhas à parte.' }),
+  D('jal', 'Jalapão', 'Brasil', 'deserto', 'calor', [720, 1210], null, [5, 6, 7, 8, 9], 'br', 'Mateiros Tocantins', 'Comunidades quilombolas do capim-dourado.', 'Comida sertaneja, pequi e peixe.', 'Fervedouros#cac,sal;Dunas do Jalapão#des,fot;Cachoeira da Velha#cac,nat;Serra do Espírito Santo#mon,tri;Céu do cerrado#est;Capim-dourado#cul,fei', { nota: 'Voo até Palmas; o passeio de 4x4 é à parte.' }),
+  D('bon', 'Bonito', 'Brasil', 'lago', 'calor', [725, 1360], null, [4, 5, 6, 8, 9], 'br', 'Bonito Mato Grosso do Sul', 'Ecoturismo organizado no coração do Brasil.', 'Pintado, jacaré e sopa paraguaia.', 'Flutuação no Rio da Prata#cac,ani,fot;Gruta do Lago Azul#sal,nat;Buraco das Araras#ani;Cachoeiras#cac,tri;Balneário#sos', { nota: 'Voo até Campo Grande; transfer à parte.' }),
+  D('vea', 'Chapada dos Veadeiros', 'Brasil', 'cachoeira', 'ameno', [420, 960], null, [5, 6, 7, 8, 9], 'br', 'Alto Paraiso de Goias', 'Cerrado, cristais e clima alternativo.', 'Pequi, galinhada e comida natural.', 'Vale da Lua#des,cac,fot;Cachoeira Santa Bárbara#cac,cul;Saltos do Rio Preto#tri,cac,nat;Céu estrelado#est,sos;Vila de São Jorge#noi,mus,com', { r: [332, 362], nota: 'Voo até Brasília; carro até a chapada à parte.' }),
+  D('fln', 'Florianópolis', 'Brasil', 'praia', 'calor', [420, 700], null, [1, 2, 3, 11, 12], 'br', 'Florianopolis', 'Herança açoriana, renda de bilro e surfe.', 'Sequência de camarão, ostras e tainha.', 'Lagoinha do Leste#tri,pra,mon;Dunas da Joaquina#des,pra;Lagoa da Conceição#sos,cac,noi;Santo Antônio de Lisboa#his,com;Baleias no litoral sul (inverno)#ani', { r: [428, 428] }),
+  D('ssa', 'Salvador', 'Brasil', 'colonial', 'calor', [890, 1470], null, [3, 8, 9, 10, 11], 'br', 'Salvador Bahia', 'Coração afro-brasileiro, axé e Olodum.', 'Acarajé, moqueca, vatapá e cocada.', 'Pelourinho#his,mus,cul,fot;Farol da Barra#pra,sos,fot;Mercado Modelo#fei,cul;Ensaio de bloco#mus,noi;Moqueca#com', { r: [245, 272] }),
+  D('igu', 'Foz do Iguaçu', 'Brasil', 'cachoeira', 'calor', [450, 1055], null, [3, 4, 5, 8, 9, 10], 'br', 'Foz do Iguacu', 'Três países numa esquina.', 'Pintado, comida árabe e churrasco.', 'Cataratas#cac,nat,fot;Macuco Safari#tri,cac;Parque das Aves#ani;Usina de Itaipu#his;Jantar em Puerto Iguazú#com,vin,fei', { r: [287, 313] }),
+  D('rio', 'Rio de Janeiro', 'Brasil', 'praia', 'calor', null, null, [3, 4, 5, 8, 9, 10], 'br', 'Rio de Janeiro', 'Samba, praia e botequim.', 'Feijoada, biscoito Globo e bolinho de bacalhau.', 'Pão de Açúcar#mon,fot,sos;Praias#pra;Lapa#noi,mus;Trilha da Pedra Bonita#tri,mon;Museu do Amanhã#art,cid;Feira de São Cristóvão#fei,com,cul', { r: [352, 413] }),
+  D('gra', 'Gramado e Canela', 'Brasil', 'serra', 'frio', [500, 1070], null, [5, 6, 7, 8, 11, 12], 'br', 'Gramado', 'Serra gaúcha com jeito europeu, cidade para casal.', 'Fondue, café colonial, chocolate e vinho.', 'Café colonial#com,vin;Lago Negro#sos,fot,cac;Cascata do Caracol#cac,nat;Vale dos Vinhedos (bate e volta)#vin;Natal Luz (fim do ano)#mus,cul', { r: [448, 448], nota: 'Voo até Porto Alegre; ônibus até a serra à parte.' }),
+  D('opr', 'Ouro Preto e Mariana', 'Brasil', 'colonial', 'ameno', [370, 650], null, [4, 5, 6, 7, 8, 9], 'br', 'Ouro Preto', 'Barroco mineiro, Aleijadinho e repúblicas.', 'Pão de queijo, tutu, frango com quiabo e doces.', 'Igrejas barrocas#his,art;Ladeiras#his,fot,sos;Mina de ouro#his,tri;Feira de pedra-sabão#fei,cul;Cachoeira das Andorinhas#cac,nat', { r: [235, 282], nota: 'Voo até Belo Horizonte; ônibus à parte.' })
 ];
+const porId = id => DESTINOS.find(d => d.id === id);
 const CODIGOS = { 'São Paulo': 'sao', 'Campinas': 'vcp', 'Rio de Janeiro': 'rio', 'Belo Horizonte': 'bhz', 'Curitiba': 'cwb', 'Porto Alegre': 'poa', 'Florianópolis': 'fln', 'Brasília': 'bsb', 'Salvador': 'ssa', 'Recife': 'rec', 'Fortaleza': 'for', 'Goiânia': 'gyn' };
-const PAIS_EN = { Argentina: 'Argentina', Uruguai: 'Uruguay', Chile: 'Chile', Paraguai: 'Paraguay', Peru: 'Peru', 'Bolívia': 'Bolivia', 'Colômbia': 'Colombia', Equador: 'Ecuador', 'México': 'Mexico', Cuba: 'Cuba', 'Panamá': 'Panama', 'República Dominicana': 'Dominican Republic', Espanha: 'Spain' };
-const BUSCA = { bue: 'Buenos Aires', mdz: 'Mendoza', mvd: 'Montevideo', scl: 'Santiago', asu: 'Asuncion', lim: 'Lima', cuz: 'Cusco', lpb: 'La Paz', bog: 'Bogota', mde: 'Medellin', ctg: 'Cartagena', uio: 'Quito', mex: 'Mexico City', hav: 'Havana', pty: 'Panama City', puj: 'Punta Cana', mad: 'Madrid' };
 
 // ---------- guardar e sincronizar ----------
 const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) || padrao; } catch { return padrao; } };
-const vazio = () => ({ orc: '', dias: '', meses: [], curte: [], quero: [], outro: '', mestD: '', mestQ: '', plano: { t: 0 } });
-let eu = { ...vazio(), ...ler('viagem-' + EU, {}) }, ela = ler('viagem-outro-' + EU, null);
+const vazio = () => ({ orc: '', dia: '', dias: '', meses: [], ver: [], curte: [], clima: [], ritmo: '', pass: '', sonhos: [], outro: '', livre: '', mestD: '', mestQ: '', pronto: 0, voto: '', plano: { t: 0 } });
+const limpar = p => { const b = vazio(), r = { ...b, ...p }; for (const k in b) if (Array.isArray(b[k]) && !Array.isArray(r[k])) r[k] = []; return r; };
+let eu = limpar(ler('viagem-' + EU, {})), ela = ler('viagem-outro-' + EU, null);
+if (ela) ela = limpar(ela);
 const plano = () => {
   const p = (ela?.plano?.t || 0) > eu.plano.t ? ela.plano : eu.plano;
-  return { dest: '', cidade: 'São Paulo', ida: '', dias: '', guardado: '', chk: {}, rot: {}, ...p };
+  return { cidade: 'São Paulo', ida: '', dias: '', guardado: '', diaria: {}, chk: {}, rot: {}, ...p };
 };
 const enviar = () => fetch('/duelo', { method: 'POST', body: JSON.stringify({ j: EU, jogo: 'viagem', dados: eu }) }).catch(() => {});
 function salvar() { localStorage.setItem('viagem-' + EU, JSON.stringify(eu)); enviar(); }
@@ -178,166 +258,278 @@ function mudarPlano(mudanca) { eu.plano = { ...plano(), ...mudanca, t: Date.now(
 const el = (tag, texto, classe) => { const e = document.createElement(tag); if (texto !== undefined) e.textContent = texto; if (classe) e.className = classe; return e; };
 const real = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
 const faixa = ([a, b]) => Math.round(a) === Math.round(b) ? real(a) : `${real(a)} a ${real(b)}`;
-const pessoas = () => [[EU, eu], [OUTRO, ela]].filter(([, p]) => p && (p.curte.length || p.quero.length || p.orc || p.meses.length || p.dias)).sort((a, b) => a[0] - b[0]);
-const bolso = () => { const v = pessoas().map(([, p]) => +p.orc).filter(Boolean); return v.length ? Math.min(...v) : 0; };
-const diasDos = () => { const v = pessoas().map(([, p]) => +p.dias).filter(Boolean); return v.length ? Math.min(...v) : 7; };
-const diasPlano = () => Math.min(30, Math.max(2, +plano().dias || diasDos()));
-const custo = (d, dias) => [0, 1].map(i => d.voo[i] + d.dia[i] * DOLAR * dias); // por pessoa
-const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const lista = a => a.join(', ');
+const ambos = () => !!(eu.pronto && ela?.pronto);
+const acordo = () => ambos() && eu.voto && eu.voto === ela.voto ? porId(eu.voto) : null;
+const dupla = () => [[EU, eu], [OUTRO, ela]].filter(([, p]) => p).sort((a, b) => a[0] - b[0]);
+const prontos = () => dupla().filter(([, p]) => p.pronto);
+const media = k => { const v = prontos().map(([, p]) => +p[k]).filter(x => x > 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+const meioDias = () => Math.round(media('dias')) || 7;
+const diasPlano = () => Math.min(30, Math.max(2, +plano().dias || meioDias()));
+const diariaDe = d => { const m = +plano().diaria?.[d.id]; return m > 0 ? [m, m] : d.r || (d.u ? d.u.map(v => v * DOLAR) : null); };
+// total dos dois: passagem x2, noites de Airbnb e gasto por dia x2. O que não tem preço fica de fora e é avisado.
+function custo(d, dias) {
+  const voo = d.voo ? d.voo.map(v => v * 2) : null, cama = diariaDe(d)?.map(v => v * (dias - 1)) || null, dia = media('dia') ? [0, 1].map(() => media('dia') * 2 * dias) : null;
+  const total = [0, 1].map(i => (voo?.[i] || 0) + (cama?.[i] || 0) + (dia?.[i] || 0));
+  const fora = [!voo && 'passagem', !cama && 'Airbnb', !dia && 'comida e passeios'].filter(Boolean);
+  return { voo, cama, dia, total, fora, completo: !!(voo && cama) };
+}
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const mestrado = () => [eu, ela].find(p => p && (p.mestD || p.mestQ));
-const ehDoMestrado = d => { const m = semAcento(mestrado()?.mestD || ''); return m.length > 2 && semAcento(d.nome + ' ' + d.pais).includes(m.split(',')[0]); };
+const ehDoMestrado = d => { const m = semAcento(mestrado()?.mestD || '').split(',')[0]; return m.length > 2 && semAcento(d.nome + ' ' + d.pais).includes(m); };
+const tagsDe = d => [...new Set(d.fazer.flatMap(f => f.t))];
+const escolhas = p => [...p.ver, ...p.curte];
+const casa = (p, d) => escolhas(p).filter(t => tagsDe(d).includes(t));
 function nota(d) {
-  const ps = pessoas(); let n = 0;
-  const gosto = ps.filter(([, p]) => p.curte.length).map(([, p]) => p.curte.filter(c => d.tags.includes(c)).length / p.curte.length);
-  if (gosto.length) n += gosto.reduce((a, b) => a + b, 0) / gosto.length * 40 + Math.min(...gosto) * 20;
-  ps.forEach(([, p]) => { if (p.quero.includes(d.id)) n += 15; if (p.meses.some(m => d.meses.includes(m))) n += 5; });
+  const ps = prontos(); let n = 0;
+  const g = ps.map(([, p]) => casa(p, d).length / Math.max(1, Math.min(8, escolhas(p).length)));
+  if (g.length) n += g.reduce((a, b) => a + b, 0) / g.length * 45 + Math.min(...g) * 25;
+  for (const [, p] of ps) {
+    if (p.sonhos.includes(d.id)) n += 18;
+    if (p.meses.some(m => d.meses.includes(m))) n += 4;
+    if (p.clima.includes(d.clima)) n += 6;
+    if (comPassaporte(d)) n -= p.pass === 'nao' ? 30 : p.pass === 'tiro' ? 6 : 0;
+  }
   if (ehDoMestrado(d)) n += 25;
-  const c = custo(d, diasDos()), tem = bolso(), meio = (c[0] + c[1]) / 2;
-  n += tem ? Math.max(-40, Math.min(20, (tem - meio) / tem * 50)) : -meio / 500;
+  const c = custo(d, meioDias()), tem = media('orc');
+  if (!c.completo) n -= 8;
+  else if (tem) n += Math.max(-45, Math.min(18, (tem - (c.total[0] + c.total[1]) / 4) / tem * 40));
+  else n -= c.total[0] / 1000;
   return n;
 }
 const ordenados = () => [...DESTINOS].sort((a, b) => nota(b) - nota(a));
-const escolhido = () => DESTINOS.find(d => d.id === plano().dest) || ordenados()[0];
 
 // ---------- desenhos ----------
+const sol = (x, c = '#ffd97a') => `<circle cx="${x}" cy="26" r="14" fill="${c}"/>`;
 const CENAS = {
-  praia: '<circle cx="270" cy="30" r="17" fill="#ffd97a"/><path d="M0 52q45-10 90 0t90 0 90 0 90 0v28H0z" fill="#1673a8"/><path d="M0 68q90-16 180 0t180-4v16H0z" fill="#f0d9a8"/><path d="M62 70q6-28-2-44" stroke="#7a4a2b" stroke-width="6" fill="none"/><path d="M60 26q-22-10-34 6 20-6 34-6zM60 26q6-22 28-18-20 4-28 18zM60 26q24-6 32 12-16-12-32-12z" fill="#12795a"/>',
-  montanha: '<circle cx="300" cy="24" r="13" fill="#ffd97a"/><path d="M0 80L80 22l45 36 55-46 70 58 40-28 70 38z" fill="#6c4ad1"/><path d="M62 35l18-13 17 14-11-3-7 6-7-5zM162 27l18-15 20 17-13-4-8 7-6-6z" fill="#fff"/><path d="M0 80q90-22 180-4t180-6v10z" fill="#12795a"/>',
+  praia: sol(270) + '<path d="M0 50q45-10 90 0t90 0 90 0 90 0v30H0z" fill="#1673a8"/><path d="M0 68q90-16 180 0t180-4v16H0z" fill="#f0d9a8"/><path d="M62 70q6-28-2-44" stroke="#7a4a2b" stroke-width="6" fill="none"/><path d="M60 26q-22-10-34 6 20-6 34-6zM60 26q6-22 28-18-20 4-28 18zM60 26q24-6 32 12-16-12-32-12z" fill="#12795a"/>',
+  montanha: sol(300) + '<path d="M0 80L80 22l45 36 55-46 70 58 40-28 70 38z" fill="#6c4ad1"/><path d="M62 35l18-13 17 14-11-3-7 6-7-5zM162 27l18-15 20 17-13-4-8 7-6-6z" fill="#fff"/><path d="M0 80q90-22 180-4t180-6v10z" fill="#12795a"/>',
+  neve: sol(48, '#fff7ea') + '<path d="M20 70l80-52 40 30 60-40 90 62z" fill="#9fc6e0"/><path d="M82 30l18-12 20 15-12-2-8 7-6-7zM178 23l22-15 26 18-15-2-9 8-9-9z" fill="#fff"/><path d="M0 62l24-8 14 6 30-10 26 12 36-6 40 10 50-12 34 12 40-10 66 12v22H0z" fill="#dff1fb"/><path d="M0 70h360v10H0z" fill="#1673a8"/><g fill="#fff"><circle cx="120" cy="14" r="2"/><circle cx="260" cy="20" r="2"/><circle cx="320" cy="10" r="2"/><circle cx="330" cy="36" r="2"/></g>',
+  salar: sol(180, '#ffb46b') + '<path d="M0 48l60-18 40 18zM240 48l50-22 70 22z" fill="#6c4ad1"/><path d="M0 48h360v32H0z" fill="#cfe4f2"/><path d="M160 52h40M150 60h60M165 68h30" stroke="#ffb46b" stroke-width="3"/><path d="M0 60h80l30-12M360 66h-90l-40-18M40 80l50-20 50 20M230 80l40-14 50 14" stroke="#fff" stroke-width="2" fill="none"/>',
+  deserto: sol(286, '#ffb46b') + '<path d="M0 56q70-30 150-4t210-14v42H0z" fill="#e8a05c"/><path d="M0 70q90-28 190-4t170-6v20H0z" fill="#b96f35"/><ellipse cx="96" cy="70" rx="34" ry="5" fill="#1673a8"/><g fill="#fff7ea"><circle cx="40" cy="14" r="1.6"/><circle cx="110" cy="24" r="1.6"/><circle cx="190" cy="10" r="1.6"/><circle cx="230" cy="28" r="1.6"/></g>',
+  cachoeira: sol(316) + '<path d="M0 80V22q50-14 110 2v56zM250 80V26q50-16 110-2v56z" fill="#12795a"/><path d="M110 26h140v54H110z" fill="#1673a8"/><path d="M128 30v40M150 28v44M176 32v38M202 28v44M228 30v40" stroke="#dff1fb" stroke-width="7" stroke-linecap="round"/><g fill="#fff7ea"><circle cx="130" cy="74" r="10"/><circle cx="158" cy="76" r="12"/><circle cx="190" cy="74" r="10"/><circle cx="222" cy="76" r="12"/></g>',
+  lago: sol(70) + '<path d="M0 46l70-28 60 28 80-36 90 36 60-22v24z" fill="#6c4ad1"/><path d="M0 46h360v34H0z" fill="#1673a8"/><path d="M30 60h50M250 56h60M120 72h80" stroke="#9fc6e0" stroke-width="3"/><path d="M160 58h44l-8 8h-28z" fill="#b96f35"/><path d="M182 56V34l18 20z" fill="#fff7ea"/>',
+  serra: sol(294) + '<path d="M0 52q60-42 130-6t120-18 110 14v38H0z" fill="#2f8f6e"/><path d="M0 68q80-30 170 0t190-10v22H0z" fill="#12795a"/><g fill="#0c5b42"><path d="M40 70l12-28 12 28zM70 74l10-22 10 22zM286 72l12-28 12 28z"/></g><path d="M170 72V56l16-12 16 12v16z" fill="#fff7ea"/><path d="M166 58l20-18 20 18" stroke="#c2306b" stroke-width="5" fill="none"/>',
+  vulcao: sol(52) + '<path d="M80 80l74-58h44l80 58z" fill="#8a4a6a"/><path d="M135 37l19-15h44l22 16-14-4-10 10-10-9-12 9-12-10z" fill="#fff"/><g fill="#e8d5e0"><circle cx="184" cy="12" r="8"/><circle cx="198" cy="7" r="6"/></g><path d="M0 80q90-20 180-6t180-8v14z" fill="#12795a"/>',
   cidade: '<circle cx="50" cy="24" r="12" fill="#fff7ea"/><g fill="#c2306b"><path d="M20 80V42h34v38zM96 80V30h26v50zM190 80V22h30v58zM276 80V46h40v34z"/></g><g fill="#1673a8"><path d="M58 80V54h34v26zM128 80V48h56v32zM226 80V38h44v42zM322 80V56h28v24z"/></g><path d="M198 22l7-16 7 16z" fill="#ffd97a"/><g stroke="#ffd97a" stroke-width="4" stroke-dasharray="5 7"><path d="M28 52h22M102 40h16M196 34h18M234 50h30M136 60h42M282 58h30"/></g>',
-  ruina: '<circle cx="62" cy="28" r="15" fill="#ffd97a"/><path d="M90 80V66h22V52h22V38h22V24h48v14h22v14h22v14h22v14z" fill="#e8a05c"/><path d="M168 80V24h24v56z" fill="#b96f35"/><path d="M0 80q60-30 120-4t240-2v6z" fill="#12795a"/>'
+  colonial: sol(318) + '<path d="M20 80V44h56v36z" fill="#1673a8"/><path d="M14 46l34-18 34 18z" fill="#b96f35"/><path d="M82 80V50h50v30z" fill="#ffd97a"/><path d="M78 52l29-14 29 14z" fill="#b96f35"/><path d="M146 80V36h24V14h20v22h24v44z" fill="#fff7ea"/><path d="M168 16l12-14 12 14z" fill="#c2306b"/><path d="M222 80V46h52v34z" fill="#c2306b"/><path d="M218 48l30-16 30 16z" fill="#b96f35"/><path d="M280 80V54h60v26z" fill="#12795a"/><g fill="#3d0f2b"><path d="M32 80V62q8-10 16 0v18zM172 80V60q8-10 16 0v20zM98 60h12v10H98zM238 56h14v12h-14zM298 62h14v10h-14z"/></g>',
+  ruina: sol(62) + '<path d="M90 80V66h22V52h22V38h22V24h48v14h22v14h22v14h22v14z" fill="#e8a05c"/><path d="M168 80V24h24v56z" fill="#b96f35"/><path d="M0 80q60-30 120-4t240-2v6z" fill="#12795a"/>',
+  colorida: sol(306) + '<path d="M0 80L90 20l60 34 70-40 140 66z" fill="#c2306b"/><path d="M36 56l54-36 40 23-30 6-28-10zM170 43l50-29 62 30-34 4-30-12z" fill="#ffd97a"/><path d="M14 71l70-22 60 18 76-28 90 26 30 15z" fill="#e8a05c"/><path d="M0 80q90-18 180-4t180-6v10z" fill="#12795a"/>'
 };
 const cena = tipo => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 360 80'); s.setAttribute('preserveAspectRatio', 'xMidYMid slice'); s.setAttribute('aria-hidden', 'true'); s.style.background = '#2b1b4a'; s.innerHTML = CENAS[tipo]; return s; };
+const selo = (texto, classe) => el('span', texto, 'selo ' + (classe || ''));
+const botao = (texto, classe, fazer) => { const b = el('button', texto, classe); b.type = 'button'; b.onclick = fazer; return b; };
 
-// ---------- etapa 1 ----------
-const marcar = (caixa, itens, campo) => $(caixa).append(...itens.map(([v, texto]) => {
-  const b = el('button', texto); b.type = 'button';
-  const pintar = () => { b.classList.toggle('sel', eu[campo].includes(v)); b.setAttribute('aria-pressed', eu[campo].includes(v)); };
-  pintar();
-  b.onclick = () => { eu[campo] = eu[campo].includes(v) ? eu[campo].filter(x => x !== v) : [...eu[campo], v]; pintar(); salvar(); desenhar(); };
-  return b;
-}));
-marcar('fMeses', MESES.slice(1).map((m, i) => [i + 1, m]), 'meses');
-marcar('fCurte', Object.entries(GOSTOS), 'curte');
-marcar('fQuero', DESTINOS.map(d => [d.id, d.nome]), 'quero');
-for (const k of ['orc', 'dias', 'outro', 'mestD', 'mestQ']) { $(k).value = eu[k]; $(k).oninput = () => { eu[k] = $(k).value; salvar(); desenhar(); }; }
+// ---------- etapa 1: cada um no seu celular ----------
+function fichas(caixa, itens, campo, um) {
+  $(caixa).replaceChildren(...itens.map(([v, texto]) => {
+    const tem = () => um ? eu[campo] === v : eu[campo].includes(v);
+    const b = botao(texto, tem() ? 'sel' : '', () => {
+      eu[campo] = um ? v : tem() ? eu[campo].filter(x => x !== v) : [...eu[campo], v];
+      salvar(); montarFichas(); desenharForm();
+    });
+    b.setAttribute('aria-pressed', tem()); return b;
+  }));
+}
+function montarFichas() {
+  fichas('fVer', Object.entries(VER), 'ver'); fichas('fCurte', Object.entries(CURTE), 'curte');
+  fichas('fClima', Object.entries(CLIMA), 'clima'); fichas('fRitmo', Object.entries(RITMO), 'ritmo', true);
+  fichas('fMeses', MESES.slice(1).map((m, i) => [i + 1, m]), 'meses'); fichas('fPass', Object.entries(PASS), 'pass', true);
+  fichas('fSonhos', DESTINOS.map(d => [d.id, d.nome]), 'sonhos');
+}
+for (const k of ['orc', 'dia', 'dias', 'outro', 'livre', 'mestD', 'mestQ']) { $(k).value = eu[k]; $(k).oninput = () => { eu[k] = $(k).value; salvar(); desenharForm(); }; }
 $('mest').open = !!(eu.mestD || eu.mestQ);
-$('quem').textContent = `${NOMES[EU]}, responda no seu celular`;
-$('meu').classList.add(EU === 1 ? 't' : 'b');
-
-const linha = (titulo, itens, falta) => { const d = el('div'); d.append(el('label', titulo)); d.append(...(itens.length ? itens.map(i => el('span', i, 'selo ok')) : [el('p', falta)])); return d; };
-function desenharComum() {
-  const c = $('comum'), ps = pessoas(); c.replaceChildren(el('h2', 'Pontos em comum'));
-  for (const [j, p] of ps) {
-    const caixa = el('div');
-    caixa.append(el('span', NOMES[j], 'selo t' + j), ` ${p.orc ? real(+p.orc) : 'sem valor'}, ${p.dias || '?'} dias. ${p.curte.map(x => GOSTOS[x]).join(', ')}${p.outro ? '. Sonha com: ' + p.outro : ''}`);
-    c.append(caixa);
-  }
-  if (ps.length < 2) { c.append(el('p', `Falta ${NOMES[ps.length && ps[0][0] === EU ? OUTRO : EU]} responder no celular. Assim que responder, os pontos em comum aparecem aqui.`)); return; }
-  const [a, b] = ps.map(([, p]) => p), junto = k => a[k].filter(x => b[k].includes(x));
-  c.append(linha('Os dois curtem', junto('curte').map(x => GOSTOS[x]), 'Nada igual ainda. Os destinos vão tentar agradar os dois.'),
-    linha('Meses que dão para os dois', junto('meses').sort((x, y) => x - y).map(x => MESES[x]), 'Nenhum mês em comum: conversem sobre a data.'),
-    linha('Os dois querem ir', junto('quero').map(x => DESTINOS.find(d => d.id === x)?.nome).filter(Boolean), 'Nenhum destino marcado pelos dois.'));
-  if (bolso()) c.append(el('label', 'Conta pelo bolso de quem pode menos'), el('p', `${real(bolso())} por pessoa, ${diasDos()} dias.`));
+document.querySelector('.quem').textContent = `${NOMES[EU]}, responda no seu celular`;
+document.querySelectorAll('.meu').forEach(c => c.classList.add(EU === 1 ? 't' : 'b'));
+function sub(n) {
+  document.querySelectorAll('[data-painel]').forEach(p => p.hidden = p.dataset.painel !== n);
+  document.querySelectorAll('[data-sub]').forEach(b => b.classList.toggle('sel', b.dataset.sub === n));
+}
+document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => sub(b.dataset.sub));
+document.querySelectorAll('[data-subir]').forEach(b => b.onclick = () => { sub(b.dataset.subir); scrollTo(0, 0); });
+const faltando = () => [!escolhas(eu).length && 'o que você gosta', !(+eu.orc > 0) && 'quanto pode gastar', !(+eu.dias >= 2) && 'quantos dias'].filter(Boolean);
+$('proximo').onclick = () => { if (faltando().length) return; eu.pronto = Date.now(); salvar(); seguir(); scrollTo(0, 0); };
+function desenharForm() {
+  const f = faltando();
+  $('proximo').disabled = !!f.length;
+  $('falta').textContent = f.length ? `Para liberar, falta: ${lista(f)}.` : `Depois do Próximo, esperamos ${DE[OUTRO]}.`;
+  $('nSonhos').textContent = eu.sonhos.length ? `${eu.sonhos.length} marcado(s). Abrir a lista` : `Abrir a lista (${DESTINOS.length} destinos)`;
+  $('form').hidden = !!eu.pronto;
+  const caixa = el('div', undefined, 'cartao espera');
+  if (eu.pronto) {
+    if (ambos()) caixa.append(el('h2', 'Os dois responderam'), el('p', 'O meio-termo está pronto.'), botao('Ver o meio-termo', 'acao', () => aba(2)));
+    else {
+      const p = el('div', undefined, 'pontos'); p.append(el('i'), el('i'), el('i'));
+      caixa.append(el('h2', `Esperando ${DE[OUTRO]}`), p, el('p', `Suas respostas estão guardadas. ${NOMES[OUTRO]} precisa responder no outro celular e tocar em Próximo.`), el('p', parent.Rede.ligado ? 'Os celulares estão ligados.' : 'Os celulares ainda não estão ligados: abram o site nos dois.', 'aviso'));
+      const b = botao('Próximo', 'acao'); b.disabled = true; caixa.append(b);
+    }
+    caixa.append(botao('Mudar minhas respostas', 'largo sec', () => { eu.pronto = 0; salvar(); seguir(); }));
+    $('espera').replaceChildren(caixa);
+  } else $('espera').replaceChildren();
 }
 
-// ---------- etapa 2 ----------
+// ---------- etapa 2: o meio-termo ----------
+function desenharComum() {
+  if (!ambos()) return $('comum').replaceChildren();
+  const [[, a], [, b]] = dupla(), c = el('div', undefined, 'cartao');
+  const nums = el('div', undefined, 'preco');
+  nums.append(el('span', 'Meio-termo do orçamento, por pessoa'), el('strong', real(media('orc'))), el('span', `Thiago: ${real(+a.orc)}. Bianca: ${real(+b.orc)}. Os dois juntos: ${real(+a.orc + +b.orc)}.`), el('strong', `${meioDias()} dias`), el('span', `Thiago: ${a.dias}. Bianca: ${b.dias}.${media('dia') ? ` Por dia, cada um: ${real(media('dia'))}.` : ' Ninguém disse quanto gastar por dia.'}`));
+  c.append(el('h2', 'O meio-termo de vocês'), nums);
+  if (Math.min(+a.orc, +b.orc) < media('orc') * .75) c.append(el('p', `Atenção: quem pode menos tem ${real(Math.min(+a.orc, +b.orc))}. Combinem como dividir.`, 'aviso'));
+  const igual = k => a[k].filter(x => b[k].includes(x));
+  const grupo = (titulo, itens, classe, falta) => { c.append(el('p', titulo, 'rot')); if (itens.length) c.append(...itens.map(i => selo(i, classe))); else c.append(el('p', falta, 'aviso')); };
+  grupo('Os dois gostam', [...igual('ver'), ...igual('curte')].map(x => TAG[x]), 'ok', 'Nada igual ainda: os destinos vão tentar agradar os dois.');
+  grupo('Só o Thiago', escolhas(a).filter(x => !escolhas(b).includes(x)).map(x => TAG[x]), 't1', 'Nada só dele.');
+  grupo('Só a Bianca', escolhas(b).filter(x => !escolhas(a).includes(x)).map(x => TAG[x]), 't2', 'Nada só dela.');
+  grupo('Meses que dão para os dois', igual('meses').sort((x, y) => x - y).map(x => MESES[x]), 'ok', 'Nenhum mês em comum: conversem sobre a data.');
+  grupo('Sonho dos dois', igual('sonhos').map(x => porId(x)?.nome).filter(Boolean), 'ok', 'Nenhum destino marcado pelos dois.');
+  for (const [j, p] of dupla()) {
+    const itens = [p.clima.length && `Clima: ${lista(p.clima.map(x => CLIMA[x]))}`, p.ritmo && `Ritmo: ${RITMO[p.ritmo]}`, p.pass && `Passaporte: ${PASS[p.pass]}`, p.sonhos.length && `Sonhos: ${lista(p.sonhos.map(x => porId(x)?.nome).filter(Boolean))}`, p.outro && `Outro lugar: ${p.outro}`, p.livre && `Nas palavras ${j === 1 ? 'dele' : 'dela'}: ${p.livre}`, p.mestD || p.mestQ ? `Mestrado: ${p.mestD || 'destino a definir'} ${p.mestQ.split('-').reverse().join('/')}` : ''].filter(Boolean);
+    if (!itens.length) continue;
+    c.append(selo(NOMES[j], 't' + j), ...itens.map(i => el('p', i)));
+  }
+  c.append(botao('Escolher o destino juntos', 'acao', () => aba(3)));
+  $('comum').replaceChildren(c);
+}
+
+// ---------- etapa 3: voto ----------
+const FILTROS = [['todos', 'Todos', () => true], ['hisp', 'Hispânicos', d => HISPANOS.includes(d.pais)], ['rg', 'Entra só com RG', soRG], ['bol', 'Bolívia', d => d.pais === 'Bolívia'], ['br', 'Brasil', d => d.pais === 'Brasil'], ['fora', 'Resto do mundo', d => !HISPANOS.includes(d.pais) && d.pais !== 'Brasil'], ['cabe', 'Cabe no bolso', d => { const c = custo(d, meioDias()); return c.completo && c.total[0] <= media('orc') * 2; }]];
+let filtro = 'todos', quantos = 10;
+function desenharFiltros() { $('filtros').replaceChildren(...FILTROS.map(([id, t]) => botao(t, id === filtro ? 'sel' : '', () => { filtro = id; quantos = 10; desenharFiltros(); desenharDestinos(); }))); }
+function votar(id) { eu.voto = eu.voto === id ? '' : id; salvar(); desenhar(); if (acordo()) { aba(4); } }
+function detalhes(d, abertos) {
+  const det = el('details'); det.dataset.id = d.id; det.open = abertos.has(d.id);
+  det.append(el('summary', 'Cultura, comida, passeios e documentos'));
+  for (const [t, v] of [['Cultura', d.cultura], ['Comida típica', d.comida], ['O que fazer', lista(d.fazer.map(f => f.n)) + '.'], ['Melhor época', lista(d.meses.map(x => MESES[x]))], ['Documentos', DOCS[d.doc]]]) det.append(el('p', t, 'rot'), el('p', v));
+  return det;
+}
 function desenharDestinos() {
+  if (!ambos()) { $('votos').replaceChildren(); $('destinos').replaceChildren(); return; }
   const abertos = new Set([...document.querySelectorAll('#destinos details[open]')].map(d => d.dataset.id));
-  const dias = diasDos(), tem = bolso(), m = mestrado();
-  const itens = ordenados().map((d, i) => {
-    const art = el('article', undefined, 'cartao destino'), dentro = el('div'), c = custo(d, dias);
-    dentro.append(el('h3', `${i + 1}. ${d.nome}`), el('p', d.pais));
-    if (tem) dentro.append(el('span', c[1] <= tem ? 'Cabe no bolso' : c[0] <= tem ? 'Cabe apertado' : 'Acima do bolso', 'selo ' + (c[0] <= tem ? 'ok' : 'nao')));
-    pessoas().forEach(([j, p]) => { const t = p.curte.filter(x => d.tags.includes(x)).map(x => GOSTOS[x]); if (t.length || p.quero.includes(d.id)) dentro.append(el('span', `${NOMES[j]}: ${p.quero.includes(d.id) ? 'quer ir' : t.join(', ')}`, 'selo t' + j)); });
-    if (ehDoMestrado(d)) dentro.append(el('span', 'Viagem do mestrado', 'selo ok'));
+  const v = $('votos'); v.replaceChildren(el('h2', 'Cada um vota em um. Fecha quando for o mesmo.'));
+  for (const [j, p] of dupla()) { const l = el('p'); l.append(selo(NOMES[j], 't' + j), ' ' + (porId(p.voto)?.nome || 'ainda não votou')); v.append(l); }
+  if (acordo()) v.append(botao(`Fechado: ${acordo().nome}. Ver destino`, 'acao', () => aba(4)));
+  else if (porId(ela.voto) && ela.voto !== eu.voto) v.append(botao(`Aceitar o voto d${OUTRO === 1 ? 'o Thiago' : 'a Bianca'}: ${porId(ela.voto).nome}`, 'acao', () => votar(ela.voto)));
+  const dias = meioDias(), tem = media('orc'), todos = ordenados(), f = FILTROS.find(x => x[0] === filtro)[2], vis = todos.filter(f);
+  const itens = vis.slice(0, quantos).map(d => {
+    const art = el('article', undefined, 'cartao destino' + (acordo() === d ? ' fechado' : '')), dentro = el('div'), c = custo(d, dias);
+    art.dataset.id = d.id;
+    dentro.append(el('h3', `${todos.indexOf(d) + 1}. ${d.nome}`), el('p', d.pais));
+    dentro.append(selo(soRG(d) ? 'Só com RG' : d.doc === 'br' ? 'Brasil' : 'Precisa de passaporte', comPassaporte(d) ? 'nao' : 'ok'));
+    if (tem && c.completo) dentro.append(selo(c.total[1] <= tem * 2 ? 'Cabe no bolso' : c.total[0] <= tem * 2 ? 'Cabe apertado' : 'Acima do bolso', c.total[0] <= tem * 2 ? 'ok' : 'nao'));
+    if (ehDoMestrado(d)) dentro.append(selo('Viagem do mestrado', 'ok'));
+    for (const [j, p] of dupla()) { const t = casa(p, d); if (t.length || p.sonhos.includes(d.id)) dentro.append(selo(`${NOMES[j]}: ${p.sonhos.includes(d.id) ? 'é sonho, ' : ''}${t.length} em comum`, 't' + j)); }
     const preco = el('div', undefined, 'preco');
-    preco.append(el('span', `Estimativa por pessoa, ${dias} dias, com passagem`), el('strong', faixa(c)), el('small', `Dia: ${faixa(d.dia.map(v => v * DOLAR))}. Passagem: ${faixa(d.voo)}.`));
-    const det = el('details'); det.dataset.id = d.id; det.open = abertos.has(d.id);
-    det.append(el('summary', 'Cultura, comida, passeios e documentos'));
-    for (const [t, v] of [['Cultura', d.cultura], ['Comida típica', d.comida], ['O que fazer', d.fazer.join('; ') + '.'], ['Melhor época', d.meses.map(x => MESES[x]).join(', ')], ['Documentos para brasileiro', d.doc], ['Atenção', d.extra]]) if (v) det.append(el('label', t), el('p', v));
-    const b = el('button', plano().dest === d.id ? 'Escolhido. Ver passagem' : 'Escolher este', 'acao');
-    b.onclick = () => { mudarPlano({ dest: d.id }); desenhar(); aba(3); };
-    dentro.append(preco, det, b); art.append(cena(d.cena), dentro); return art;
+    preco.append(el('span', `${c.completo ? 'Total dos dois' : 'Parcial dos dois'}, ${dias} dias`), el('strong', c.total[0] ? faixa(c.total) : 'Veja nos links'), el('small', `Passagem (2): ${c.voo ? faixa(c.voo) : 'veja no link'}. Airbnb: ${c.cama ? faixa(c.cama) : 'veja no link'}.${c.fora.length ? ` Fora da conta: ${lista(c.fora)}.` : ''}`));
+    dentro.append(preco, detalhes(d, abertos), botao(eu.voto === d.id ? 'Meu voto (toque para tirar)' : 'Votar neste', 'acao', () => votar(d.id)));
+    art.append(cena(d.cena), dentro); return art;
   });
-  if (m) itens.unshift(el('p', `Viagem do mestrado: ${m.mestD || 'destino a definir'}${m.mestQ ? ', ' + m.mestQ.split('-').reverse().join('/') : ', data a definir'}.`, 'cartao'));
+  if (!vis.length) itens.push(el('p', 'Nenhum destino neste filtro.', 'cartao'));
+  if (vis.length > quantos) itens.push(botao(`Mostrar mais (${vis.length - quantos})`, 'largo', () => { quantos += 10; desenharDestinos(); }));
   $('destinos').replaceChildren(...itens);
 }
 
-// ---------- etapa 3 ----------
-$('destino').append(...DESTINOS.map(d => new Option(`${d.nome} (${d.pais})`, d.id)));
+// ---------- etapa 4: o destino fechado ----------
 $('cidades').append(...Object.keys(CODIGOS).map(c => new Option(c)));
-$('destino').onchange = () => { mudarPlano({ dest: $('destino').value }); desenhar(); };
 for (const [id, k] of [['cidade', 'cidade'], ['ida', 'ida'], ['nDias', 'dias'], ['guardado', 'guardado']]) $(id).oninput = () => { mudarPlano({ [k]: $(id).value }); desenhar(); };
+$('diaria').oninput = () => { const d = acordo(); if (!d) return; mudarPlano({ diaria: { ...plano().diaria, [d.id]: $('diaria').value } }); desenhar(); };
 const fixar = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v; };
 const somaDias = (iso, n) => { const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const link = (texto, url) => Object.assign(el('a', texto), { href: url, target: '_blank', rel: 'noopener' });
-function desenharPassagem() {
-  const p = plano(), d = escolhido(), dias = diasPlano();
-  fixar('destino', d.id); fixar('cidade', p.cidade); fixar('ida', p.ida); fixar('nDias', p.dias || dias);
+const link = (texto, url, classe) => Object.assign(el('a', texto, classe), { href: url, target: '_blank', rel: 'noopener' });
+function desenharEscolhido() {
+  const d = acordo(); if (!d) return;
+  const p = plano(), dias = diasPlano(), art = el('article', undefined, 'cartao destino'), dentro = el('div');
+  const abertos = new Set([...document.querySelectorAll('#escolhido details[open]')].map(x => x.dataset.id));
+  dentro.append(el('h2', `${d.nome}, ${d.pais}`), selo('Os dois escolheram', 'ok'), selo(soRG(d) ? 'Entra só com RG' : d.doc === 'br' ? 'Brasil' : 'Precisa de passaporte', comPassaporte(d) ? 'nao' : 'ok'));
+  for (const [j, pes] of dupla()) {
+    dentro.append(el('p', `Coisas que ${DE[j]} gosta lá`, 'rot'));
+    const achou = d.fazer.map(f => ({ n: f.n, t: f.t.filter(x => escolhas(pes).includes(x)) })).filter(f => f.t.length);
+    if (achou.length) { const ul = el('ul'); ul.append(...achou.map(f => { const li = el('li', f.n + ' '); li.append(selo(lista(f.t.map(x => TAG[x])), 't' + j)); return li; })); dentro.append(ul); }
+    else dentro.append(el('p', 'Nada bateu com o que marcou. Vale descobrir junto.', 'aviso'));
+  }
+  if (d.aviso) dentro.append(el('p', d.aviso, 'aviso'));
+  dentro.append(detalhes(d, abertos)); art.append(cena(d.cena), dentro); $('escolhido').replaceChildren(art);
+
+  fixar('cidade', p.cidade); fixar('ida', p.ida); fixar('nDias', p.dias || dias); fixar('diaria', p.diaria[d.id] || '');
   const cidade = p.cidade.trim() || 'São Paulo', sp = semAcento(cidade) === 'sao paulo';
   const codigo = Object.entries(CODIGOS).find(([n]) => semAcento(n) === semAcento(cidade))?.[1];
-  const ida = p.ida, volta = ida ? somaDias(ida, dias - 1) : '', curto = x => x.slice(2).replaceAll('-', '');
-  const local = BUSCA[d.id], q = encodeURIComponent;
-  const google = `https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=${q(`Flights from ${cidade} to ${local}${ida ? ` on ${ida} through ${volta}` : ''} for 2 adults`)}`;
-  const sky = codigo ? `https://www.skyscanner.com.br/transport/flights/${codigo}/${d.id}/${ida ? curto(ida) + '/' + curto(volta) + '/' : ''}?adultsv2=2` : 'https://www.skyscanner.com.br/';
-  const booking = `https://www.booking.com/searchresults.pt-br.html?ss=${q(local + ', ' + PAIS_EN[d.pais])}&group_adults=2&no_rooms=1&group_children=0&selected_currency=BRL${ida ? `&checkin=${ida}&checkout=${volta}` : ''}`;
-  const hostel = `https://www.hostelworld.com/pwa/s?q=${q(local + ', ' + PAIS_EN[d.pais])}&type=city${ida ? `&from=${ida}&to=${volta}` : ''}&guests=2`;
-  const caixa = el('div', undefined, 'cartao'), preco = el('div', undefined, 'preco');
-  caixa.append(el('h2', `${cidade} para ${d.nome}`));
-  if (sp) {
-    preco.append(el('span', 'Ida e volta por pessoa'), el('strong', faixa(d.voo)), el('span', `Para os dois: ${faixa(d.voo.map(v => v * 2))}`));
-    caixa.append(preco, el('p', `ESTIMATIVA pesquisada em ${DATA_PESQUISA}, não é cotação. Preço muda todo dia e pode não incluir bagagem. ${d.notaVoo || ''}`, 'aviso'));
-  } else {
-    preco.append(el('strong', 'Pesquise no link'), el('span', `Só pesquisamos saindo de São Paulo (${faixa(d.voo)} por pessoa). O plano usa esse valor como referência.`));
-    caixa.append(preco);
-  }
-  const voos = el('div', undefined, 'links'), camas = el('div', undefined, 'links');
-  voos.append(link('Google Flights', google), link('Skyscanner', sky));
-  camas.append(link('Booking', booking), link('Hostelworld', hostel));
-  caixa.append(el('label', 'Ver passagem de verdade'), voos, el('label', 'Ver hospedagem'), camas);
-  if (!ida) caixa.append(el('p', 'Preencha a data de ida para os links já abrirem com as datas.', 'aviso'));
-  if (!codigo) caixa.append(el('p', 'Para essa cidade, escolha a origem dentro do Skyscanner.', 'aviso'));
-  const prox = el('button', 'Montar o plano', 'acao'); prox.onclick = () => aba(4); caixa.append(prox);
+  const ida = p.ida, volta = ida ? somaDias(ida, dias - 1) : '', q = encodeURIComponent;
+  const lugar = `${d.busca}, ${EN[d.pais]}`;
+  const google = `https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=${q(`Flights from ${cidade} to ${lugar}${ida ? ` on ${ida} through ${volta}` : ''} for 2 adults`)}`;
+  const kayak = codigo ? `https://www.kayak.com.br/flights/${codigo.toUpperCase()}-${({ cuz: 'CUZ', lpb: 'LPB', uyu: 'LPB', cop: 'LPB', col: 'MVD', pdp: 'MVD', atc: 'CJC', igr: 'IGU', slz: 'SLZ', lec: 'LEC', jal: 'PMW', bon: 'CGR', vea: 'BSB', gra: 'POA', opr: 'CNF', sjo: 'SJO' })[d.id] || d.id.toUpperCase()}${ida ? `/${ida}/${volta}` : ''}/2adults` : 'https://www.kayak.com.br/flights';
+  const caixa = el('div', undefined, 'cartao'), preco = el('div', undefined, 'preco'), links = el('div', undefined, 'links');
+  caixa.append(el('h2', 'Passagem'));
+  if (d.voo) preco.append(el('span', 'Ida e volta por pessoa, saindo de São Paulo'), el('strong', faixa(d.voo)), el('span', `Para os dois: ${faixa(d.voo.map(v => v * 2))}`));
+  else preco.append(el('strong', 'Veja no link'), el('span', 'Não achei preço confiável para essa rota.'));
+  links.append(link('Google Flights', google), link('Kayak', kayak));
+  caixa.append(preco, el('p', `ESTIMATIVA pesquisada em ${DATA_PESQUISA}, não é cotação. Pode não incluir bagagem. ${d.nota || ''}`, 'aviso'));
+  if (!sp) caixa.append(el('p', `Saindo de ${cidade}: o valor acima é só referência de São Paulo, pesquise no link.`, 'aviso'));
+  caixa.append(links);
+  if (!ida) caixa.append(el('p', 'Preencham a data de ida para os links abrirem com as datas.', 'aviso'));
   $('passagem').replaceChildren(caixa);
+
+  const noite = d.r || (d.u ? d.u.map(v => v * DOLAR) : null), pr = el('div', undefined, 'preco'), ln = el('div', undefined, 'links');
+  if (noite) pr.append(el('span', 'Diária de um lugar para os dois (média da cidade)'), el('strong', faixa(noite)), el('span', `${dias - 1} noites: ${faixa(noite.map(v => v * (dias - 1)))}`));
+  else pr.append(el('strong', 'Veja no link'), el('span', 'Não achei uma média confiável de diária para este lugar. Anotem abaixo o preço que virem.'));
+  ln.append(link('Abrir no Airbnb com as datas', `https://www.airbnb.com.br/s/${q(lugar)}/homes?adults=2${ida ? `&checkin=${ida}&checkout=${volta}` : ''}&room_types%5B%5D=${q('Entire home/apt')}`, 'um'));
+  $('airbnb').replaceChildren(pr, el('p', `ESTIMATIVA pesquisada em ${DATA_PESQUISA}. É média de mercado: o preço real muda com data, bairro e avaliações. A busca já abre com 2 adultos e lugar inteiro.`, 'aviso'), ln);
 }
 
-// ---------- etapa 4 ----------
+// ---------- etapa 5: plano ----------
 function contas() {
-  const p = plano(), d = escolhido(), dias = diasPlano();
-  const total = custo(d, dias).map(v => v * 2), falta = total.map(v => Math.max(0, v - (+p.guardado || 0)));
-  const meses = p.ida ? Math.max(1, Math.ceil((new Date(p.ida + 'T12:00') - Date.now()) / 2629800000)) : 0;
-  return { p, d, dias, total, meses, mensal: meses ? falta.map(v => v / meses) : null };
+  const p = plano(), d = acordo(), dias = diasPlano(), c = custo(d, dias), falta = c.total.map(v => Math.max(0, v - (+p.guardado || 0)));
+  // sem data marcada, usa o primeiro mês que os dois podem
+  const mes = [...eu.meses].sort((a, b) => a - b).find(m => ela.meses.includes(m));
+  const alvo = p.ida || (mes ? `2027-${String(mes).padStart(2, '0')}-01` : '');
+  const meses = alvo ? Math.max(1, Math.ceil((new Date(alvo + 'T12:00') - Date.now()) / 2629800000)) : 0;
+  return { p, d, dias, c, alvo, meses, mensal: meses && c.total[0] ? falta.map(v => v / meses) : null };
 }
-const CHECK = ['Os dois com documento válido', 'Exigências de visto, vacina e seguro conferidas no site oficial', 'Férias ou folga combinadas', 'Passagem comprada', 'Hospedagem reservada', 'Seguro viagem', 'Dinheiro e cartão internacional', 'Chip ou eSIM', 'Data do mestrado conferida'];
 function desenharPlano() {
-  const { p, d, dias, total, meses, mensal } = contas();
+  if (!acordo()) return;
+  const { p, d, dias, c, alvo, meses, mensal } = contas(), r = $('resumo');
   const dataBr = p.ida ? p.ida.split('-').reverse().join('/') : 'data a definir';
-  $('resumo').replaceChildren(el('h2', `${d.nome}, ${d.pais}`), el('p', `${dias} dias, ${dataBr}. Saindo de ${p.cidade || 'São Paulo'}.`), el('label', 'Orçamento estimado dos dois'), el('p', faixa(total), 'total'),
-    el('p', `Passagem, hostel, comida e transporte. Passeios pagos, seguro e documentos ficam por fora. ${d.extra || ''}`, 'aviso'));
-  if (bolso() && total[0] > bolso() * 2) $('resumo').append(el('span', `Passa do que dá hoje (${real(bolso() * 2)} os dois)`, 'selo nao'));
+  const conta = (nome, v) => { const l = el('div', undefined, 'conta'); l.append(el('span', nome), el('b', v)); return l; };
+  r.replaceChildren(el('h2', `Plano: ${d.nome}`), el('p', `${dias} dias, ${dataBr}. Saindo de ${p.cidade || 'São Paulo'}.`),
+    conta('Passagens (2)', c.voo ? faixa(c.voo) : 'veja no link'), conta(`Airbnb (${dias - 1} noites)`, c.cama ? faixa(c.cama) : 'veja no link'), conta('Comida e passeios (2)', c.dia ? faixa(c.dia) : 'não informado'),
+    el('p', c.fora.length ? 'Total parcial para os dois' : 'Total para os dois', 'rot'), el('p', c.total[0] ? faixa(c.total) : 'Veja nos links', 'total'));
+  if (c.fora.length) r.append(el('p', `Ainda fora da conta: ${lista(c.fora)}.`, 'aviso'));
+  if (c.total[0]) {
+    const soma = +eu.orc + +ela.orc;
+    r.append(conta('Cada um, meio a meio', faixa(c.total.map(v => v / 2))));
+    for (const [j, pes] of dupla()) r.append(conta(`${NOMES[j]}, se dividir pelo bolso`, faixa(c.total.map(v => v * +pes.orc / soma))));
+    if (c.total[0] > soma) r.append(selo(`Passa do que os dois podem hoje (${real(soma)})`, 'nao'));
+  }
+  r.append(el('p', `Seguro, documentos e bagagem ficam por fora. ${d.aviso || ''}`, 'aviso'));
   fixar('guardado', p.guardado);
   const g = el('div', undefined, 'preco');
-  if (mensal) g.append(el('span', `Guardar por mês, os dois juntos, por ${meses} ${meses > 1 ? 'meses' : 'mês'}`), el('strong', faixa(mensal)), el('span', `Cada um: ${faixa(mensal.map(v => v / 2))}`));
-  else g.append(el('span', 'Escolham a data de ida na etapa 3 para saber quanto guardar por mês.'));
+  if (mensal) g.append(el('span', `Guardar por mês, os dois juntos, por ${meses} ${meses > 1 ? 'meses' : 'mês'} (até ${alvo.slice(5, 7)}/${alvo.slice(0, 4)})`), el('strong', faixa(mensal)), el('span', `Cada um: ${faixa(mensal.map(v => v / 2))}`));
+  else g.append(el('span', 'Escolham a data de ida na etapa 4 para saber quanto guardar por mês.'));
   $('guardar').replaceChildren(g);
-  $('check').replaceChildren(...CHECK.map((texto, i) => {
-    const l = el('label', undefined, 'check'), c = el('input'); c.type = 'checkbox'; c.checked = !!p.chk[i];
-    c.onchange = () => mudarPlano({ chk: { ...plano().chk, [i]: c.checked } });
-    l.append(c, el('span', texto)); return l;
+  const itens = [
+    ...(comPassaporte(d) ? [...dupla().map(([j, x]) => ['pass' + j, x.pass === 'tenho' ? `Passaporte d${DE[j]}: conferir a validade` : `Tirar o passaporte d${DE[j]} (Polícia Federal, taxa no site gov.br)`])] : [['doc', d.doc === 'br' ? 'Documento com foto dos dois' : 'RG dos dois em bom estado e com menos de 10 anos']]),
+    ['regras', 'Visto, vacina e seguro conferidos no site oficial'], ['folga', 'Férias ou folga combinadas'], ['passagem', 'Passagem comprada'], ['airbnb', 'Airbnb reservado'], ['seguro', 'Seguro viagem'],
+    ...(d.pais !== 'Brasil' ? [['dinheiro', 'Dinheiro e cartão internacional'], ['chip', 'Chip ou eSIM']] : []), ...(mestrado() ? [['mest', 'Data do mestrado conferida']] : [])
+  ];
+  $('check').replaceChildren(...itens.map(([k, texto]) => {
+    const l = el('label', undefined, 'check'), x = el('input'); x.type = 'checkbox'; x.checked = !!p.chk[k];
+    x.onchange = () => mudarPlano({ chk: { ...plano().chk, [k]: x.checked } });
+    l.append(x, el('span', texto)); return l;
   }));
   if ($('roteiro').contains(document.activeElement)) return;
+  const calmo = [eu, ela].some(x => x.ritmo === 'calmo');
+  const gostados = [...d.fazer].sort((a, b) => dupla().reduce((n, [, x]) => n + b.t.filter(t => escolhas(x).includes(t)).length - a.t.filter(t => escolhas(x).includes(t)).length, 0)).map(f => f.n);
+  let prox = 0;
   $('roteiro').replaceChildren(...Array.from({ length: dias }, (_, i) => {
     const caixa = el('div'), t = el('textarea'), rot = p.rot[d.id] || [];
-    const padrao = i === 0 ? 'Chegada, instalar e passear perto' : i === dias - 1 ? 'Arrumar a mala e voltar' : d.fazer[i - 1] || 'Dia livre';
+    const padrao = i === 0 ? 'Chegada, instalar e passear perto' : i === dias - 1 ? 'Arrumar a mala e voltar' : calmo && i % 3 === 0 ? 'Dia livre a dois' : gostados[prox++] || 'Dia livre';
     t.value = rot[i] ?? padrao; t.id = 'dia' + i; t.maxLength = 300;
-    t.oninput = () => { const r = plano().rot, lista = [...(r[d.id] || [])]; lista[i] = t.value; mudarPlano({ rot: { ...r, [d.id]: lista } }); };
+    t.oninput = () => { const rt = plano().rot, l = [...(rt[d.id] || [])]; l[i] = t.value; mudarPlano({ rot: { ...rt, [d.id]: l } }); };
     const l = el('label', `Dia ${i + 1}${p.ida ? ' (' + somaDias(p.ida, i).slice(5).split('-').reverse().join('/') + ')' : ''}`); l.htmlFor = t.id;
     caixa.append(l, t); return caixa;
   }));
 }
 $('meta').onclick = async () => {
   const { p, d, dias, meses, mensal } = contas();
-  if (!p.dest) mudarPlano({ dest: d.id });
   try {
     const todas = await (await fetch('/metas')).json();
     const antigas = todas[EU]?.metas || ler('metas', {})[EU]?.metas || [];
@@ -348,23 +540,42 @@ $('meta').onclick = async () => {
   } catch { $('status').textContent = 'Não consegui guardar. Tente de novo.'; }
 };
 
-// ---------- telas ----------
-function desenhar() { desenharComum(); desenharDestinos(); desenharPassagem(); desenharPlano(); }
+// ---------- etapas ----------
+let atual = 1;
+const liberada = n => n === 1 || (n <= 3 ? ambos() : !!acordo());
+function desenharPassos() {
+  document.querySelectorAll('[data-aba]').forEach(b => { const n = +b.dataset.aba; b.disabled = !liberada(n); b.classList.toggle('sel', n === atual); b.classList.toggle('feito', n === 1 ? ambos() : n === 2 ? ambos() : n <= 4 && !!acordo()); });
+  document.querySelector('#barra i').style.width = atual * 20 + '%';
+}
+function desenhar() { desenharForm(); desenharComum(); desenharDestinos(); desenharEscolhido(); desenharPlano(); desenharPassos(); }
 function aba(n) {
+  if (!liberada(n)) return;
+  atual = n;
   document.querySelectorAll('.tela').forEach(t => t.classList.toggle('sel', t.id === 't' + n));
-  document.querySelectorAll('[data-aba]').forEach(b => b.classList.toggle('sel', +b.dataset.aba === n));
-  scrollTo(0, 0);
+  desenharPassos(); scrollTo(0, 0);
+}
+// redesenha e, se uma trava abriu ou fechou, leva os dois para a etapa certa
+let antesAmbos = ambos(), antesAcordo = !!acordo();
+function seguir() {
+  const a = ambos(), c = !!acordo();
+  desenhar();
+  if (a && !antesAmbos) aba(c ? 4 : 2);
+  else if (c && !antesAcordo && atual === 3) aba(4);
+  else if (!liberada(atual)) aba(a ? 3 : 1);
+  antesAmbos = a; antesAcordo = c;
 }
 document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => aba(+b.dataset.aba));
 document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => aba(+b.dataset.ir));
-aba(1); desenhar(); enviar();
-let visto = JSON.stringify(ela), voltas = 0;
+montarFichas(); desenharFiltros(); sub('a'); desenhar(); aba(acordo() ? 4 : ambos() ? 2 : 1); enviar();
+let visto = JSON.stringify(ela), ligado = parent.Rede.ligado, voltas = 0;
 (async function ouvir() {
   try {
     const novo = (await (await fetch('/duelo')).json()).viagem?.[OUTRO];
-    if (novo?.plano && JSON.stringify(novo) !== visto) {
-      visto = JSON.stringify(novo); ela = { ...vazio(), ...novo }; localStorage.setItem('viagem-outro-' + EU, visto); desenhar();
+    if (novo?.plano) {
+      const limpo = limpar(novo), texto = JSON.stringify(limpo);
+      if (texto !== visto) { visto = texto; ela = limpo; localStorage.setItem('viagem-outro-' + EU, visto); seguir(); }
     }
+    if (ligado !== parent.Rede.ligado) { ligado = parent.Rede.ligado; desenharForm(); }
     if (++voltas % 3 === 0) enviar(); // o outro pode ter ligado depois
   } catch {}
   setTimeout(ouvir, 1000);
