@@ -26,7 +26,7 @@ label,.rot{display:block;font-weight:800;margin:12px 0 4px}
 .cartao a{color:#0d5c8c}
 .t{border-top:8px solid #1673a8}.b{border-top:8px solid #c2306b}
 .fichas{display:flex;flex-wrap:wrap;gap:6px}
-.fichas button{border:2px solid #d8c7b4;background:transparent;padding:8px 11px;border-radius:99px;font-size:14px}
+.fichas button{min-height:44px;border:2px solid #d8c7b4;background:transparent;padding:8px 12px;border-radius:99px;font-size:14px}
 .fichas button.sel{border-color:#d69a10;background:#ffd97a}
 #filtros button{color:#fff7ea;border-color:#7a4a6c}#filtros button.sel{color:#2a0f20}
 .sub{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}
@@ -54,10 +54,12 @@ ul{padding-left:18px}li{margin:3px 0}
 .espera{text-align:center}.pontos i{display:inline-block;width:10px;height:10px;margin:6px 4px;border-radius:50%;background:#c2306b;animation:p 1s infinite alternate}.pontos i:nth-child(2){animation-delay:.3s}.pontos i:nth-child(3){animation-delay:.6s}
 @keyframes p{to{opacity:.2}}
 #status{font-weight:800;margin-top:8px;text-align:center}
+#onde{font-size:14px;font-weight:800;margin-top:6px;text-align:center}#onde small{display:block;font-weight:600;color:#ffd97a;font-size:13px}
+#zerar{background:none;color:#fff7ea;text-decoration:underline;width:100%;margin-top:20px}
 </style>
 <script>
 if (parent === window || !parent.Rede) location.replace('index.html');
-else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '/') { e.preventDefault(); parent.fecharJogo(); } }, true); }
+else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '/') { e.preventDefault(); parent.fecharJogo(false); } }, true); }
 </script>
 </head>
 <body>
@@ -73,7 +75,7 @@ else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.
 </header>
 <nav id="passos"><div class="linha">
   <button data-aba="1"><b>1</b>Você</button><button data-aba="2"><b>2</b>Nós dois</button><button data-aba="3"><b>3</b>Escolha</button><button data-aba="4"><b>4</b>Destino</button><button data-aba="5"><b>5</b>Plano</button>
-</div><div id="barra"><i></i></div></nav>
+</div><div id="barra"><i></i></div><p id="onde" role="status"></p></nav>
 
 <section class="tela" id="t1">
   <div id="form">
@@ -153,6 +155,7 @@ else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.
   <div class="cartao"><h2>Roteiro dia a dia</h2><p class="aviso">É uma sugestão. Toque e mude do seu jeito.</p><div id="roteiro"></div></div>
 </section>
 
+<button type="button" id="zerar">Apagar minhas respostas e começar de novo</button>
 <details><summary>De onde saíram os números</summary>
   <p class="aviso">Pesquisa na web feita em 24/12/2026. Passagens ida e volta por pessoa saindo de São Paulo: Decolar, Kayak, Momondo, Mundi, Skyscanner, Melhores Destinos, TAP, Viajanet e LATAM, com datas de coleta diferentes (várias de meados de 2026). Diária do Airbnb: médias de mercado do AirDNA, AirROI e Airbtics (misturam tamanhos de imóvel e, em alguns casos, outras plataformas), convertidas a US$ 1 = R$ 5,66. Nada disso é cotação. Onde não achei número confiável aparece "veja no link". Cultura, comida, passeios, época e documentos são um resumo geral: confirme no site oficial antes de comprar.</p>
 </details>
@@ -252,7 +255,8 @@ const plano = () => {
 };
 const enviar = () => fetch('/duelo', { method: 'POST', body: JSON.stringify({ j: EU, jogo: 'viagem', dados: eu }) }).catch(() => {});
 function salvar() { localStorage.setItem('viagem-' + EU, JSON.stringify(eu)); enviar(); }
-function mudarPlano(mudanca) { eu.plano = { ...plano(), ...mudanca, t: Date.now() }; salvar(); }
+// t sempre maior que o do plano atual: relógios diferentes nos celulares não podem descartar uma mudança
+function mudarPlano(mudanca) { const p = plano(); eu.plano = { ...p, ...mudanca, t: Math.max(Date.now(), (p.t || 0) + 1) }; salvar(); }
 
 // ---------- contas ----------
 const el = (tag, texto, classe) => { const e = document.createElement(tag); if (texto !== undefined) e.textContent = texto; if (classe) e.className = classe; return e; };
@@ -326,7 +330,7 @@ function fichas(caixa, itens, campo, um) {
     const tem = () => um ? eu[campo] === v : eu[campo].includes(v);
     const b = botao(texto, tem() ? 'sel' : '', () => {
       eu[campo] = um ? v : tem() ? eu[campo].filter(x => x !== v) : [...eu[campo], v];
-      salvar(); montarFichas(); desenharForm();
+      salvar(); montarFichas(); desenharForm(); desenharOnde();
     });
     b.setAttribute('aria-pressed', tem()); return b;
   }));
@@ -337,16 +341,17 @@ function montarFichas() {
   fichas('fMeses', MESES.slice(1).map((m, i) => [i + 1, m]), 'meses'); fichas('fPass', Object.entries(PASS), 'pass', true);
   fichas('fSonhos', DESTINOS.map(d => [d.id, d.nome]), 'sonhos');
 }
-for (const k of ['orc', 'dia', 'dias', 'outro', 'livre', 'mestD', 'mestQ']) { $(k).value = eu[k]; $(k).oninput = () => { eu[k] = $(k).value; salvar(); desenharForm(); }; }
+for (const k of ['orc', 'dia', 'dias', 'outro', 'livre', 'mestD', 'mestQ']) { $(k).value = eu[k]; $(k).oninput = () => { eu[k] = $(k).value; salvar(); desenharForm(); desenharOnde(); }; }
 $('mest').open = !!(eu.mestD || eu.mestQ);
 document.querySelector('.quem').textContent = `${NOMES[EU]}, responda no seu celular`;
 document.querySelectorAll('.meu').forEach(c => c.classList.add(EU === 1 ? 't' : 'b'));
 function sub(n) {
+  painel = n;
   document.querySelectorAll('[data-painel]').forEach(p => p.hidden = p.dataset.painel !== n);
   document.querySelectorAll('[data-sub]').forEach(b => b.classList.toggle('sel', b.dataset.sub === n));
 }
-document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => sub(b.dataset.sub));
-document.querySelectorAll('[data-subir]').forEach(b => b.onclick = () => { sub(b.dataset.subir); scrollTo(0, 0); });
+document.querySelectorAll('[data-sub]').forEach(b => b.onclick = () => { sub(b.dataset.sub); lembrar(); });
+document.querySelectorAll('[data-subir]').forEach(b => b.onclick = () => { sub(b.dataset.subir); lembrar(); scrollTo(0, 0); });
 const faltando = () => [!escolhas(eu).length && 'o que você gosta', !(+eu.orc > 0) && 'quanto pode gastar', !(+eu.dias >= 2) && 'quantos dias'].filter(Boolean);
 $('proximo').onclick = () => { if (faltando().length) return; eu.pronto = Date.now(); salvar(); seguir(); scrollTo(0, 0); };
 function desenharForm() {
@@ -360,8 +365,7 @@ function desenharForm() {
     if (ambos()) caixa.append(el('h2', 'Os dois responderam'), el('p', 'O meio-termo está pronto.'), botao('Ver o meio-termo', 'acao', () => aba(2)));
     else {
       const p = el('div', undefined, 'pontos'); p.append(el('i'), el('i'), el('i'));
-      caixa.append(el('h2', `Esperando ${DE[OUTRO]}`), p, el('p', `Suas respostas estão guardadas. ${NOMES[OUTRO]} precisa responder no outro celular e tocar em Próximo.`), el('p', parent.Rede.ligado ? 'Os celulares estão ligados.' : 'Os celulares ainda não estão ligados: abram o site nos dois.', 'aviso'));
-      const b = botao('Próximo', 'acao'); b.disabled = true; caixa.append(b);
+      caixa.append(el('h2', `Esperando ${DE[OUTRO]}`), p, el('p', `Suas respostas estão guardadas. No outro celular: abrir o organizador, responder e tocar em Próximo.`), el('p', 'As respostas só passam com o site aberto nos dois celulares ao mesmo tempo. A tela avança sozinha.', 'aviso'));
     }
     caixa.append(botao('Mudar minhas respostas', 'largo sec', () => { eu.pronto = 0; salvar(); seguir(); }));
     $('espera').replaceChildren(caixa);
@@ -396,7 +400,7 @@ function desenharComum() {
 const FILTROS = [['todos', 'Todos', () => true], ['hisp', 'Hispânicos', d => HISPANOS.includes(d.pais)], ['rg', 'Entra só com RG', soRG], ['bol', 'Bolívia', d => d.pais === 'Bolívia'], ['br', 'Brasil', d => d.pais === 'Brasil'], ['fora', 'Resto do mundo', d => !HISPANOS.includes(d.pais) && d.pais !== 'Brasil'], ['cabe', 'Cabe no bolso', d => { const c = custo(d, meioDias()); return c.completo && c.total[0] <= media('orc') * 2; }]];
 let filtro = 'todos', quantos = 10;
 function desenharFiltros() { $('filtros').replaceChildren(...FILTROS.map(([id, t]) => botao(t, id === filtro ? 'sel' : '', () => { filtro = id; quantos = 10; desenharFiltros(); desenharDestinos(); }))); }
-function votar(id) { eu.voto = eu.voto === id ? '' : id; salvar(); desenhar(); if (acordo()) { aba(4); } }
+function votar(id) { eu.voto = eu.voto === id ? '' : id; salvar(); seguir(); if (acordo()) aba(4); }
 function detalhes(d, abertos) {
   const det = el('details'); det.dataset.id = d.id; det.open = abertos.has(d.id);
   det.append(el('summary', 'Cultura, comida, passeios e documentos'));
@@ -541,18 +545,31 @@ $('meta').onclick = async () => {
 };
 
 // ---------- etapas ----------
-let atual = 1;
+let atual = 1, painel = 'a';
+const TELA = 'viagem-tela-' + EU;
+const lembrar = () => localStorage.setItem(TELA, JSON.stringify({ aba: atual, sub: painel }));
 const liberada = n => n === 1 || (n <= 3 ? ambos() : !!acordo());
 function desenharPassos() {
   document.querySelectorAll('[data-aba]').forEach(b => { const n = +b.dataset.aba; b.disabled = !liberada(n); b.classList.toggle('sel', n === atual); b.classList.toggle('feito', n === 1 ? ambos() : n === 2 ? ambos() : n <= 4 && !!acordo()); });
   document.querySelector('#barra i').style.width = atual * 20 + '%';
 }
-function desenhar() { desenharForm(); desenharComum(); desenharDestinos(); desenharEscolhido(); desenharPlano(); desenharPassos(); }
+const NOME_PASSO = ['', 'Você', 'Nós dois', 'Escolha', 'Destino', 'Plano'];
+function desenharOnde() {
+  const f = faltando();
+  const falta = atual === 1 ? (!eu.pronto ? (f.length ? `Falta: ${lista(f)}.` : 'Toque em Próximo na aba Meus sonhos.') : ambos() ? 'Toque em Ver o meio-termo.' : `Falta ${DE[OUTRO]} tocar em Próximo.`)
+    : atual === 2 ? 'Leiam e toquem em Escolher o destino.'
+    : atual === 3 ? (acordo() ? 'Destino fechado.' : !eu.voto ? 'Falta o seu voto.' : !ela?.voto ? `Falta o voto d${DE[OUTRO]}.` : 'Votos diferentes: combinem um só.')
+    : atual === 4 ? 'Marquem a data e toquem em Montar o plano.' : 'Plano pronto. Mudem o que quiserem.';
+  const t = el('span', `Passo ${atual} de 5, ${NOME_PASSO[atual]}. ${falta}`);
+  $('onde').replaceChildren(t, el('small', parent.Rede.ligado ? `Ligado com ${DE[OUTRO]}` : `Sem ligação com ${DE[OUTRO]}: abram o site nos dois celulares.`));
+  if (atual === 1 && !eu.pronto && ela?.pronto) $('onde').append(el('small', `${OUTRO === 1 ? 'O Thiago' : 'A Bianca'} já respondeu. Falta você.`));
+}
+function desenhar() { desenharForm(); desenharComum(); desenharDestinos(); desenharEscolhido(); desenharPlano(); desenharPassos(); desenharOnde(); }
 function aba(n) {
   if (!liberada(n)) return;
   atual = n;
   document.querySelectorAll('.tela').forEach(t => t.classList.toggle('sel', t.id === 't' + n));
-  desenharPassos(); scrollTo(0, 0);
+  desenharPassos(); desenharOnde(); lembrar(); scrollTo(0, 0);
 }
 // redesenha e, se uma trava abriu ou fechou, leva os dois para a etapa certa
 let antesAmbos = ambos(), antesAcordo = !!acordo();
@@ -566,7 +583,15 @@ function seguir() {
 }
 document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => aba(+b.dataset.aba));
 document.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => aba(+b.dataset.ir));
-montarFichas(); desenharFiltros(); sub('a'); desenhar(); aba(acordo() ? 4 : ambos() ? 2 : 1); enviar();
+$('zerar').onclick = () => {
+  if (!confirm(`Apagar SUAS respostas e o seu voto? As respostas d${DE[OUTRO]} e o roteiro continuam.`)) return;
+  eu = { ...vazio(), plano: eu.plano };
+  for (const k of ['orc', 'dia', 'dias', 'outro', 'livre', 'mestD', 'mestQ']) $(k).value = '';
+  salvar(); montarFichas(); sub('a'); seguir(); aba(1);
+};
+const guardada = ler(TELA, {});
+montarFichas(); desenharFiltros(); sub(guardada.sub || 'a'); desenhar();
+aba(liberada(guardada.aba) && guardada.aba ? guardada.aba : acordo() ? 4 : ambos() ? 2 : 1); enviar();
 let visto = JSON.stringify(ela), ligado = parent.Rede.ligado, voltas = 0;
 (async function ouvir() {
   try {
@@ -575,7 +600,7 @@ let visto = JSON.stringify(ela), ligado = parent.Rede.ligado, voltas = 0;
       const limpo = limpar(novo), texto = JSON.stringify(limpo);
       if (texto !== visto) { visto = texto; ela = limpo; localStorage.setItem('viagem-outro-' + EU, visto); seguir(); }
     }
-    if (ligado !== parent.Rede.ligado) { ligado = parent.Rede.ligado; desenharForm(); }
+    if (ligado !== parent.Rede.ligado) { ligado = parent.Rede.ligado; desenharForm(); desenharOnde(); if (ligado) enviar(); }
     if (++voltas % 3 === 0) enviar(); // o outro pode ter ligado depois
   } catch {}
   setTimeout(ouvir, 1000);
