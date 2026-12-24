@@ -9,7 +9,7 @@ C Ela se separou do Claudemir faz seis anos, depois de descobrir que ele pagava 
 M Trair já é feio. Trair no cartão da esposa é falta de educação.
 C Ficou a filha, a Isadora, hoje com vinte e um, fazendo faculdade de radiologia à noite. E é por causa dela que tudo começa.
 B Isadora, filha direta e sem paciência|Mãe, são três mensalidades atrasadas. Três mil e oitocentos. Se eu não quitar, perco o estágio.
-A Neide, fala ligeiro e anota tudo|Você não perde nada. Deixa comigo, que sua mãe tem vinte unhas pra fazer antes do jantar.
+A Neide, fala ligeiro e anota tudo|Você não perde nada. Deixa comigo, que sua mãe faz unha até cair o dedo.
 B Isadora, filha direta e sem paciência|Unha não paga faculdade, mãe.
 M Paga. A Neide passou quatro meses juntando. Fez unha até de domingo, vendeu a air fryer e um conjunto de panela que nunca tinha saído da caixa.
 C Na sexta, onze e meia da noite, ela morta de cansaço, abre o banco pra mandar o dinheiro. Procura "Isa" nos contatos.
@@ -49,7 +49,7 @@ C Segunda sexta, mesma padaria, sem a Creuza, porque a Creuza tinha médico. Ter
 B Creuza, vizinha que cochicha gritando|Esqueceu. Sei. E fez escova pra esquecer melhor.
 C Na terceira, os dois ficaram até a padaria começar a empilhar cadeira.
 B Gilson, voz grave e calma|Eu sou viúvo de ex viva. Ela foi embora dizendo que não aguentava mais. E esse cheque especial veio de dois anos pagando o tratamento da minha mãe, que morreu em março.
-A Neide, fala ligeiro e anota tudo|O meu foi um cartão de crédito e uma moça de Interlagos.
+A Neide, fala ligeiro e anota tudo|O meu foi embora no meu cartão de crédito, com uma moça de Interlagos.
 B Gilson, voz grave e calma|E quem cuidou da senhora nessa época?
 C Ela abriu a boca pra responder e não saiu nada. Fazia seis anos que ninguém perguntava.
 M Agora pegou.
@@ -61,7 +61,7 @@ B Creuza, vizinha que cochicha gritando|Eu vi! Saindo de uma floricultura de bra
 C Na sexta parcela ele sai correndo no meio do café, porque o telefone tocou.
 B Gilson, voz grave e calma|A família já chegou? Estou indo. Desculpa, Neide, eu tenho que ir.
 M Qual família? Ele tem outra família!
-B Isadora, filha direta e sem paciência|Foi o que eu pensei. Mãe, você está se apaixonando por um estranho que te deve dinheiro e some quando toca o telefone.
+B Isadora, filha direta e sem paciência|Mãe, você está se apaixonando por um estranho que te deve dinheiro e some quando toca o telefone.
 P O que a Neide deve fazer agora?|Perguntar na cara dura o que ele esconde|Seguir o homem quando ele sair correndo
 M Ela escolheu seguir. Neide é Neide.
 M Sétima sexta, o telefone toca, ele pede desculpa e sai. Ela pega um carro de aplicativo.
@@ -74,6 +74,7 @@ C A Neide devia ter ido embora. Mas o carro entrou no Cemitério de Congonhas e 
 C Viu um velório pequeno, três pessoas só. Um senhor de idade, sem parente pra ajudar no caixão.
 M E quem pegou?
 C O Gilson, que era pago só pra dirigir, tirou o paletó, pegou uma alça e carregou. Depois ficou até o fim, de cabeça baixa, por um homem que ele nunca tinha visto.
+C Ela escreveu assim no e-mail.
 A Neide, fala ligeiro e anota tudo|Ali, atrás do muro, com o salto afundando na terra, eu vi que estava perdida.
 M Eu vou chorar no meio do Natal, é isso?
 C Quando ele voltou pro carro, ela estava encostada na porta. Ele ficou cinza.
@@ -139,7 +140,7 @@ A Sidnei, grosso no tom e mole por dentro|O Onofre perdeu o sapato, procurou deb
 M E ia inventando rima até a menina apagar. Essa música só existia na boca dele.
 C A Jéssica cresceu, estudiosa, passou em enfermagem. Com vinte anos, chega em casa.
 B Jéssica, teimosa igual ao pai|Pai, mãe, eu estou grávida.
-M O pai da criança, um rapaz do mercadinho, já tinha avisado que não era com ele. O Sidnei levantou da mesa e disse uma frase que ele escreveu que ouve todo dia há oito anos.
+M O pai da criança, um rapaz do mercadinho, já tinha avisado que não era com ele. O Sidnei levantou da mesa e disse a frase que, segundo ele, ouve todo dia há oito anos.
 A Sidnei, grosso no tom e mole por dentro|Ou tira o nome desse moleque da sua vida e some com essa vergonha, ou some você.
 M Ah não. Some você, Sidnei.
 C Ela sumiu. Arrumou duas malas, olhou pra mãe, olhou pra ele. Ele ligou a televisão no jogo. E ainda avisou a Marlene.
@@ -260,7 +261,7 @@ M Já estou abraçando a almofada.
 C Sueli, quarenta e três anos, merendeira de escola municipal em Itaquera. Casada vinte anos com o Adailton, caminhoneiro, quarenta e sete.
 C O Adailton era o tipo que todo mundo gostava. Trazia queijo de Minas, linguiça do Sul, contava piada.
 B Adailton, caminhoneiro cheio de lábia|Minha patroa! Olha o queijo que eu trouxe. E a foto da Kauane continua no quebra-sol, viu?
-A Sueli, fala simples e firme|Você volta quando, homem? O pernil não espera.
+A Sueli, fala simples e firme|E já vai sair de novo? Volta pro Natal, que o pernil não espera.
 B Adailton, caminhoneiro cheio de lábia|Pelo seu pernil eu volto até a pé.
 C Não fumava, não bebia na estrada. O que a Sueli não sabia é que ele tinha pegado dinheiro com agiota pra trocar o motor do caminhão. Devia noventa mil a um tal de Tonhão.
 M Em março desse ano, três e meia da manhã, na Régis Bittencourt, altura de Miracatu, o caminhão dele sai da pista, bate no barranco e pega fogo.
@@ -286,6 +287,7 @@ B Rosimeire, direta e cansada|Ele fazia bico de chapa, descarregando caminhão, 
 M O frentista daquela noite tinha sido transferido na mesma semana, e só voltou em novembro, cobrindo férias. A Rosimeire, que batia ponto no posto, mostrou o retrato do marido.
 B Frentista, mineiro devagar|Uai, esse moço pediu pra eu tirar uma foto dele, pra mandar pra mulher. Saiu sem deixar o número. Deve estar aqui ainda, ó. Março.
 C Na foto, o Valdecir sorrindo, fumando, com o pé no estribo de um caminhão. Na porta, pintado: "Patroa Sueli Fretes", e um número de telefone.
+C O número era o da própria Sueli, que anotava os fretes do marido.
 B Rosimeire, direta e cansada|Pus o número no banco como chave Pix, apareceu o seu nome inteiro. Aí mandei o centavo.
 M Meu Deus. Meu Deus.
 C A Sueli ampliou a foto e o chão sumiu. Era o caminhão dele. Então tinha duas pessoas naquela cabine. E um corpo só.
@@ -302,7 +304,9 @@ M A filha sabe. A filha sabe de tudo.
 C A Sueli disse que preferia estar louca. Esperou a menina dormir e desbloqueou o celular com o dedo dela.
 M Isso é cena de filme.
 C Tinha um contato salvo como "Perfume Sul". A foto de perfil era um pôr do sol.
-B Adailton, caminhoneiro cheio de lábia|Falta pouco, filha. Passa o Natal e você convence sua mãe a comprar o terreno no meu novo nome. E come direito, Nanau.
+B Adailton, caminhoneiro cheio de lábia|Falta pouco, filha. Passa o Natal e você convence sua mãe a comprar o terreno no meu novo nome.
+C E logo embaixo, um áudio. A voz.
+B Adailton, caminhoneiro cheio de lábia|Come direito, Nanau.
 M Ela ouviu o marido morto mandando a filha comer. Vomitou no tanque.
 C Subindo a conversa, a história inteira. Ele não planejou o acidente. Cochilou no volante, o caminhão bateu, ele foi jogado pra fora pela porta. O Valdecir dormia na cama da cabine.
 B Adailton, caminhoneiro cheio de lábia|O fogo começou pequeno, filha. Quando cheguei perto, já não dava.
@@ -324,7 +328,7 @@ B Defensora, rápida e sem rodeio|Sua amiga precisa vir aqui antes de gastar mai
 M A amiga. Sempre a amiga.
 C Aí veio o pedaço que mudou tudo. O celular velho da Rosimeire caiu num balde na própria manhã do acidente, antes de ela olhar qualquer coisa, e morreu.
 B Rosimeire, direta e cansada|Guardei na gaveta e nunca mandei consertar. Se tivesse alguma coisa dele ali dentro, era despedida, e despedida eu não ia pagar pra ouvir.
-M Depois de falar com a Sueli, vendeu o botijão reserva, levou o aparelho num técnico, e lá estava um áudio. Três e trinta e seis da manhã. Barulho de estalo, tosse.
+M Depois de falar com a Sueli, a Rosimeire vendeu o botijão reserva, levou o aparelho num técnico, e lá estava um áudio. Três e trinta e seis da manhã. Barulho de estalo, tosse.
 B Valdecir, voz no áudio, fraca e aflita|Rosi... minha perna prendeu... o motorista tá aqui fora... moço... moço, puxa...
 C E a gravação acaba com a voz dele chamando.
 B Valdecir, voz no áudio, fraca e aflita|Moço, não vai.
@@ -334,7 +338,7 @@ A Sueli, fala simples e firme|Ouvi três vezes. Na terceira eu parei de ter mari
 P Faltam dias pro Natal e ele quer voltar escondido. O que ela faz?|Atrai ele pra casa e chama a polícia|Manda ele sumir e devolve o dinheiro
 M Ela voltou na defensora com o áudio, e de lá foram as duas pra delegacia. Só depois pegou o celular da filha, com a permissão da menina, que ouviu a gravação e não conseguiu nem levantar. E escreveu pro Perfume Sul, como se fosse a filha.
 A Sueli, fala simples e firme|Contei pra mãe. Ela chorou de alegria. Vem no Natal, de madrugada. Ela quer te ver.
-B Adailton, caminhoneiro cheio de lábia|Coração pra você, filha. E a mãe, ainda faz aquele pernil?
+B Adailton, caminhoneiro cheio de lábia|Te amo, filha. E a mãe, ainda faz aquele pernil?
 M O pernil. O cara tem a cara de pau de pedir o pernil.
 C Ela fez o pernil. Disse que não sabe por quê. Temperou chorando, assou, pôs a mesa com a toalha boa.
 B Investigador, seco e cauteloso|Ele chegou, a senhora manda um ponto nesta conversa e se tranca no quarto. A viatura, sem pintura, fica a duas quadras, que na esquina ele reconhece de longe.
@@ -347,7 +351,7 @@ B Adailton, caminhoneiro cheio de lábia|Que saudade desse tempero. Vamos compra
 A Sueli, fala simples e firme|O Valdecir merecia o quê?
 C O garfo ficou no ar.
 B Adailton, caminhoneiro cheio de lábia|Ele já tava morto, Sueli.
-C Ela pôs o celular do lado da travessa e apertou o play.
+C Ela pôs o celular da filha do lado da travessa e apertou o play.
 B Valdecir, voz no áudio, fraca e aflita|Moço, não vai.
 C Ele ficou branco, depois cinza, depois chorou com a boca cheia.
 B Adailton, caminhoneiro cheio de lábia|Eu tive medo. O fogo... eu tive medo.
@@ -398,7 +402,8 @@ M Ela disse que foi a massagem mais nojenta e mais gostosa de fingir da vida.
 P O que a Tati faz com essa mensagem?|Esfrega na cara dos dois agora|Finge que não viu e junta prova
 C Ela juntou prova.
 A Tati, brava, prática e sem filtro|Raiva quente queima a massa.
-C Juntou os canhotos, o extrato da maquininha e a nota da gasolina. Toda terça de tarde, uma entrega só, pro mesmo endereço: doutor Rômulo, casa doze. O maior cliente, mil e pouco por semana.
+M Juntou os canhotos, o extrato da maquininha e a nota da gasolina. Toda terça de tarde, uma entrega só, pro mesmo endereço: doutor Rômulo, casa doze. O maior cliente, mil e pouco por semana.
+A Tati, brava, prática e sem filtro|Dona Cida, a senhora conhece a casa doze, do doutor Rômulo?
 B Dona Cida, fofoqueira sem maldade|Casa doze? Minha comadre diz que ali não tem festa desde o carnaval. O doutor vive de plantão, e terça a dona Priscila dispensa ela ao meio-dia.
 A Tati, brava, prática e sem filtro|E a senhora nunca falou nada?
 B Dona Cida, fofoqueira sem maldade|Pedido é pedido, minha filha. Quem confere pagamento é a Michele.
@@ -483,7 +488,7 @@ M Ih. Já separei o xingamento.
 C Camila, trinta e dois anos, cerimonialista em Campinas. Fazia casamento dos outros e não conseguia manter um namoro de quatro meses. Tinha uma regra, colada dentro da agenda.
 A Camila, organizada, irônica e sincera|Noivo não tem rosto. Não olho, não rio de piada, não mando áudio.
 C Em maio, aparece a noiva dos sonhos. Lorena, vinte e nove, influenciadora de vida saudável, cento e oitenta mil seguidores.
-B Lorena, voz doce de influenciadora|Amiga! Vinte e três de dezembro, numa fazenda, trezentos convidados, duzentos e dez mil. Eu sinto que você é luz.
+B Lorena, voz doce de influenciadora|Amiga! Quero casar dia vinte e três de dezembro, numa fazenda, trezentos convidados. Tenho duzentos e dez mil e sinto que você é luz.
 M A comissão da Camila: vinte e um mil. Exatamente o que faltava pra não devolver o apartamento.
 M Ela estava com cinco parcelas atrasadas, depois de um ano ruim e de um sócio que sumiu com o sinal de duas noivas. A mãe, em Sumaré, achava que a filha estava rica.
 C O noivo, Henrique, trinta e quatro, veterinário, filho de uma família que tem rede de agropecuária.
@@ -495,8 +500,14 @@ B Henrique, veterinário calmo, fala sem enfeite|Desculpa a botina. Eu vim do pa
 M A Lorena faz cara de nojo. A Camila aplicou a regra. Não olhou. Quer dizer, olhou o braço.
 A Camila, organizada, irônica e sincera|Braço não é rosto.
 M Advogada de si mesma.
-C Primeira degustação de bem-casado, a Lorena manda mensagem em cima da hora. Segunda degustação, também. Flores e vinho, idem.
-B Lorena, voz doce de influenciadora|Não posso, vai você com ele. Enxaqueca. Gravação, leva o Rique. E não bebo álcool, né, amiga.
+C Primeira degustação de bem-casado, a Lorena manda mensagem em cima da hora.
+B Lorena, voz doce de influenciadora|Não posso, vai você com ele.
+C Na segunda degustação, do jantar:
+B Lorena, voz doce de influenciadora|Enxaqueca. Vão vocês.
+C Na escolha das flores:
+B Lorena, voz doce de influenciadora|Gravação. Leva o Rique.
+C Na prova de vinho, num sítio a uma hora dali:
+B Lorena, voz doce de influenciadora|Não bebo álcool, né, amiga.
 C E sempre, em todas, o fotógrafo que a própria Lorena contratou, um tal de Diguinho, "pra fazer os bastidores".
 M Isso está estranho desde a enxaqueca.
 C Foi na degustação do jantar que acabou a regra. O Henrique provou um risoto e fechou os olhos.
@@ -520,6 +531,7 @@ A Camila, organizada, irônica e sincera|Eu sou cerimonialista, não terapeuta.
 B Henrique, veterinário calmo, fala sem enfeite|Você é a única pessoa que me pergunta do que eu gosto.
 C Ela falou que ia dormir. Levantou. A vela apagou. Os dois no escuro, muito perto, e ela sentindo a respiração dele na testa.
 B Henrique, veterinário calmo, fala sem enfeite|Manda eu ir embora que eu vou.
+C Ela escreveu no e-mail.
 A Camila, organizada, irônica e sincera|Eu podia ter mandado. Três palavras. Fiquei calada e subi o rosto.
 M Camila!
 C O beijo foi demorado, com gosto de vinho e de coisa errada. Quando a mão dele achou a cintura dela, ela lembrou da multa, da noiva, da agenda. E se soltou.
@@ -537,7 +549,7 @@ C Ela apostou no fotógrafo. Ligou fingindo ser noiva atrás de orçamento, e el
 B Diguinho, fotógrafo folgado, fala arrastado|Fechou, gata. Entra sem bater, que a campainha quebrou.
 C Ela chegou uma hora antes, disposta a pagar o que não tinha, e já na escada ouviu risada. Era a Lorena, a mulher da enxaqueca, do suco verde e do "não bebo álcool", de roupão, tomando espumante no gargalo, no colo do Diguinho.
 M A SUCO VERDE!
-C Parada no degrau, ela escutou.
+C Parada no degrau, ela ligou o gravador do celular.
 B Lorena, voz doce de influenciadora|Mais uma foto dos dois na semana do casamento, e ele paga. Oitocentos, amor. A gente abre o seu estúdio em Portugal.
 B Diguinho, fotógrafo folgado, fala arrastado|E a do sítio, gata?
 C A Lorena nem pensou.
@@ -545,10 +557,11 @@ B Lorena, voz doce de influenciadora|Ficou escura, ele vai jurar que é montagem
 C A Camila não respirava.
 B Diguinho, fotógrafo folgado, fala arrastado|E se o cara não se interessasse por ela?
 B Lorena, voz doce de influenciadora|Impossível. Eu pesquisei um mês. Pai que abandonou, sozinha, endividada, e o Rique adora consertar bicho machucado.
+C Ela escreveu no e-mail.
 A Camila, organizada, irônica e sincera|Essa frase doeu mais que a foto. Eu não fui contratada. Fui escolhida como isca.
 M Que mulher perversa. E inteligente, infelizmente.
 C Cada degustação, cada enxaqueca, o sítio na semana de temporal. Tudo agenda da noiva. E o post-it era dela: a isca precisava continuar trabalhando, perto dele, até sair a segunda foto.
-C Ela ligou o gravador do celular na escada e ficou seis minutos sem respirar. Na descida, o degrau rangeu. Saiu correndo de sandália.
+C Ficou seis minutos sem respirar. Na descida, o degrau rangeu. Saiu correndo de sandália.
 M Pronto, está salva!
 C Aí veio a parte que ninguém gosta. O áudio salvava o Henrique e afundava ela: provava o golpe, mas a foto do beijo era verdadeira.
 M Pelo contrato, o beijo também era traição. Se a foto aparecesse, ele pagava. Se ela contasse, o nome dela de cerimonialista acabava. E ela ainda pensou: se o Henrique ouvir que ela era isca, vai achar que ela sabia?
@@ -556,7 +569,7 @@ C Ele achou. Ela mostrou o áudio na clínica, de madrugada, ele de avental, um 
 B Henrique, veterinário calmo, fala sem enfeite|Você pediu uma semana. Era pra quê?
 M Ai. Faz sentido ele desconfiar.
 A Camila, organizada, irônica e sincera|Pro dinheiro. Eu escolhi o dinheiro naquele dia. Hoje eu estou aqui sem ele.
-B Henrique, veterinário calmo, fala sem enfeite|Obrigado pelo áudio. A porta é essa.
+B Henrique, veterinário calmo, fala sem enfeite|Obrigado pelo áudio. Deixa que eu abro a porta pra você.
 M Muito educado. Daí até dezembro, nada. Nenhuma mensagem dele. E o casamento não foi cancelado. Ela mandou uma mensagem só.
 A Camila, organizada, irônica e sincera|Não precisa me perdoar, mas não casa com ela.
 M Os dois risquinhos ficaram azuis. Mais nada. E ficou a dúvida roendo: ele não acreditou no áudio, ou acreditou e ia casar assim mesmo pra não pagar?
@@ -636,7 +649,7 @@ M NÃO.
 C Cabelo solto, grisalho, até o meio das costas. A mulher do coque. A fiscal de saia.
 M A DONA ODETE NA HIDRO!
 C A Adriana engasgou com o biscoito. E logo atrás encosta uma picape velha, e desce um senhor alto, de chapéu, camisa engomada e um ramo de flor de quintal.
-M Seu Jurandir. Setenta e quatro anos, dono do açougue da esquina, viúvo, canhoto, o homem mais discreto do bairro. E a Dona Odete há quarenta anos não comprava carne nele.
+M Seu Jurandir. Setenta e quatro anos, dono do açougue da esquina, viúvo, canhoto, o homem mais discreto do bairro. E a Dona Odete há quarenta anos não comprava carne nele. Ela sempre dizia.
 B Dona Odete, beata de língua afiada|Naquele açougue eu não entro. É sujo.
 M Na porta, ele tirou o chapéu pra ela. Ela ajeitou a gola dele.
 A Adriana, contadora, fala em tom de auditoria|Foi a gola que entregou. Aquilo não era coisa de um mês.
@@ -665,6 +678,7 @@ M ADRIANA, PARA DE CONTAR.
 C Ela se agarrou no corrimão e começou a ver.
 A Adriana, contadora, fala em tom de auditoria|O Nelson é canhoto, e na família do Arlindo todo mundo é destro. Tem um e oitenta e seis, e o Arlindo batia no ombro dele. E aquela orelha de abano, só do lado esquerdo...
 M Exatamente o lado em que o Seu Jurandir usa o chapéu enterrado. E o churrasco: o Nelson, que vende fio elétrico, desossa uma costela em cinco minutos.
+C No último churrasco, a Adriana perguntou onde ele aprendeu.
 B Nelson, lojista bonachão que se enrola|Sei lá, Dri. Nunca aprendi. A faca vai sozinha.
 M A genética desossando na frente de todo mundo.
 C Ela subiu de novo.
@@ -673,6 +687,7 @@ M A sogra ficou muito tempo calada. Depois abriu a caixa de costura e tirou uma 
 B Dona Odete, beata de língua afiada|O Jurandir não sabe. Ou nunca me perguntou pra eu não ter que mentir. E o Arlindo desconfiava. Por isso o menino apanhou mais que precisava.
 M Aqui a Adriana disse que a graça acabou. Porque o marido dela passou a vida tentando agradar um homem que olhava pra ele com raiva, sem saber por quê.
 C Ela lembrou do aniversário de quarenta do Nelson, em que o Arlindo levantou o copo e disse: "Parabéns, apesar de tudo." E ninguém perguntou tudo o quê.
+C Até hoje o Nelson repete uma coisa.
 B Nelson, lojista bonachão que se enrola|Eu queria que o meu pai tivesse tido orgulho de mim uma vez.
 M Ai. Agora não é mais fofoca. É a vida do homem.
 P A Adriana guarda ou conta que o pai dele pode ser outro?|Conta, ele sofreu a vida inteira|Não conta, o segredo é da Odete
