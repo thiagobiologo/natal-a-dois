@@ -19,8 +19,25 @@ button{border:0;border-radius:18px;background:#fff7ea;color:#2a0f20;font-family:
 .fala.t b{color:#7cd4ff}.fala.b b{color:#ff9ec9}
 .fala:last-child{font-size:23px;font-weight:800;background:#fff7ea;color:#2a0f20}
 .fala:last-child b{font-size:20px}.fala.t:last-child b{color:#0d5c8c}.fala.b:last-child b{color:#b3175c}
-#barra{position:fixed;bottom:0;left:0;right:0;background:#1b1030;padding:12px 16px;display:flex;gap:10px;max-width:480px;margin:auto}
-#prox{flex:1;background:#ffd97a;font-size:20px}
+#barra{position:fixed;bottom:0;left:0;right:0;background:#1b1030;padding:8px 16px 12px;max-width:480px;margin:auto;z-index:2}
+.linha{display:flex;gap:10px;align-items:center}
+.linha+.linha{margin-top:8px}
+#som,#gravar{font-size:13px;line-height:1.2;padding:8px 10px;min-height:44px;border-radius:14px}
+#som{width:126px;flex:none;background:#ffffff22;color:#fff7ea}#som.on{background:#fff7ea;color:#2a0f20}
+#volume{flex:1;min-width:0;height:36px;accent-color:#ffd97a}#volume:disabled{opacity:.35}
+#gravar{width:104px;flex:none}
+button.rec{background:#c8102e!important;color:#fff!important}
+#gravar.rec::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:6px;animation:pisca .8s infinite alternate}
+@keyframes pisca{to{opacity:.2}}
+#aviso{font-size:14px;color:#ffd97a;margin-bottom:6px}
+#folha{position:fixed;left:8px;right:8px;bottom:var(--barra,140px);max-width:464px;margin:auto;max-height:55vh;overflow:auto;background:#2a1840;border:2px solid #ffd97a;border-radius:22px;padding:12px;z-index:3}
+#folha>button{width:100%;margin-top:8px;padding:10px}
+.gravacao{background:#ffffff14;border-radius:18px;padding:12px;margin-top:8px}
+.gravacao strong,.gravacao small{display:block}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acoes button,.acoes a{flex:1 1 40%;text-align:center;text-decoration:none;font-size:15px;line-height:1.2;padding:11px 8px;border-radius:14px;background:#fff7ea;color:#2a0f20;font-weight:800}
+.gravacao audio{width:100%;margin-top:8px}
+#prox{flex:1;min-width:0;background:#ffd97a;font-size:17px;line-height:1.2;padding:10px 6px}#outras,#ant{padding:10px 12px;font-size:15px}
 .pausa{margin-top:10px;padding:16px;border-radius:22px;background:#ffd97a;color:#2a0f20;font-weight:800}
 .pausa p{font-size:21px;margin:6px 0}.pausa span{display:block;background:#fff7ea;border-radius:12px;padding:10px;margin-top:6px}
 #falas .pausa b{font-size:14px}
@@ -40,10 +57,18 @@ else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.
   <div class="par"><button data-n="1">Thiago narra<small>Bianca comenta</small></button><button data-n="2">Bianca narra<small>Thiago comenta</small></button></div>
   <h2>2. Escolham a história</h2>
   <div id="lista"></div>
+  <div id="gravacoes"></div>
 </div>
 <div id="falas" class="oculto"></div>
-<div id="barra" class="oculto"><button id="outras">Sair</button><button id="ant">Voltar uma</button><button id="prox">Próxima fala</button></div>
+<div id="folha" class="oculto"></div>
+<div id="barra" class="oculto">
+  <p id="aviso" class="oculto" role="status"></p>
+  <div class="linha"><button id="som">Som neste celular</button><input id="volume" type="range" min="0" max="100" aria-label="Volume do som ambiente"><button id="gravar">Gravar a história</button></div>
+  <div class="linha"><button id="outras">Sair</button><button id="ant">Voltar uma</button><button id="prox">Próxima fala</button></div>
+</div>
 <script src="episodios.js"></script>
+<script src="sons.js"></script>
+<script src="gravar.js"></script>
 <script>
 const $ = id => document.getElementById(id), NOMES = ['', 'Thiago', 'Bianca'];
 // o estado vai num número só: história + 100 quando a Bianca narra
@@ -56,6 +81,7 @@ function desenhar() {
   document.querySelectorAll('[data-n]').forEach(b => b.classList.toggle('sel', +b.dataset.n === narra));
   $('escolha').classList.toggle('oculto', lendo); $('falas').classList.toggle('oculto', !lendo); $('barra').classList.toggle('oculto', !lendo);
   $('titulo').textContent = lendo ? HISTORIAS[h][0] : 'Babado da noite';
+  Gravar.cena(lendo ? h : -1, lendo ? est.i - 1 : -1, lendo ? HISTORIAS[h][0] : '');
   if (!lendo) return;
   const falas = falasDe(h);
   $('falas').replaceChildren(...falas.slice(0, est.i).map(l => {
@@ -82,6 +108,7 @@ document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { narra = +
 $('prox').onclick = () => { if (est.i < falasDe(est.h % 100).length) mandar({ h: est.h, i: est.i + 1 }); };
 $('ant').onclick = () => mandar({ h: est.h, i: Math.max(1, est.i - 1) });
 $('outras').onclick = () => mandar({ h: -1, i: 0 });
+new ResizeObserver(() => { const a = $('barra').offsetHeight; document.body.style.paddingBottom = (a ? a + 16 : 32) + 'px'; document.body.style.setProperty('--barra', a + 6 + 'px'); if (a && est.h >= 0) scrollTo(0, document.body.scrollHeight); }).observe($('barra'));
 (async function ouvir() {
   try { est = await (await fetch('/leitura')).json(); desenhar(); } catch {}
   setTimeout(ouvir, 500);
