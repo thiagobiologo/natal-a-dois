@@ -16,6 +16,8 @@ button{border:0;border-radius:18px;background:#fff7ea;color:#2a0f20;font-family:
 .grade button{min-height:92px;text-align:left;font-size:17px;line-height:1.2;box-shadow:0 4px 0 #0005}
 .fala{padding:12px 14px;border-radius:18px;margin-top:8px;background:#ffffff14}
 .fala b{display:block;font-size:14px;letter-spacing:.5px}
+.fala em{display:block;font-size:13px;font-weight:600;line-height:1.25;opacity:.75;margin-bottom:4px}
+.grade button small{display:block;font-size:13px;font-weight:600;line-height:1.3;margin-top:4px}
 .fala.t b{color:#7cd4ff}.fala.b b{color:#ff9ec9}
 .fala:last-child{font-size:23px;font-weight:800;background:#fff7ea;color:#2a0f20}
 .fala:last-child b{font-size:20px}.fala.t:last-child b{color:#0d5c8c}.fala.b:last-child b{color:#b3175c}
@@ -52,9 +54,9 @@ else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.
 <a href="/">Voltar ao menu</a>
 <h1 id="titulo">Babado da noite</h1>
 <div id="escolha">
-  <h2>1. Quem vai narrar?</h2>
-  <p>Quem narra conta a história. O outro comenta, se espanta e zoa. A tela sempre diz o nome de quem lê.</p>
-  <div class="par"><button data-n="1">Thiago narra<small>Bianca comenta</small></button><button data-n="2">Bianca narra<small>Thiago comenta</small></button></div>
+  <h2>1. Quem começa?</h2>
+  <p>Os dois contam a história e cada um faz personagens. Quem começa dá voz ao personagem principal; o outro faz os demais, comenta e zoa. A tela diz quem lê, como quem e com que jeito de falar.</p>
+  <div class="par"><button data-n="1">Thiago começa<small>Bianca faz os outros</small></button><button data-n="2">Bianca começa<small>Thiago faz os outros</small></button></div>
   <h2>2. Escolham a história</h2>
   <div id="lista"></div>
   <div id="gravacoes"></div>
@@ -75,6 +77,14 @@ const $ = id => document.getElementById(id), NOMES = ['', 'Thiago', 'Bianca'];
 let est = { h: -1, i: 0 }, visto = '', narra = 1;
 const falasDe = h => HISTORIAS[h][2].trim().split('\n');
 const mandar = async d => { est = await (await fetch('/leitura', { method: 'POST', body: JSON.stringify(d) })).json(); desenhar(); };
+const lerPapel = l => { const corte = l.indexOf('|'), virgula = l.indexOf(', '); return { nome: l.slice(2, virgula), jeito: l.slice(virgula + 2, corte), fala: l.slice(corte + 1) }; };
+// na escolha, mostra quem cada um vai fazer em cada história
+function elenco() {
+  document.querySelectorAll('[data-h]').forEach(b => {
+    const falas = falasDe(+b.dataset.h), nomes = tipo => [...new Set(falas.filter(l => l[0] === tipo).map(l => lerPapel(l).nome))].join(', ');
+    b.replaceChildren(HISTORIAS[b.dataset.h][0], ...[[narra, 'A'], [3 - narra, 'B']].map(([quem, tipo]) => Object.assign(document.createElement('small'), { textContent: `${NOMES[quem]} faz: ${nomes(tipo)}` })));
+  });
+}
 function desenhar() {
   const chave = est.h + ':' + est.i + ':' + narra; if (chave === visto) return; visto = chave;
   const lendo = est.h >= 0, h = est.h % 100, quemNarra = lendo ? (est.h >= 100 ? 2 : 1) : narra;
@@ -82,7 +92,7 @@ function desenhar() {
   $('escolha').classList.toggle('oculto', lendo); $('falas').classList.toggle('oculto', !lendo); $('barra').classList.toggle('oculto', !lendo);
   $('titulo').textContent = lendo ? HISTORIAS[h][0] : 'Babado da noite';
   Gravar.cena(lendo ? h : -1, lendo ? est.i - 1 : -1, lendo ? HISTORIAS[h][0] : '');
-  if (!lendo) return;
+  if (!lendo) return elenco();
   const falas = falasDe(h);
   $('falas').replaceChildren(...falas.slice(0, est.i).map(l => {
     if (l[0] === 'P') { // pausa: os dois palpitam antes de seguir
@@ -91,9 +101,12 @@ function desenhar() {
       caixa.append(Object.assign(document.createElement('b'), { textContent: 'PAUSA: OS DOIS RESPONDEM' }), Object.assign(document.createElement('p'), { textContent: pergunta }), ...opcoes.map((o, k) => Object.assign(document.createElement('span'), { textContent: `${'ABC'[k]}) ${o}` })));
       return caixa;
     }
-    const p = document.createElement('p'), quem = l[0] === 'C' ? quemNarra : 3 - quemNarra;
+    // C e A são de quem começou; M e B são do outro. A e B vêm como "Nome, jeito de falar|fala"
+    const p = document.createElement('p'), quem = 'CA'.includes(l[0]) ? quemNarra : 3 - quemNarra, papel = 'AB'.includes(l[0]) && lerPapel(l);
     p.className = 'fala ' + (quem === 1 ? 't' : 'b');
-    p.append(Object.assign(document.createElement('b'), { textContent: `${NOMES[quem].toUpperCase()} LÊ${quem === parent.Rede.eu ? ' (é você)' : ''}` }), l.slice(2)); return p;
+    p.append(Object.assign(document.createElement('b'), { textContent: `${NOMES[quem].toUpperCase()} LÊ${papel ? ', como ' + papel.nome : ''}${quem === parent.Rede.eu ? ' (é você)' : ''}` }));
+    if (papel) p.append(Object.assign(document.createElement('em'), { textContent: papel.jeito }));
+    p.append(papel ? papel.fala : l.slice(2)); return p;
   }));
   $('prox').textContent = est.i >= falas.length ? 'Fim da história' : `Próxima fala (${est.i} de ${falas.length})`;
   scrollTo(0, document.body.scrollHeight);
@@ -102,8 +115,10 @@ for (const cat of [...new Set(HISTORIAS.map(h => h[1]))]) {
   const titulo = Object.assign(document.createElement('h2'), { textContent: cat }), grade = document.createElement('div');
   grade.className = 'grade'; grade.style.gridTemplateColumns = '1fr';
   grade.append(...HISTORIAS.map((h, i) => [h, i]).filter(([h]) => h[1] === cat).map(([h, i]) => Object.assign(document.createElement('button'), { textContent: h[0], onclick: () => mandar({ h: narra === 2 ? i + 100 : i, i: 1 }) })));
+  grade.querySelectorAll('button').forEach(b => b.dataset.h = HISTORIAS.findIndex(h => h[0] === b.textContent));
   $('lista').append(titulo, grade);
 }
+elenco();
 document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { narra = +b.dataset.n; desenhar(); });
 $('prox').onclick = () => { if (est.i < falasDe(est.h % 100).length) mandar({ h: est.h, i: est.i + 1 }); };
 $('ant').onclick = () => mandar({ h: est.h, i: Math.max(1, est.i - 1) });
