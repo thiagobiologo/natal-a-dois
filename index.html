@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Natal do Thiago e da Bianca</title><link rel="icon" href="data:,">
+<title>Natal na Brisa</title><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:linear-gradient(170deg,#12503c 0,#0d2f29 38%,#3d0f2b 100%);background-attachment:fixed;color:#fff7ea;font:17px/1.45 ui-rounded,"Nunito",system-ui,sans-serif;padding:14px 16px 48px;max-width:480px;margin:auto;min-height:100vh}
@@ -109,14 +109,24 @@ ol{margin:8px 0 0 22px}ol li{margin-bottom:8px}
       <path d="M160 12L118 62h20L104 100h24L88 134h144l-40-34h24L182 62h20z" fill="#12795a"/>
       <rect x="150" y="134" width="20" height="10" fill="#7a4a2b"/>
       <path d="M160 2l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#f4b41a"/>
-      <circle cx="146" cy="56" r="6" fill="#b3173a"/><circle cx="178" cy="82" r="6" fill="#f4b41a"/><circle cx="132" cy="92" r="6" fill="#4cc9f0"/><circle cx="196" cy="116" r="6" fill="#c2306b"/><circle cx="120" cy="120" r="6" fill="#ff8a3d"/><circle cx="158" cy="110" r="6" fill="#b388ff"/>
+      <circle cx="146" cy="56" r="6" fill="#b3173a"/><circle cx="178" cy="82" r="6" fill="#f4b41a"/><circle cx="132" cy="92" r="6" fill="#4cc9f0"/><circle cx="196" cy="116" r="6" fill="#c2306b"/><circle cx="120" cy="120" r="6" fill="#ff8a3d"/><circle cx="158" cy="120" r="6" fill="#b388ff"/>
+      <g fill="#7ed957" stroke="#1f6b2a" stroke-width="1" stroke-linejoin="round" transform="translate(160 82) scale(1.25)"><path d="M0 8C-3 0-3-10 0-18 3-10 3 0 0 8z"/><path d="M0 8C-8 4-13-3-15-11-7-8-2 0 0 8z"/><path d="M0 8C8 4 13-3 15-11 7-8 2 0 0 8z"/><path d="M0 8C-7 10-13 8-17 3-10 1-4 3 0 8z"/><path d="M0 8C7 10 13 8 17 3 10 1 4 3 0 8z"/><path d="M0 8v7" fill="none"/></g>
       <g><rect x="42" y="106" width="34" height="32" rx="4" fill="#b3173a"/><rect x="56" y="106" width="7" height="32" fill="#f4b41a"/><path d="M59 106c-14-3-13-16 0-6 13-10 14 3 0 6z" fill="#f4b41a"/></g>
       <g><rect x="238" y="112" width="40" height="26" rx="4" fill="#6c4ad1"/><rect x="254" y="112" width="8" height="26" fill="#fff"/><rect x="236" y="108" width="44" height="8" rx="2" fill="#8a6ae0"/></g>
       <g fill="#cfe3f5"><circle cx="30" cy="30" r="3"/><circle cx="70" cy="62" r="2"/><circle cx="262" cy="34" r="3"/><circle cx="292" cy="72" r="2"/><circle cx="96" cy="24" r="2"/><circle cx="232" cy="70" r="2"/></g>
     </svg>
-    <h1>Natal <b>a dois</b></h1><p>Thiago e Bianca. Vinho na mão, dignidade opcional.</p>
+    <h1>Natal <b>na Brisa</b></h1><p>Thiago e Bianca. Vinho na taça, um verdinho na roda.</p>
   </header>
   <div id="topo"><span id="situacao" role="status"></span><button id="trocar">Trocar nome</button></div>
+  <h2>Roteiro da noite</h2>
+  <ol>
+    <li><b>Vai ou não vai</b>, um tema, para esquentar.</li>
+    <li><b>Babado da noite</b>, uma história com a taça cheia.</li>
+    <li>Pausa do cigarrinho, com água e beliscos.</li>
+    <li><b>Batalha naval</b>, <b>Quem é quem</b> ou <b>Stop</b>.</li>
+    <li>Outro babado, ou o <b>Barraco dublado</b>.</li>
+    <li><b>Metas 2027</b> para fechar.</li>
+  </ol>
   <h2>Jukebox de Natal</h2>
   <div id="ritmos"></div>
   <h2>Jogos em dupla</h2>
@@ -134,7 +144,7 @@ ol{margin:8px 0 0 22px}ol li{margin-bottom:8px}
   <div class="grade">
     <button class="peca c" data-abre="historias.html"><svg><use href="#olho"/></svg><div>Babado da noite<small>Episódios longos para narrar e comentar</small></div></button>
     <button class="peca d" data-abre="barraco.html"><svg><use href="#mascara"/></svg><div>Barraco dublado<small>Cenas longas, em atos, cada um num papel</small></div></button>
-    <button class="peca a" data-jogo="prefere"><svg><use href="#balanca"/></svg><div>E aí, vai?<small>Situações para decidir</small></div></button>
+    <button class="peca a" data-abre="vai.html"><svg><use href="#balanca"/></svg><div>Vai ou não vai<small>Dilemas de adulto, cada um responde no seu</small></div></button>
     <button class="peca e" id="abrirMissoes"><svg><use href="#fogo"/></svg><div>Missões da noite<small>Uma vez de cada um, valendo ponto</small></div></button>
   </div>
   <h2>Nossa viagem de 2027</h2>
@@ -147,13 +157,6 @@ ol{margin:8px 0 0 22px}ol li{margin-bottom:8px}
     <button class="peca c" id="abrirPrendas"><svg><use href="#presente"/></svg><div>Pagar prenda<small>O castigo de quem perde</small></div></button>
     <button class="peca d" id="abrirMetas"><svg><use href="#alvo"/></svg><div>Metas 2027<small>As do Thiago e as da Bianca</small></div></button>
   </div>
-</div>
-
-<div id="cartas" class="tela">
-  <button class="voltar">Voltar</button>
-  <p id="regra"></p>
-  <div id="carta" aria-live="polite"></div>
-  <div class="par"><button id="ant">Anterior</button><button id="prox">Próxima</button></div>
 </div>
 
 <div id="missoes" class="tela">
@@ -173,16 +176,6 @@ ol{margin:8px 0 0 22px}ol li{margin-bottom:8px}
     <li>Cumpriu uma missão: o ponto entra sozinho.</li>
     <li>Arregou ou perdeu: paga prenda.</li>
     <li>Quem fizer <b>10 pontos</b> primeiro vence a noite e escolhe a última prenda do outro.</li>
-  </ol>
-  <h2>Ordem boa para a noite</h2>
-  <ol>
-    <li>E aí, vai? (para esquentar)</li>
-    <li>Batalha naval ou Quem é quem</li>
-    <li>Babado da noite</li>
-    <li>Pausa do cigarrinho, com água e beliscos</li>
-    <li>Stop e Fogo e água</li>
-    <li>Barraco dublado e Missões</li>
-    <li>Metas 2027, na virada</li>
   </ol>
   <div class="par"><button id="zerar">Zerar placar</button></div>
 </div>

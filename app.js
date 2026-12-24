@@ -38,12 +38,6 @@ document.querySelectorAll('[data-abre]').forEach(b => b.onclick = () => {
 function marcarRitmo() { [...$('ritmos').children].forEach(b => b.classList.toggle('sel', b.textContent === Jukebox.atual)); }
 $('ritmos').append(...Jukebox.ritmos.map(r => { const b = cria('button', r); b.onclick = () => { Jukebox.atual === r ? Jukebox.parar() : Jukebox.tocar(r); marcarRitmo(); }; return b; }));
 
-// ---------- cartas ----------
-let jogo, n = 0;
-function mostrar() { const c = JOGOS[jogo].cartas; $('carta').replaceChildren(cria('em', `${n + 1} de ${c.length}`), cria('div', c[n][0])); }
-document.querySelectorAll('[data-jogo]').forEach(b => b.onclick = () => { jogo = b.dataset.jogo; n = 0; $('regra').textContent = JOGOS[jogo].regra; mostrar(); tela('cartas'); });
-for (const [id, d] of [['prox', 1], ['ant', -1]]) $(id).onclick = () => { const t = JOGOS[jogo].cartas.length; n = (n + d + t) % t; mostrar(); };
-
 // ---------- missões: uma vez de cada um ----------
 let vez = 1, m = 0;
 function missao() {

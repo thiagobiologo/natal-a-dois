@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vai ou não vai</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(170deg,#12503c,#0d2f29 45%,#3d0f2b);background-attachment:fixed;color:#fff7ea;font:17px/1.45 ui-rounded,"Nunito",system-ui,sans-serif;padding:14px 16px 40px;max-width:480px;margin:auto;min-height:100vh}
+a{color:#fff7ea;font-weight:800}
+h1{margin:12px 0 6px;font-size:30px}
+button{border:0;border-radius:18px;background:#fff7ea;color:#2a0f20;font-family:inherit;font-weight:800;font-size:18px;padding:15px;cursor:pointer}
+button:disabled{cursor:default}
+ol{margin:10px 0 16px 22px}ol li{margin-bottom:6px}
+#temas button{display:block;width:100%;text-align:left;margin-top:10px;box-shadow:0 4px 0 #0005}
+#temas small{display:block;font-size:14px;font-weight:600;color:#7a5a6b}
+#onde{color:#ffd97a;font-weight:800;margin:10px 0}
+#carta{background:#fff7ea;color:#2a0f20;border-radius:26px;padding:24px 20px;min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:14px;font-size:21px;line-height:1.35;text-align:center}
+#carta b{font-size:23px;color:#b3173a}
+.par{display:flex;gap:10px;margin-top:12px}.par button{flex:1}
+#votos button{min-height:72px;font-size:22px}
+#votos button.sel{background:#ffd97a;outline:4px solid #fff}
+#resultado{margin-top:12px;border-radius:20px;background:#0006;padding:14px;text-align:center;min-height:96px}
+#resultado strong{display:block;font-size:22px;color:#ffd97a}
+#prox{background:#ffd97a}
+#fim div{background:#0006;border-radius:18px;padding:12px 14px;margin-top:8px}
+#fim small{display:block;color:#ffd97a;font-weight:800}
+[hidden]{display:none!important}
+</style>
+<script>
+if (parent === window || !parent.Rede) location.replace('index.html');
+else { parent.Rede.vestir(window); addEventListener('click', e => { const a = e.target.closest('a'); if (a && a.getAttribute('href') === '/') { e.preventDefault(); parent.fecharJogo(); } }, true); }
+</script>
+</head>
+<body>
+<a href="/">Voltar ao menu</a>
+<h1>Vai ou não vai</h1>
+<section id="inicio">
+  <ol>
+    <li>Um lê a situação em voz alta.</li>
+    <li>Cada um responde no próprio celular, sem mostrar: <b>Vou</b> ou <b>Não vou</b>.</li>
+    <li>As respostas aparecem juntas. Se forem diferentes, cada um tem um minuto para defender a sua.</li>
+  </ol>
+  <p>Escolham um tema. São oito situações cada.</p>
+  <div id="temas"></div>
+</section>
+<section id="jogo" hidden>
+  <p id="onde"></p>
+  <div id="carta" aria-live="polite"></div>
+  <div class="par" id="votos"><button data-v="1">Vou</button><button data-v="0">Não vou</button></div>
+  <div id="resultado" role="status"></div>
+  <div class="par"><button id="ant">Voltar uma</button><button id="prox">Próxima</button></div>
+  <div class="par"><button id="sair">Trocar de tema</button></div>
+</section>
+<section id="fim" hidden></section>
+<script>
+const $ = id => document.getElementById(id), NOMES = ['', 'Thiago', 'Bianca'];
+const eu = parent.Rede.eu, outro = 3 - eu, sala = parent.Rede.sala;
+// [nome, resumo, [[situação, pergunta]]]
+const TEMAS = [
+['Primeiro encontro', 'Gente nova, sinais estranhos', [
+  ['A conversa está ótima há duas semanas. Hoje a pessoa avisa que só pode te ver na casa dela, depois das onze da noite.', 'Você vai?'],
+  ['O encontro foi muito bom. Na hora da conta, a pessoa diz que o cartão não passou e pede para você pagar os dois, pela primeira e única vez.', 'Vai ter segundo encontro?'],
+  ['A pessoa conta logo no primeiro jantar que ainda mora com o ex, em quartos separados, até vender o apartamento.', 'Você segue saindo?'],
+  ['Alguém muito interessante, quinze anos mais velho, te convida para um fim de semana numa pousada, com tudo pago.', 'Você aceita?'],
+  ['Antes do encontro você acha o perfil da pessoa e vê uma foto recente, de mãos dadas, que ela apagou naquela mesma tarde.', 'Você ainda vai?'],
+  ['A química é enorme, mas a pessoa trabalha no seu prédio e você vai cruzar com ela todo dia, dê certo ou não.', 'Você investe?'],
+  ['No meio do encontro a pessoa é grossa com o garçom. Com você continua um doce e beija muito bem.', 'Vai sair de novo?'],
+  ['A pessoa é sincera: não quer nada sério com ninguém, mas quer te ver toda semana.', 'Você topa?'],
+]],
+['Ex e recaída', 'Aquela porta que não fechou', [
+  ['Meia-noite de 31 de dezembro. O ex que te fez sofrer manda um áudio de três minutos pedindo para conversar pessoalmente.', 'Você vai?'],
+  ['Seu ex te convida para o casamento dele, com direito a acompanhante.', 'Você vai à festa?'],
+  ['Você reencontra o ex numa festa. Ele está bonito, fez terapia e pede desculpa olhando no olho.', 'Dá uma segunda chance?'],
+  ['O ex propõe: sem namoro, sem cobrança, só uma noite por mês. Vocês sempre se deram bem nessa parte.', 'Você aceita?'],
+  ['O ex precisa de um lugar para ficar por uma semana porque perdeu o emprego e o aluguel.', 'Você abre a porta?'],
+  ['A mãe do ex, que sempre te tratou bem, te chama para o aniversário dela. Ele vai estar.', 'Você vai?'],
+  ['Você descobre que o ex está namorando alguém que te segue e curte tudo o que é seu.', 'Você avisa essa pessoa sobre ele?'],
+  ['O ex quer pagar o dinheiro que te deve, mas só se for em mãos, num bar, à noite.', 'Você vai buscar?'],
+]],
+['Namoro sério', 'Quando já tem coisa em jogo', [
+  ['Três meses juntos. A pessoa recebe uma proposta em outra cidade e pede para você ir morar junto.', 'Você vai?'],
+  ['Você acha no celular dela uma conversa antiga, de antes de vocês, ainda cheia de saudade e nunca apagada.', 'Toca no assunto?'],
+  ['A pessoa propõe abrir a relação por seis meses, com regras combinadas, e promete parar se você não gostar.', 'Você topa conversar de verdade sobre isso?'],
+  ['Ela quer juntar as contas e o salário de vocês numa conta só.', 'Você aceita?'],
+  ['Você descobre uma traição de uma noite só, um ano atrás. Ela nunca mais repetiu e está arrasada.', 'Você continua?'],
+  ['Pedido de casamento na ceia, na frente da família toda. Você gosta muito, mas acha cedo.', 'Você diz sim ali?'],
+  ['A família da pessoa não te suporta, e ela pede que você passe todos os domingos lá mesmo assim.', 'Você vai?'],
+  ['A pessoa é ótima para a vida, mas na cama anda morno há meses e ela não quer falar sobre isso.', 'Você fica?'],
+]],
+['Pego no flagra', 'Segredo dos outros e seu', [
+  ['Você vê o namorado da sua melhor amizade saindo de um motel com outra pessoa.', 'Você conta hoje mesmo?'],
+  ['Você pega duas pessoas casadas do trabalho se beijando no estacionamento. Uma delas te pede silêncio e promete uma promoção.', 'Você aceita o acordo?'],
+  ['Na festa da firma, a pessoa mais bonita do setor te puxa para a sala do arquivo. A porta não tranca.', 'Você entra?'],
+  ['Alguém comprometido, por quem você sente atração há anos, diz que hoje está só e que ninguém vai saber.', 'Você vai?'],
+  ['Você recebe por engano, no grupo da família, um áudio bem íntimo de um vizinho para uma vizinha casada.', 'Você ouve até o fim?'],
+  ['A pessoa com quem você sai descobriu um perfil seu em aplicativo que ainda estava ativo.', 'Você assume que entrou nele esta semana?'],
+  ['Seu chefe comprometido te manda uma foto sem camisa e apaga, dizendo que era para outra pessoa.', 'Você guarda uma prova?'],
+  ['Você foi flagrado mentindo sobre onde estava, por um motivo bobo que agora parece traição.', 'Conta a verdade inteira, mesmo estragando uma surpresa?'],
+]],
+['Dinheiro e trabalho', 'Boleto também é drama', [
+  ['Proposta com o dobro do salário, numa empresa que você acha que faz coisa errada com cliente.', 'Você aceita?'],
+  ['Uma amizade antiga pede seu nome emprestado para financiar um carro.', 'Você empresta?'],
+  ['Emprego em outro estado, sem conhecer ninguém, começando em quinze dias.', 'Você vai?'],
+  ['Alguém rico e apaixonado se oferece para pagar todas as suas dívidas. Você não sente o mesmo.', 'Você aceita a ajuda?'],
+  ['Seu chefe leva o crédito pelo seu trabalho na frente de todo mundo, bem na semana da sua avaliação.', 'Você corrige ali na reunião?'],
+  ['Dá para largar tudo e abrir um negócio com as economias de cinco anos, sem garantia nenhuma.', 'Você arrisca?'],
+  ['Um conhecido te paga bem para assinar um documento de um curso que você não fez.', 'Você assina?'],
+  ['Viagem dos sonhos parcelada em doze vezes, com o orçamento já apertado.', 'Você compra?'],
+]],
+];
+
+const CHAVE = `vai:${sala}:${eu}`;
+let meu = JSON.parse(sessionStorage.getItem(CHAVE) || 'null') || { s: sala, n: 0, t: -1, i: 0, r: 0, votos: {} };
+let ele = null, assinatura = '';
+const chave = (i = meu.i) => `${meu.r}.${meu.t}.${i}`;
+function enviar() {
+  sessionStorage.setItem(CHAVE, JSON.stringify(meu));
+  fetch('/duelo', { method: 'POST', body: JSON.stringify({ j: eu, jogo: 'vai', dados: meu }) }).catch(() => {});
+}
+function ir(mudanca) { Object.assign(meu, mudanca, { n: meu.n + 1 }); enviar(); desenhar(); }
+const txt = (tag, texto) => Object.assign(document.createElement(tag), { textContent: texto });
+
+function desenhar() {
+  const sig = JSON.stringify([meu, ele?.votos]);
+  if (sig === assinatura) return;
+  assinatura = sig;
+  const total = meu.t >= 0 ? TEMAS[meu.t][2].length : 0, acabou = total && meu.i >= total;
+  $('inicio').hidden = meu.t >= 0; $('jogo').hidden = meu.t < 0 || acabou; $('fim').hidden = !acabou;
+  if (meu.t < 0) return;
+  const [nome, , cartas] = TEMAS[meu.t];
+  if (acabou) return resumo(nome, cartas);
+  const [situacao, pergunta] = cartas[meu.i];
+  const v = meu.votos[chave()], o = ele?.votos?.[chave()], ambos = v !== undefined && o !== undefined;
+  $('onde').textContent = `${nome}, ${meu.i + 1} de ${total}`;
+  $('carta').replaceChildren(txt('div', situacao), txt('b', pergunta));
+  $('votos').querySelectorAll('button').forEach(b => { b.classList.toggle('sel', v === +b.dataset.v); b.disabled = ambos; });
+  const fala = x => x ? 'Vou' : 'Não vou';
+  $('resultado').replaceChildren(...(ambos
+    ? [txt('strong', v === o ? 'Pensaram igual' : 'Discordaram'), txt('p', `${NOMES[eu]}: ${fala(v)}. ${NOMES[outro]}: ${fala(o)}.`), txt('p', v === o ? 'Cada um conta o motivo em uma frase.' : 'Um minuto para cada um se defender.')]
+    : [txt('p', v !== undefined ? `Resposta guardada. Falta ${NOMES[outro]}.` : o !== undefined ? `${NOMES[outro]} já respondeu. Falta você.` : 'Ninguém respondeu ainda.')]));
+}
+function resumo(nome, cartas) {
+  const pares = cartas.map((c, i) => [c, meu.votos[chave(i)], ele?.votos?.[chave(i)]]).filter(([, v, o]) => v !== undefined && o !== undefined);
+  const iguais = pares.filter(([, v, o]) => v === o).length, voltar = txt('button', 'Escolher outro tema');
+  voltar.onclick = () => ir({ t: -1, i: 0 });
+  $('fim').replaceChildren(txt('h1', nome), txt('p', `Vocês pensaram igual em ${iguais} de ${pares.length}.`),
+    ...pares.filter(([, v, o]) => v !== o).map(([[s], v]) => { const d = txt('div', s); d.prepend(txt('small', v ? `Só ${NOMES[eu]} iria` : `Só ${NOMES[outro]} iria`)); return d; }),
+    Object.assign(document.createElement('p'), { className: 'par' }));
+  $('fim').lastChild.append(voltar);
+  scrollTo(0, 0);
+}
+
+TEMAS.forEach(([nome, sobre], t) => {
+  const b = txt('button', nome); b.append(txt('small', sobre));
+  b.onclick = () => ir({ t, i: 0, r: meu.r + 1 });
+  $('temas').append(b);
+});
+$('votos').querySelectorAll('button').forEach(b => b.onclick = () => { meu.votos[chave()] = +b.dataset.v; enviar(); desenhar(); });
+$('prox').onclick = () => ir({ i: meu.i + 1 });
+$('ant').onclick = () => ir({ i: Math.max(0, meu.i - 1) });
+$('sair').onclick = () => ir({ t: -1, i: 0 });
+
+async function buscar() {
+  try {
+    const d = (await (await fetch('/duelo')).json()).vai?.[outro];
+    if (d && d.s === sala) {
+      ele = d;
+      // quem mexeu por último manda na tela dos dois
+      if (d.n > meu.n || (d.n === meu.n && outro === 1)) Object.assign(meu, { n: d.n, t: d.t, i: d.i, r: d.r });
+      desenhar();
+    }
+  } catch {}
+  enviar();
+  setTimeout(buscar, 600);
+}
+desenhar(); buscar();
+</script>
+</body>
+</html>
