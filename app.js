@@ -59,6 +59,9 @@ $('arregou').onclick = () => { $('prenda').textContent = `${NOMES[vez]} arregou.
 // ---------- placar ----------
 async function verPlacar() {
   const d = await (await pedir('/placar')).json();
+  // só redesenha quando muda: senão o botão some no meio do toque
+  if ($('pontos').dataset.v === d.join()) return;
+  $('pontos').dataset.v = d.join();
   $('pontos').replaceChildren(...d.map((v, j) => {
     const caixa = cria('div', '', 'caixa ' + (j ? 'b2' : 't'));
     const mais = cria('button', '+1 ganhei'), menos = cria('button', 'tirar 1', 'menos');

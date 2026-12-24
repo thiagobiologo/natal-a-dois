@@ -65,7 +65,7 @@ function passoAventura(j, com, dt) {
 }
 
 const entradas = { 1: { x: 0, y: 0, acao: false, visto: 0 }, 2: { x: 0, y: 0, acao: false, visto: 0 } };
-const E = { jogo: novo('vidro'), placar: [0, 0], leitura: { h: -1, i: 0 }, puzzle: null, duelo: {}, metas: JSON.parse(localStorage.getItem('metas') || '{}') };
+const E = { jogo: novo('vidro'), placar: JSON.parse(localStorage.getItem('placar') || '[0,0]'), leitura: { h: -1, i: 0 }, puzzle: null, duelo: {}, metas: JSON.parse(localStorage.getItem('metas') || '{}') };
 
 function passo(dt) {
   const j = E.jogo, agora = Date.now() / 1000, vivo = n => agora - entradas[n].visto < 1;
@@ -138,13 +138,14 @@ function aplicar(caminho, d) {
   if (!d || typeof d !== 'object') return;
   if (caminho === '/entrada' && entradas[d.j]) { const e = entradas[d.j]; e.x = lim(+d.x || 0, -1, 1); e.y = lim(+d.y || 0, -1, 1); e.acao = e.acao || !!d.acao; e.visto = Date.now() / 1000; }
   else if (caminho === '/modo' && ['vidro', 'sumo', 'aventura'].includes(d.modo)) E.jogo = novo(d.modo);
-  else if (caminho === '/placar') { if (d.zerar) E.placar = [0, 0]; else if ((d.j === 0 || d.j === 1) && (d.v === 1 || d.v === -1)) E.placar[d.j] = Math.max(0, E.placar[d.j] + d.v); }
+  else if (caminho === '/placar') { if (d.zerar) E.placar = [0, 0]; else if ((d.j === 0 || d.j === 1) && (d.v === 1 || d.v === -1)) E.placar[d.j] = Math.max(0, E.placar[d.j] + d.v); localStorage.setItem('placar', JSON.stringify(E.placar)); }
   else if (caminho === '/puzzle') E.puzzle = d;
   else if (caminho === '/duelo' && (d.j === 1 || d.j === 2) && typeof d.jogo === 'string') E.duelo = { ...E.duelo, [d.jogo]: { ...E.duelo[d.jogo], [d.j]: d.dados } };
   else if (caminho === '/leitura') E.leitura = { h: lim(d.h | 0, -1, 199), i: lim(d.i | 0, 0, 200) };
   else if (caminho === '/metas' && (d.j == 1 || d.j == 2) && Array.isArray(d.metas)) { E.metas[d.j] = { nome: String(d.nome).slice(0, 30), metas: d.metas.slice(0, 12).map(m => String(m).slice(0, 240)) }; localStorage.setItem('metas', JSON.stringify(E.metas)); }
 }
 const ouvintes = new Set();
+const fila = []; // o que a Bianca marcou antes de ligar
 let conexao = null, peer = null;
 const Rede = window.Rede = {
   eu: 1, sala: '', ligado: false, aviso: () => {},
@@ -153,7 +154,7 @@ const Rede = window.Rede = {
     if (opcoes?.method === 'POST') {
       const d = JSON.parse(opcoes.body);
       if (Rede.eu === 1) { aplicar(caminho, d); espalhar(); }
-      else { conexao?.open && conexao.send({ caminho, d }); if (caminho === '/leitura' || caminho === '/metas' || caminho === '/puzzle' || caminho === '/duelo') aplicar(caminho, d); }
+      else { if (conexao?.open) conexao.send({ caminho, d }); else if (caminho !== '/entrada' && caminho !== '/duelo') fila.push({ caminho, d }); if (caminho !== '/entrada' && caminho !== '/modo') aplicar(caminho, d); }
     }
     return Promise.resolve(new Response(JSON.stringify(E[chave] ?? {})));
   },
@@ -195,7 +196,7 @@ function abrirConvidado() {
     const c = peer.connect(nomeSala());
     if (!c) return setTimeout(tentar, 2000);
     conexao = c;
-    c.on('open', () => { estado('ligado'); if (E.metas[2]) c.send({ caminho: '/metas', d: { j: 2, ...E.metas[2] } }); });
+    c.on('open', () => { fila.splice(0).forEach(m => c.send(m)); estado('ligado'); if (E.metas[2]) c.send({ caminho: '/metas', d: { j: 2, ...E.metas[2] } }); });
     c.on('data', m => typeof m.abrir === 'string' ? chamado(m.abrir) : Object.assign(E, m));
     c.on('close', () => { estado('entrando'); setTimeout(tentar, 2000); });
   };
