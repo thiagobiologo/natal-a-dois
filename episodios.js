@@ -735,5 +735,432 @@ B Nelson, lojista bonachão que se enrola|Dri, é quinta, estou indo pro açougu
 M E a Dona Odete?
 C Casa em maio, de vermelho. Pediu pra Adriana fazer a lista de presentes.
 M E quando a moça da loja perguntou se queria CPF na nota, a Adriana disse que não.
-`]
+`],
+["Quarta no Hotel Ipê", "Pego no flagra", `
+C Quem escreveu foi a Denise, quarenta e quatro anos, professora de inglês em Santo Amaro. Ela avisa que desta vez não é a mocinha da história.
+M Adoro quando já chega confessando.
+M Casada há dezesseis anos com o Márcio, dono de uma loja de autopeças que começou pequena e hoje tem doze funcionários e galpão próprio.
+M A loja que a Denise ajudou a levantar, fazendo a contabilidade na mesa da cozinha.
+C Os dois não brigavam. Também não conversavam. Dividiam boleto, controle remoto e um colchão com um vale no meio.
+B Márcio, dono de autopeças, sempre com pressa|Dri, assina essa atualização de cadastro da loja pra mim. É coisa do contador. É só onde está o xis.
+A Denise, professora de inglês, prática e irônica|Deixa aí que depois eu leio.
+B Márcio, dono de autopeças, sempre com pressa|Não precisa ler, é cadastro.
+A Denise, professora de inglês, prática e irônica|Eu leio até bula, Márcio. Deixa aí.
+C Ela enfiou o papel na bolsa, esqueceu, e uma semana depois anotou a lista do mercado no verso.
+M Guarda essa lista de mercado.
+M Em setembro, chega a fatura do cartão. Toda quarta, três e pouco da tarde, o estacionamento do Hotel Ipê, na Vila Olímpia.
+A Denise, professora de inglês, prática e irônica|Toda quarta. Quarta ele diz que vai no distribuidor, em Guarulhos. Guarulhos não mudou pra Vila Olímpia.
+M Aí ela fez o que todo mundo faz e jura que não faz. Revistou os bolsos da jaqueta.
+C Um cartãozinho dobrado, letra de mulher. Só três coisas.
+A Denise, professora de inglês, prática e irônica|"Paula. Quarta, quinze horas. Trazer a matrícula."
+M Matrícula de quê, gente?
+M Ela pensou em academia. O Márcio andava falando em emagrecer, tinha cortado o pão e comprado duas camisas.
+A Denise, professora de inglês, prática e irônica|Homem que compra camisa e corta pão não está indo pra Guarulhos.
+M Ela achou uma Paula curtindo as fotos da loja. Paula Azevedo, trinta e nove, perfil fechado, foto de óculos escuros numa praia.
+M Numa foto antiga, aberta, ela aparece num aniversário abraçada com um homem. A legenda entregava o nome: Sérgio.
+A Denise, professora de inglês, prática e irônica|Boa tarde, o senhor não me conhece. Acho que a sua esposa e o meu marido se encontram toda quarta no Hotel Ipê.
+M Jogou a bomba e ficou olhando a tela.
+C Ele visualizou e sumiu por duas horas. Depois respondeu.
+B Sérgio, engenheiro calmo, fala pausado|Quarta ela desliga o celular das três às cinco. Onde a gente se vê?
+C Marcaram numa padaria longe das duas casas. Ela chegou com a fatura impressa e o cartão num saquinho.
+M Saquinho de prova. Essa mulher vê série.
+M Sérgio, quarenta e cinco anos, engenheiro de obra, barba grisalha, antebraço queimado de sol e uma tristeza muito educada.
+B Sérgio, engenheiro calmo, fala pausado|A Paula não fala de trabalho em casa. Nem de nada, ultimamente. Faz um ano que eu janto com a televisão.
+A Denise, professora de inglês, prática e irônica|O meu fala. Fala de amortecedor até eu pedir pelo amor de Deus.
+C Ele riu. Ela percebeu que fazia tempo que não fazia um homem rir.
+M Perigo. Perigo de barba grisalha.
+B Sérgio, engenheiro calmo, fala pausado|E se for isso mesmo, o que a senhora vai fazer?
+A Denise, professora de inglês, prática e irônica|Primeiro, parar de me chamar de senhora.
+C Na semana seguinte se viram de novo, pra comparar datas. Batiam todas.
+M Na outra, pra comparar de novo o que já estava comparado.
+M Na terceira, nem levaram papel. Ele contou da mãe que ficou em Minas. Ela contou que queria ter feito intercâmbio e fez um balancete.
+B Sérgio, engenheiro calmo, fala pausado|Você fala inglês o dia inteiro e nunca foi?
+A Denise, professora de inglês, prática e irônica|Nunca. Eu ensino a pedir informação em Londres e me perco no Terminal Santo Amaro.
+C Na saída choveu. Debaixo do toldo ele ajeitou uma mecha molhada do rosto dela e demorou pra tirar a mão.
+M Demorou quanto?
+M O suficiente pra ela escrever que pensou naquele polegar a semana inteira, inclusive dando aula de verbo irregular.
+P Os dois ainda não têm prova nenhuma. O que a Denise faz?|Para por aí e confronta o marido|Continua investigando junto com o Sérgio
+M Continuou investigando. Com um empenho nunca visto.
+A Denise, professora de inglês, prática e irônica|Tive uma ideia. A gente pega um quarto no Ipê na quarta. Do segundo andar dá pra ver a entrada.
+B Sérgio, engenheiro calmo, fala pausado|Um quarto. Pra olhar a entrada.
+A Denise, professora de inglês, prática e irônica|Pra olhar a entrada.
+B Sérgio, engenheiro calmo, fala pausado|Denise, você sabe que dá pra ver a entrada da calçada, né?
+C Ela sabia. Ele também. Marcaram o quarto.
+M De lingerie nova pra olhar uma entrada.
+C Quarta, duas e meia. Quarto duzentos e sete, cortina pesada, cheiro de sabonete de hotel. Ela encostou na janela e ficou de vigia uns quatro minutos.
+M Um recorde de profissionalismo.
+M Sérgio parou atrás dela. Não encostou. Perguntou baixo, perto da orelha, se ela queria que ele se afastasse.
+A Denise, professora de inglês, prática e irônica|Não.
+C Ela se virou. O beijo foi de quem estava com fome havia muito tempo, e a mão dele nas costas dela fez a lista de chamada inteira sumir da cabeça.
+M E a janela?
+C Ninguém sabe o que passou naquela janela. A Denise fecha a cortina aqui e a gente respeita.
+C Cinco e dez. Saíram pelo elevador com o cabelo molhado, ela rindo, a mão dele na cintura dela.
+M Ai, o cabelo molhado.
+C A porta abre no térreo. Na frente, de pasta na mão, saindo da sala de reunião do hotel: Márcio e Paula.
+M NA BOTIJA! Mas na botija errada!
+B Márcio, dono de autopeças, sempre com pressa|Denise?
+B Paula, advogada seca e precisa|Sérgio?
+C Ninguém ali estava de cabelo molhado além dos dois.
+B Márcio, dono de autopeças, sempre com pressa|Você... com esse cara? Num hotel?
+A Denise, professora de inglês, prática e irônica|E você, toda quarta, fazendo o quê, Márcio?
+B Paula, advogada seca e precisa|Reunião. Na sala de reunião. Com ata.
+M Com ata. Acabou.
+C A Paula era advogada de família. Atendia o Márcio no hotel porque o escritório dela fica em cima do banco onde os funcionários dele vão todo dia, e ele não queria ser visto.
+B Paula, advogada seca e precisa|O seu marido é meu cliente desde agosto. Eu não posso dizer mais que isso. E pelo visto o meu tem mais tempo livre do que eu imaginava.
+B Sérgio, engenheiro calmo, fala pausado|Você nunca perguntou o que eu fazia com ele.
+C Ela olhou pro marido um tempo comprido, fechou a pasta e foi embora sem bater porta nenhuma.
+B Márcio, dono de autopeças, sempre com pressa|Acabou, Denise. Depois disso aqui, você sai com uma mala. Loja, casa, galpão, esquece.
+C E o pior é que ela acreditou. Voltou pra casa achando que tinha jogado fora dezesseis anos de trabalho numa tarde.
+M Mandou mensagem pro Sérgio?
+C Mandou. Ele respondeu que precisava conversar com a mulher dele antes. Ela achou justo e chorou mesmo assim.
+M E a matrícula, gente? A matrícula do cartão?
+M É o que a Rosana perguntou, uma amiga de faculdade que ela procurou no dia seguinte, morrendo de vergonha.
+B Rosana, amiga da faculdade, hoje advogada, sem rodeio|Matrícula, Denise. Pensa como gente adulta. Advogado de família pede matrícula de quê?
+A Denise, professora de inglês, prática e irônica|De imóvel.
+B Rosana, amiga da faculdade, hoje advogada, sem rodeio|Do galpão. E esse papel do cadastro da loja que ele queria que você assinasse sem ler, cadê?
+C Estava na bolsa. Atrás, escrito de caneta: arroz, detergente, dois quilos de coxa.
+M A LISTA!
+M Na frente, a autorização da esposa pra passar o galpão e a parte dele na loja pro irmão do Márcio. Faltando só a assinatura dela.
+B Rosana, amiga da faculdade, hoje advogada, sem rodeio|Ele ia esvaziar a loja primeiro e pedir o divórcio depois. Você ia dividir um sofá e um micro-ondas.
+A Denise, professora de inglês, prática e irônica|Mas eu traí. Eu fui pega saindo de um quarto.
+B Rosana, amiga da faculdade, hoje advogada, sem rodeio|E daí? Traição não tira a metade de ninguém na partilha. Esconder patrimônio é que dá problema.
+M Aula de graça no meio da fofoca.
+C A Denise ficou olhando a lista de mercado como quem olha bilhete premiado. Não tinha sido esperteza. Tinha sido preguiça de ler.
+P A Denise conta pro Márcio que o papel está com ela?|Conta agora e esfrega na cara|Fica quieta e deixa ele se enrolar na frente do juiz
+M Ela ficou quieta. Contratou a Rosana e esperou dois meses.
+C Na audiência, o advogado dele falou em abandono moral e em hotel, com muita tristeza na voz. E entregou uma lista de bens sem galpão.
+B Rosana, amiga da faculdade, hoje advogada, sem rodeio|Doutor, antes de continuar, a gente gostaria de juntar um documento. Frente e verso.
+M Verso com coxa!
+B Márcio, dono de autopeças, sempre com pressa|De onde saiu isso?
+A Denise, professora de inglês, prática e irônica|Da minha bolsa, onde você mandou não precisar ler.
+C O juiz mandou bloquear qualquer transferência do galpão e da loja. A partilha foi meio a meio.
+M E o Sérgio?
+C Separou. Sem escândalo. A Paula ficou com o apartamento e ele com o sofá de um amigo.
+M Em julho, a Denise recebeu uma foto. Um passaporte novinho em cima de uma mesa de padaria.
+B Sérgio, engenheiro calmo, fala pausado|O meu saiu. Falta alguém que saiba pedir informação em Londres.
+A Denise, professora de inglês, prática e irônica|Eu sei pedir. Entender a resposta já é outra história.
+M Ela vai?
+C Foram em outubro. Quartos separados na ida, que ela quis fazer uma coisa na ordem certa. Ele apostou que não durava o primeiro dia.
+M Eu aposto que não passou do aeroporto.`],
+["O peixe do Toninho", "Pego no flagra", `
+C Essa é da Sandra, cinquenta anos, costureira em Osasco. Faz barra, ajusta vestido de festa e escuta a vida do bairro inteiro.
+M Costureira sabe mais que delegado.
+M Casada há vinte e seis anos com o Toninho, motorista de entrega com um caminhãozinho próprio, cinquenta e três, engraçado, prestativo, querido até pelo cobrador.
+C E há um ano e meio o Toninho descobriu uma paixão: pescaria. Todo último fim de semana do mês, num rancho sem sinal.
+B Toninho, marido bom de conversa e ruim de memória|Lá no rancho não pega celular, meu bem. É só eu, o Zé Carlos, a vara e Deus.
+M Quatro testemunhas, nenhuma que fale.
+C Voltava no domingo à noite com uma caixa de isopor e três tilápias limpinhas.
+A Sandra, costureira, fala mansa e perigosa|Que peixe educado, Toninho. Já vem sem escama, sem barriga e do mesmo tamanho.
+B Toninho, marido bom de conversa e ruim de memória|O rapaz do rancho limpa. Cinco reais por cabeça.
+A Sandra, costureira, fala mansa e perigosa|Então tira uma foto do dourado antes dele limpar.
+B Toninho, marido bom de conversa e ruim de memória|Peixe grande não posa, meu bem. Se eu solto a vara pra pegar o celular, ele leva tudo.
+M E ela ria, porque o homem era engraçado. Dava gosto acreditar nele.
+C Ela fritava, ele comia falando da luta que foi puxar o maior. E ela acreditava, porque nunca tinha tido motivo.
+M Até quando?
+M Até um domingo de novembro, em que ela foi lavar a mochila e achou um cartão no bolso de dentro.
+A Sandra, costureira, fala mansa e perigosa|"Meu amor, força nesse primeiro Natal sem ela. Você não está mais sozinho. Com amor, L."
+M Sem ela quem?
+B Toninho, marido bom de conversa e ruim de memória|Ah, isso? É do Zé Carlos, coitado. A mulher dele faleceu. Caiu na minha mochila.
+A Sandra, costureira, fala mansa e perigosa|A Marisa morreu? Eu fiz a barra da calça dela quinta-feira.
+B Toninho, marido bom de conversa e ruim de memória|Não... a outra. A primeira. É que ele ainda sente.
+M Mentiu, se enrolou e matou a mulher errada.
+C Ela disse "coitado" e foi estender roupa. A Sandra é assim: quanto mais calma, pior.
+M Na segunda, antes de jogar fora o isopor, ela viu grudada no fundo, meio rasgada, uma etiqueta de supermercado.
+A Sandra, costureira, fala mansa e perigosa|Tilápia inteira limpa. Um quilo e oitocentos. Sorocaba.
+M O peixe tem nota fiscal!
+C O rancho ficava, segundo o marido, pro lado oposto, na beira de um rio em Juquiá.
+M E tinha mais coisa que ela só somou agora.
+M O Toninho voltava da pescaria sem queimadura de sol. A marca da aliança sumia e reaparecia. E a poupança deles, da reforma do telhado, ele dizia que tinha mudado de banco.
+A Sandra, costureira, fala mansa e perigosa|Toninho, quanto que está rendendo aquele dinheiro do telhado?
+B Toninho, marido bom de conversa e ruim de memória|Rendendo bem. Rendendo quietinho. Não mexe que é melhor.
+P A Sandra tem um cartão e uma etiqueta. O que ela faz?|Põe o peixe na mesa e exige a verdade|Espera o próximo fim de semana e vai atrás
+M Vai atrás, claro. Ela tem paciência de fazer bainha em véu de noiva.
+C Só que ela não dirige. Quem dirige é a Neusa, vizinha, sessenta anos, um carro vermelho e nenhuma discrição.
+B Neusa, vizinha motorista, fala alto|Sorocaba? Eu levo! Eu levo agora! Quer que eu leve um facão?
+A Sandra, costureira, fala mansa e perigosa|Quero que leve óculos escuros e fale baixo.
+B Neusa, vizinha motorista, fala alto|Os óculos eu tenho.
+C O Zé Carlos, apertado pela própria Marisa, entregou o que sabia: nunca tinha ido a rancho nenhum. Só emprestava o nome e a caixa de isopor.
+M Zé Carlos fornecedor de álibi.
+C E entregou uma pista. O Toninho tinha comentado de uma doceira que fazia o melhor bolo de fubá de Sorocaba.
+M A Sandra levou meia hora pra achar: "Doces da Lurdinha". Na foto do perfil, uma mulher bonita de avental. Na última postagem, a mão dela com um anel.
+A Sandra, costureira, fala mansa e perigosa|"Domingo tem almoço pra família. Ele pediu e eu disse sim." Domingo, Neusa. É o fim de semana da pescaria.
+B Neusa, vizinha motorista, fala alto|Sandra do céu, o homem vai noivar! Casado! Com você!
+M Último sábado do mês. O Toninho sai cedo, de colete de pesca e chapéu.
+B Toninho, marido bom de conversa e ruim de memória|Trago um dourado pra você, meu amor.
+A Sandra, costureira, fala mansa e perigosa|Traz. Se não achar no mercado, pode ser outro.
+C Ele riu sem entender e deu um beijo na testa dela.
+M Domingo, onze da manhã, as duas na estrada. A Neusa ultrapassando caminhão e perguntando do facão.
+C Casinha amarela, portão aberto, cheiro de pernil e uma faixa de papel na varanda.
+M A Sandra foi devagar até a janela da cozinha.
+M Lá estava o marido, de camisa aberta até o meio, o avental da outra amarrado na cintura, enquanto a família esperava na sala. A Lurdinha passou cobertura no dedo e levou até a boca dele.
+C Ele segurou o pulso dela, lambeu o açúcar sem pressa, puxou a mulher contra a pia e falou alguma coisa no pescoço que fez ela fechar os olhos.
+M Vinte e seis anos e ele nunca fez isso com cobertura em Osasco.
+C A Sandra escreveu que não foi o beijo. Foi ele estar de pé, leve, rindo como não ria em casa fazia anos.
+B Neusa, vizinha motorista, fala alto|Vai entrar ou vai ficar aí assistindo novela?
+C Ela ajeitou o cabelo, pegou a bolsa e tocou a campainha.
+C Quem abriu foi a Lurdinha, ainda corada, com a aliança nova no dedo.
+B Lurdinha, doceira doce até descobrir|Pois não? A senhora é da encomenda?
+A Sandra, costureira, fala mansa e perigosa|Sou a Sandra. A esposa do Toninho.
+C A Lurdinha olhou, olhou de novo, e a cor foi embora do rosto dela. Segurou no batente.
+B Lurdinha, doceira doce até descobrir|Mas... a senhora morreu.
+M COMO É QUE É?
+B Lurdinha, doceira doce até descobrir|Vai fazer um ano em janeiro. Ele me mostrou a sua foto. Ele chorou. Eu escrevi um cartão. A gente rezou um terço pela senhora!
+C A Sandra segurou a bolsa com as duas mãos.
+M O cartão era pra ela! Era um pêsame pela própria Sandra!
+C E a Sandra em pé na varanda, muito viva, lendo mentalmente o próprio cartão de pêsames.
+A Sandra, costureira, fala mansa e perigosa|E eu morri de quê? Se não for incômodo.
+B Lurdinha, doceira doce até descobrir|Coração. Dormindo. Ele disse que a senhora não sofreu.
+A Sandra, costureira, fala mansa e perigosa|Que bom. Pelo menos isso ele me deu.
+C Nisso vem o viúvo lá de dentro, secando a mão no avental, perguntando quem era.
+B Toninho, marido bom de conversa e ruim de memória|Quem é, minha flor? Se for o bolo da tia...
+M Ele viu a falecida.
+B Toninho, marido bom de conversa e ruim de memória|Sandra! Meu bem! Eu posso explicar.
+C A Sandra não se mexeu um centímetro.
+B Lurdinha, doceira doce até descobrir|Explica primeiro pra mim, que eu acendi vela.
+A Sandra, costureira, fala mansa e perigosa|Explica sentado, que o almoço é de família e eu sou a sua há vinte e seis anos. Antes e depois de morrer.
+C Na mesa estavam a mãe da Lurdinha, dois irmãos, uma cunhada e um pernil. Todo mundo com a taça pronta pro brinde.
+M Ele contou o quê?
+C Que se apaixonou, que não sabia terminar, que inventou a viuvez numa noite pra não perder a Lurdinha e depois não teve como desmentir.
+B Toninho, marido bom de conversa e ruim de memória|Eu amo as duas, cada uma de um jeito.
+B Neusa, vizinha motorista, fala alto|De que jeito? Uma viva e outra morta?
+C Foi aí que a Lurdinha parou de chorar e fez cara de quem fecha o caixa.
+B Lurdinha, doceira doce até descobrir|Toninho, e os dezoito mil que eu te emprestei pra transferir o jazigo dela?
+M Jazigo! Ele cobrou o túmulo!
+A Sandra, costureira, fala mansa e perigosa|Lurdinha, ele tirou vinte e dois da poupança do nosso telhado. Disse que mudou de banco.
+B Lurdinha, doceira doce até descobrir|Pra mim ele disse que aquilo era a economia dele de viúvo. E trocou o caminhão por um mais novo.
+C As duas se olharam. Ali, naquela hora, acabou a rivalidade.
+P Duas mulheres enganadas na mesma sala. O que elas fazem?|Cada uma resolve o seu e nunca mais se veem|Se juntam e cobram cada centavo
+M Sentaram na cozinha com um caderno. A Sandra de um lado, a Lurdinha do outro, e a Neusa servindo o pernil.
+C Somaram quarenta mil. Quase certinho a diferença que ele pagou no caminhão novo.
+A Sandra, costureira, fala mansa e perigosa|Você tem os comprovantes?
+B Lurdinha, doceira doce até descobrir|Tenho. E áudio dele chorando a sua morte, se ajudar.
+A Sandra, costureira, fala mansa e perigosa|Ajuda. Mas não me mostra hoje.
+C O Toninho ficou na varanda, de avental, sem as chaves do caminhão, que a Neusa guardou dentro da blusa.
+B Neusa, vizinha motorista, fala alto|Aqui ninguém pega.
+M Processo?
+M Acordo, na frente de advogado, antes que virasse processo de estelionato. Ele vendeu o caminhão e pagou as duas. Voltou a ser empregado dos outros.
+C A Sandra pediu o divórcio em janeiro. Reformou o telhado em março. Em abril, aprendeu a dirigir.
+M E a Lurdinha?
+M Fez o bolo de aniversário dela em agosto e veio entregar em Osasco, sem cobrar. Ficaram conversando até de madrugada.
+B Lurdinha, doceira doce até descobrir|Sandra, aquelas tilápias era eu que comprava. Ele dizia que era doação pro asilo. Você chegou a comer?
+A Sandra, costureira, fala mansa e perigosa|Todo mês. Estavam ótimas. Mercado muito bom o seu.
+M Eu levantava da cadeira e batia palma.
+M E o cartão de pêsames está num quadrinho no ateliê, em cima da máquina. Cliente pergunta quem morreu.
+A Sandra, costureira, fala mansa e perigosa|Uma mulher que fritava peixe sem fazer pergunta.`],
+["Guarda compartilhada", "Proibidão", `
+C A Fabiana tem quarenta e três anos, é arquiteta em Santos e mandou a história dizendo que já foi muito julgada e quer ser julgada direito.
+M Pode deixar. Aqui o serviço é completo.
+M Ela foi casada onze anos com o Leandro, corretor de seguros. Bonito, divertido, e incapaz de pagar um boleto no dia.
+M Separaram há três anos, sem traição, por cansaço. Ela cansou de ser a mãe dele.
+C Ficaram duas coisas sem resolver: a casinha de Peruíbe, que ninguém queria vender, e o Paçoca, um vira-lata caramelo.
+B Leandro, o ex, charmoso e enrolado|A casa a gente vê depois. O cachorro fica um domingo com cada um. E o divórcio, deixa que eu resolvo com o advogado.
+A Fabiana, arquiteta, decidida e teimosa|Você vai resolver? Você?
+B Leandro, o ex, charmoso e enrolado|Vou. Confia em mim uma vez.
+M "Confia em mim" é a frase mais cara do Brasil.
+C Meses depois ele mandou mensagem: "Saiu, Fabi. Estamos livres." Ela brindou sozinha com vinho de mercado e nunca pediu pra ver o papel.
+C Hoje ela é noiva do Otávio, dentista, quarenta e oito anos, um homem que confirma o horário do jantar e guarda a garantia da torradeira.
+B Otávio, o noivo dentista, gentil e metódico|Amor, comprei uma coleira com localizador pro Paçoca. Configurei um aviso: se ele sair de Santos, a gente recebe.
+M Que fofo. Guarda essa fofura.
+C O Leandro também arrumou noiva. Bruna, trinta e três, personal, que já remarcou o casamento três vezes.
+B Bruna, a noiva do ex, personal direta|Fabiana, na boa, ele sempre foi assim com cartório? Toda vez aparece um papel que falta.
+A Fabiana, arquiteta, decidida e teimosa|Sempre foi assim com tudo. Ele chegou atrasado no nosso.
+C Num domingo de agosto, o Leandro vai devolver o cachorro debaixo de um temporal. A rua alaga, o Otávio está num congresso em Curitiba.
+B Leandro, o ex, charmoso e enrolado|Não dá pra voltar agora. Tem um café?
+C Teve café. Depois teve a garrafa que estava aberta. Depois ele lembrou de uma viagem em que o carro atolou e ela riu até perder o ar.
+M Memória boa com vinho é crime organizado.
+C A luz piscou. Ela levantou pra pegar uma vela e ele levantou junto. No corredor estreito, ficaram.
+M Ele sabia exatamente onde: atrás da orelha, onde ninguém mais tinha achado em três anos.
+A Fabiana, arquiteta, decidida e teimosa|Isso é jogo sujo.
+C Ela falou isso puxando a camisa dele. A porta do quarto fechou e o Paçoca ficou do lado de fora, ofendido.
+M E no dia seguinte, o arrependimento.
+C Veio. Durou até quarta-feira.
+B Leandro, o ex, charmoso e enrolado|Eu não paro de pensar. Me diz que você também não.
+A Fabiana, arquiteta, decidida e teimosa|Não para de pensar e não escreve. Meu noivo lê receita no meu celular.
+C Ela se prometeu que era despedida. Se despediram em setembro, se despediram duas vezes em outubro, e em novembro já tinham escova de dente.
+M Onde?
+C Em Peruíbe. A casinha que ninguém queria vender. Ela ia "medir pra reforma". Ele ia "atender cliente no litoral sul".
+B Tereza, sócia da Fabiana, debochada|Fabiana, você mediu essa casa sete vezes. É uma casa de sessenta metros quadrados. O que tanto cresce lá?
+A Fabiana, arquiteta, decidida e teimosa|Cuida da sua planta baixa, Tereza.
+M A Tereza já sacou.
+B Tereza, sócia da Fabiana, debochada|Eu não vou te julgar. Vou só perguntar: você quer casar com o Otávio ou quer querer casar com o Otávio?
+C Ela não respondeu. Porque o Otávio era bom. Nunca tinha feito nada pra merecer aquilo, e era isso que acabava com ela.
+B Otávio, o noivo dentista, gentil e metódico|Escolhi a música da entrada. Aquela que você cantou no carro. Você lembra?
+C Era uma música que ela tinha cantado pensando no outro.
+M Aí dói.
+P A Fabiana está noiva de um e apaixonada pelo ex. O que ela faz?|Termina o noivado antes de qualquer coisa|Vai a Peruíbe uma última vez pra ter certeza
+M A famosa última vez, a sétima da série.
+C Um sábado no meio de dezembro. O Otávio de plantão, a Bruna num campeonato em Campinas. O Leandro passa pra pegar o cachorro, que o domingo era dele.
+M Só que dessa vez o cachorro vai com os dois.
+C Ela entrou no carro dele, o Paçoca no banco de trás, abanando o rabo. De coleira.
+M A COLEIRA!
+M A família reunida na estrada. Vidro aberto, ele com a mão no joelho dela, o cachorro com a orelha ao vento.
+C Em Peruíbe, fizeram peixe, tomaram banho de mar no fim da tarde e voltaram cheios de sal e sem paciência nenhuma pra esperar o chuveiro.
+M Enquanto isso, em Santos, um celular apitava dentro do bolso de um jaleco.
+B Otávio, o noivo dentista, gentil e metódico|"Paçoca saiu da área segura." Que estranho. Fabiana disse que estava no escritório. Deve ser o Leandro levando ele pra praia.
+C Ele liga pro escritório, atende a Tereza.
+B Tereza, sócia da Fabiana, debochada|A Fabiana? Está... medindo.
+B Otávio, o noivo dentista, gentil e metódico|De novo?
+C O Otávio é um homem de contar. Sem querer, começou a somar quantas vezes tinha ouvido a palavra medindo desde outubro. Deu sete.
+B Otávio, o noivo dentista, gentil e metódico|Bruna, desculpa te ligar. O Leandro está com você em Campinas?
+B Bruna, a noiva do ex, personal direta|Ele disse que ia visitar cliente. Por quê? Me manda esse mapa.
+M Milhares de anos de inteligência humana derrotados por um vira-lata.
+C Nove da noite. A Fabiana de camisa dele, o Leandro de toalha, abrindo outra garrafa. O Paçoca levanta a cabeça e corre pro portão, feliz.
+B Leandro, o ex, charmoso e enrolado|Ué, por que ele está fazendo festa?
+A Fabiana, arquiteta, decidida e teimosa|Ele só faz festa assim pra quem ele conhece.
+C Farol aceso na cortina. Dois carros. O Otávio num, a Bruna no outro, de agasalho do campeonato.
+M Pegos na botija, de toalha.
+C Não deu nem pra inventar. A toalha é um documento.
+B Leandro, o ex, charmoso e enrolado|Gente, não é o que parece. A gente estava tratando da casa.
+B Bruna, a noiva do ex, personal direta|É uma toalha, Leandro.
+B Otávio, o noivo dentista, gentil e metódico|Eu dei a coleira pra você não perder o que ama.
+C Essa frase ela disse que vai carregar pro resto da vida. Ele não gritou. Só tirou os óculos e ficou limpando a lente, sem parar.
+B Bruna, a noiva do ex, personal direta|Três datas, Leandro. Eu remarquei três datas. E você na praia com a sua ex.
+B Leandro, o ex, charmoso e enrolado|Bruna, calma, eu sou um homem livre, a gente nem casou ainda...
+C A Bruna tirou o agasalho do campeonato, devagar, como quem vai demorar.
+B Bruna, a noiva do ex, personal direta|Livre? Você quer contar pra ela ou eu conto?
+M Contar o quê?
+C E contou de braços cruzados, sem olhar pro noivo.
+B Bruna, a noiva do ex, personal direta|O cartório recusou o nosso papel em setembro. Pediram a certidão dele com o divórcio averbado. Ele jurou que era erro deles. Não existe divórcio, Fabiana.
+A Fabiana, arquiteta, decidida e teimosa|Como não existe? Ele me mandou mensagem. "Estamos livres."
+B Bruna, a noiva do ex, personal direta|Semana passada eu fui no fórum. O advogado deu entrada, ele não pagou as custas e arquivaram.
+M MEU DEUS. Eles ainda são casados!
+C Silêncio. Só o Paçoca lambendo o pé de um por um.
+A Fabiana, arquiteta, decidida e teimosa|Há quanto tempo você sabe?
+B Leandro, o ex, charmoso e enrolado|Desde o fim de setembro. Quando eu mandei o saiu, achei que era só esperar. Eu ia resolver sem vocês saberem.
+M Ele ia resolver. Ele.
+C A Fabiana fez a conta. Desde outubro ele se deitava com ela sabendo que era marido. E não contou.
+B Bruna, a noiva do ex, personal direta|Então, tecnicamente, a amante aqui sou eu.
+B Otávio, o noivo dentista, gentil e metódico|E eu fiquei noivo de uma mulher casada.
+C E a Fabiana, que se achava a vilã, descobriu que estava traindo o noivo com o próprio marido.
+B Leandro, o ex, charmoso e enrolado|Fabi, pensa bem. Isso é um sinal. A gente nunca se separou. Vamos ficar.
+M Três semanas antes ela teria chorado de alegria. Ali, de camisa dele, olhou e viu o boleto, o atraso, o "deixa que eu resolvo".
+A Fabiana, arquiteta, decidida e teimosa|Você não queria ficar casado. Você só esqueceu de se separar.
+P Casada com um, noiva de outro. Qual é a saída da Fabiana?|Fica com o marido e assume o que sente|Fica sem nenhum dos dois e arruma a própria vida
+M Ela vestiu a própria roupa. Primeiro passo de qualquer mulher séria.
+M Na segunda cedo, procurou um advogado, pagou as custas do bolso dela e guardou o comprovante.
+B Tereza, sócia da Fabiana, debochada|Você pagou o seu próprio divórcio e ainda tirou xerox?
+A Fabiana, arquiteta, decidida e teimosa|Três. E uma eu vou mandar plastificar.
+M Pro Otávio, ela contou tudo sem enfeitar. As datas batiam com o mapa, não tinha o que esconder.
+A Fabiana, arquiteta, decidida e teimosa|Eu não vou pedir pra você ficar. Só não quero que você ache que foi culpa sua.
+B Otávio, o noivo dentista, gentil e metódico|Eu sei que não foi. Eu vou demorar pra saber isso de madrugada.
+M Coitado do Otávio. Eu casava com ele.
+C Devolveu a coleira pra ela configurar no próprio celular. Disse que não queria mais receber aviso de onde ela estava.
+M E a Bruna e o Leandro?
+C A Bruna terminou por mensagem de voz de doze segundos. Ele ficou com o apartamento vazio e o domingo do cachorro.
+M E entre os dois, acabou?
+M O divórcio saiu em abril, de verdade, com averbação. Em maio ele levou o Paçoca e perguntou se tinha café.
+A Fabiana, arquiteta, decidida e teimosa|Tem. Na padaria da esquina.
+M Ela fechou a porta e encostou nela um tempo, com o coração disparado. Vontade ela ainda tinha. Só que agora quem manda na vontade é ela.`],
+["Corrida particular", "Proibidão", `
+C Quem conta é o Anderson, trinta e sete anos, motorista de aplicativo em Campinas, café sem açúcar e doze horas de volante.
+M Motorista de aplicativo é confessionário com ar-condicionado.
+C Morava há três anos com a Kelly, trinta e um, recepcionista numa clínica de pele. Estavam juntando pra dar entrada num apartamento na planta.
+B Kelly, namorada, manhosa e apressada|Amor, terça e quinta vou chegar tarde. A clínica pagou um curso de atendimento pra mim.
+A Anderson, motorista, observador e boa praça|Curso de quê? Você atende bem, até demais.
+B Kelly, namorada, manhosa e apressada|Atendimento premium. E me manda sua agenda, pra eu saber onde você está. Fico preocupada.
+M Que namorada cuidadosa.
+C Ela também tinha um perfume novo. Disse que era amostra de cliente.
+M Numa terça de setembro, chega mensagem no número do anúncio de corrida particular que ele postou no perfil. Mulher de uns quarenta e cinco, óculos de armação fina, na porta de uma ótica no Cambuí.
+B Helena, dona de ótica, elegante e direta|Anderson, né? Você faz corrida particular? Terça e quinta, sete da noite. Pago o dobro.
+A Anderson, motorista, observador e boa praça|Faço. Mas por que eu? A senhora nem viu como eu dirijo.
+B Helena, dona de ótica, elegante e direta|Uma amiga indicou.
+A Anderson, motorista, observador e boa praça|Que amiga?
+B Helena, dona de ótica, elegante e direta|Uma amiga. Sete horas, então.
+M Ela não falou o nome. Anota.
+C Chamava-se Helena, dona de duas óticas, casada com um dermatologista de outdoor. E o destino era sempre o mesmo: o estacionamento na frente de um flat.
+M Ela descia?
+M Não descia. Pedia pra ele apagar o farol e ficava olhando a entrada por uma hora, sem fazer nada.
+A Anderson, motorista, observador e boa praça|Dona Helena, a gente está esperando alguém ou desistindo de alguém?
+B Helena, dona de ótica, elegante e direta|As duas coisas. E pode parar com o dona.
+C Na segunda semana ela trouxe dois cafés. O dele sem açúcar.
+A Anderson, motorista, observador e boa praça|Como a senhora sabe que é sem açúcar?
+B Helena, dona de ótica, elegante e direta|Você tem cara.
+M Cara de sem açúcar? Essa mulher está lendo ficha.
+B Helena, dona de ótica, elegante e direta|E se alguém pedir a sua agenda, essas noites você está em Barão Geraldo. Não quero ninguém sabendo onde eu ando.
+A Anderson, motorista, observador e boa praça|Barão Geraldo. Anotado.
+C Ele achou charme. Homem acha muita coisa charme quando a mulher cheira bem.
+M Conversavam de tudo. Ela contou que abriu a primeira ótica sozinha e que o marido dizia pros amigos que era o passatempo dela.
+B Helena, dona de ótica, elegante e direta|Faz seis anos que ele não olha no meu olho. Logo no olho, que é o meu ganha-pão.
+A Anderson, motorista, observador e boa praça|Eu olho. É o retrovisor, mas eu olho.
+M Anderson, comporte-se.
+C Ela demorou a desviar. Naquela noite pediu pra voltar pelo caminho mais longo e passou pro banco da frente.
+B Kelly, namorada, manhosa e apressada|Amor, e Barão Geraldo hoje? Muita corrida?
+A Anderson, motorista, observador e boa praça|Esperando passageiro, Kelly. Curso acabou cedo?
+B Kelly, namorada, manhosa e apressada|Não, estou no intervalo. Curiosidade.
+C Ela estava curiosa toda terça e toda quinta. Ele achou que era saudade.
+P O Anderson está se envolvendo com a passageira. O que ele faz?|Cancela a corrida particular e fica na dele|Continua, porque o dinheiro e a companhia são bons
+M Continuou. Pelo apartamento na planta, claro. Grande sacrifício.
+C Em outubro choveu granizo. Pararam num posto fechado, o teto fazendo um barulho de pipoca, o vidro todo embaçado.
+B Helena, dona de ótica, elegante e direta|Há quanto tempo ninguém te pergunta se você está cansado?
+C Ele não soube responder. Ela tirou os óculos, dobrou devagar, pôs no painel e esperou.
+M Mulher de ótica tirando os óculos é a coisa mais indecente que existe.
+C Ele podia ter ligado o carro. Puxou o freio de mão que já estava puxado.
+M O beijo começou tímido e acabou com o banco deitado, a blusa dela fora do lugar e a boca no pescoço, o granizo abafando tudo.
+C Foi ele quem parou, segurando o pulso dela.
+A Anderson, motorista, observador e boa praça|Eu tenho uma pessoa em casa.
+B Helena, dona de ótica, elegante e direta|Eu sei.
+C Ela disse isso baixo, sem surpresa nenhuma. E se virou pra janela.
+M Ela sabe. Como assim ela sabe?
+C Ele nunca tinha falado da Kelly. Só foi lembrar disso dois dias depois, e achou que alguma coisa devia ter escapado.
+C Contou tudo pro Dirceu, taxista do ponto perto da rodoviária, sessenta e tantos, que já tinha visto de tudo pelo retrovisor.
+B Dirceu, taxista veterano, desconfiado|Passageira que paga o dobro e não vai a lugar nenhum está comprando outra coisa. O que ela está comprando, menino?
+A Anderson, motorista, observador e boa praça|Companhia.
+B Dirceu, taxista veterano, desconfiado|Companhia não escolhe motorista pelo nome.
+M Escuta o Dirceu.
+C Ele não escutou. Chegou dezembro, a entrada do apartamento quase completa e ele dormindo mal, com dois segredos no banco do carro.
+B Kelly, namorada, manhosa e apressada|Amor, você anda estranho. Sexta é a confraternização da clínica, vou dormir na casa da Bia.
+A Anderson, motorista, observador e boa praça|Dorme. Manda um beijo pra Bia.
+M E a Helena?
+C Na sexta, a Helena liga fora do dia de costume.
+B Helena, dona de ótica, elegante e direta|Preciso de um favor. Meu marido vai beber. Pega o carro dele comigo, busca às onze e leva. Ele acha que é motorista contratado.
+A Anderson, motorista, observador e boa praça|O seu marido, Helena? Eu? Depois do posto?
+B Helena, dona de ótica, elegante e direta|Por favor. É a última coisa que eu te peço.
+P Ela quer que ele leve o marido dela. O Anderson aceita?|Aceita, por curiosidade de ver o tal marido|Recusa, isso está esquisito demais
+M Aceitou. O homem tem curiosidade e prestação.
+C Onze e dez, frente do restaurante. Ele no sedã preto do doutor, de boné enfiado na testa e o coração na goela.
+C O doutor entra atrás, rindo, afrouxando a gravata. E não entra sozinho.
+B Sandro, dermatologista, vaidoso e folgado|Pode tocar pro flat, chefe. E liga um som, que a gente quer privacidade.
+B Kelly, namorada, manhosa e apressada|Aumenta o ar também, que a minha perna está grudando.
+M É A KELLY!
+C O perfume chegou antes do cinto. Ela nem olhou pra frente. Quem olha pra motorista?
+C No retrovisor, a mão do doutor subindo pelo joelho dela, ela rindo no ouvido dele, do jeito manhoso que o Anderson achava que era só de casa.
+B Sandro, dermatologista, vaidoso e folgado|E o seu namorado, o motorista?
+B Kelly, namorada, manhosa e apressada|Relaxa. Eu vejo a agenda dele. Hoje está lá no outro lado da cidade.
+M No outro lado do banco, minha filha!
+C Ele dirigiu dois quilômetros sem respirar. Parou num semáforo vermelho e tirou o boné.
+A Anderson, motorista, observador e boa praça|Kelly, atendimento premium é esse aqui?
+C Ela gritou. O doutor bateu a cabeça no teto.
+B Kelly, namorada, manhosa e apressada|Amor! Não é o que você está vendo!
+A Anderson, motorista, observador e boa praça|Estou vendo pelo espelho, Kelly. E está mais perto do que parece.
+B Sandro, dermatologista, vaidoso e folgado|Companheiro, vamos ser adultos. Eu pago a corrida e uma gorjeta generosa.
+M O Anderson disse que a palavra gorjeta quase custou um dente ao doutor. Mas ele era réu primário e queria continuar sendo.
+A Anderson, motorista, observador e boa praça|O carro é seu, doutor. Quem desce sou eu.
+C Encostou, largou a chave no painel e ligou pro Dirceu ir buscar ele.
+M E só então caiu a ficha de quem mandou ele até aquela porta.
+M Quinze minutos depois ele estava na frente da casa da Helena, batendo no portão.
+A Anderson, motorista, observador e boa praça|Você sabia. Você sabia quem ia entrar no meu carro.
+M Ela abriu o celular sem dizer nada e mostrou uma foto: a Kelly na praia, abraçada nele, no perfil dela. Data de agosto.
+B Helena, dona de ótica, elegante e direta|Eu achei a foto dela no celular do meu marido. Fui no perfil dela e achei você, marcado. E no seu, o anúncio de motorista particular.
+M Não teve amiga nenhuma. Ela caçou o homem.
+C O café sem açúcar estava numa legenda antiga da Kelly. A clínica de pele era do doutor. E o flat era dos dois, terça e quinta, no lugar do curso. Entravam de carro pela garagem, e da calçada não dava pra provar nada.
+B Helena, dona de ótica, elegante e direta|Eu ouvi o meu marido rindo no telefone que ela conferia a sua agenda. Por isso o Barão Geraldo. Pra ela se sentir segura.
+C Ele tinha achado que era discrição de mulher casada.
+A Anderson, motorista, observador e boa praça|Então eu fui o quê? Isca? Testemunha?
+B Helena, dona de ótica, elegante e direta|No começo, testemunha. Meu advogado disse pra contratar um detetive. Eu achei que o outro traído tinha direito de ver.
+A Anderson, motorista, observador e boa praça|E o posto? O granizo? Estava no plano?
+C Ela ficou muito tempo sem falar. Pela primeira vez desde setembro, sem resposta pronta.
+B Helena, dona de ótica, elegante e direta|Não estava. Foi a única coisa que não estava. E é a única que você não vai acreditar.
+M Eu acredito. Não sei se perdoo, mas acredito.
+C Ele não acreditou. Mandou ela apagar o número dele e foi dormir no carro.
+C A Kelly pediu pra voltar duas vezes. Ele devolveu a metade dela da entrada, centavo por centavo, e ficou sem apartamento.
+M E o doutor?
+M A clínica, que era metade da Helena, fechou na partilha. O outdoor agora anuncia outra coisa.
+C Em março, sete da noite de uma terça, toca uma corrida comum no aplicativo. Passageira: Helena. Saindo da ótica no Cambuí.
+M Aceita ou não aceita?
+C Ele olhou a tela até quase expirar. E aceitou.
+B Helena, dona de ótica, elegante e direta|Desta vez não pedi você. Faz duas semanas que eu peço corrida nesta hora. Vieram dez motoristas.
+A Anderson, motorista, observador e boa praça|E se nunca fosse eu?
+B Helena, dona de ótica, elegante e direta|Aí era pra não vir.
+M Ele perguntou pra onde ela ia. Ela olhou o destino que tinha digitado, riu e disse que não lembrava.
+A Anderson, motorista, observador e boa praça|Então põe o cinto, que eu vou pelo caminho longo. E desta vez é preço normal, sem pagar o dobro.`],
 ];
